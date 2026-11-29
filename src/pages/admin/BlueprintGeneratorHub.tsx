@@ -97,6 +97,27 @@ const INITIAL_LEARNED_RULES: LearnedRule[] = [
     title: 'Consolidated Cannibalizing URLs, Enterprise Catalog Visual System & Verified Image SEO',
     rule: 'Consolidated overlapping -in-pakistan/solution/event URLs via 1-hop 301s into /video-conference-in-pakistan, /event-management-in-pakistan, /services/boardroom-integration, and /services/corporate-events; expanded catalog to 88 SKUs, 13 categories (including LED TVs & Displays), 27 brands (including Samsung, TCL, Horion), and 193 canonical URLs; replaced blanket sitemap lastmod dates with deterministic release dates; upgraded to Plus Jakarta Sans / JetBrains Mono enterprise visual hierarchy with zero Unsplash URLs and descriptive local WebP filenames + enriched alt/title metadata synced to /llms-full.txt.',
   },
+  {
+    id: 'rule-11',
+    version: 'v4.28',
+    date: '2026-11-28',
+    title: 'Programmatic SEO & Conversion Engines (Templates, Integrations, Calculators & Comparisons — 216 URLs)',
+    rule: 'Expanded canonical graph to 216 deduplicated URLs by launching 4 lazy-loaded programmatic hubs backed by src/lib/programmatic-seo-catalog.ts: /templates + 8 interactive Event Agenda & Boardroom AV Checklist routes (Event + HowTo + FAQPage JSON-LD), /integrations + 6 Zoom/Teams/Webex/Meet/VoIP/Broadcast blueprints (SoftwareApplication + HowTo + FAQPage JSON-LD), /calculators dual PKR BoM Estimator & Video Bandwidth/QoS Calculator (WebApplication + FAQPage JSON-LD), and upgraded /compare 3-SKU comparator + 6 Brand/Agency comparison routes (ItemList + Product + FAQPage JSON-LD), synced across Wave-1 SSR, 61 single-hop 301 redirects, <=2-click navigation, /sitemap.xml, /llms.txt, and /llms-full.txt.',
+  },
+  {
+    id: 'rule-12',
+    version: 'v4.29',
+    date: '2026-11-28',
+    title: '4-Tier Competitor Gap Exploitation (VC Rental, Repair/SLA, Virtual Platform, Interpretation & 3 BoFu Guides — 223 URLs)',
+    rule: 'Expanded canonical graph to 223 deduplicated URLs (99 static/programmatic/brand/geo/pillar, 88 products, 13 categories, 9 services, 14 blogs) capturing blind spots across all 4 competitor tiers without cannibalizing legacy pillars: launched /video-conference-equipment-rental, /video-conference-repair-sla, /virtual-event-platform-pakistan, and /simultaneous-interpretation-exhibition-av with Enterprise Compliance trust signals (FBR GST/NTN, PPRA, OEM MAL, ISO-aligned encryption, WCAG 2.2 AA), upgraded /lahore, /karachi, and /islamabad with venue-specific PKR deployment tables mirrored in Wave-1 SSR, published 3 2026 BoFu Blog Guides (Blogs #12–#14), and verified 70 single-hop 301 redirects across <=2-click crawl depth.',
+  },
+  {
+    id: 'rule-13',
+    version: 'v4.30',
+    date: '2026-11-28',
+    title: 'Zero-Cannibalization 4-Silo Expansion, Case Studies, Interactive Enterprise Widgets & Host+Path 301 Consolidation (232 URLs)',
+    rule: 'Protected 100% of existing 223 ranking URLs by enhancing overlapping pillars, brand portals, rental/event pages, and city hubs in-place while launching strictly 9 net-new canonical routes (232 total deduplicated URLs: /smd-led-screen-wall-rental-pakistan, /line-array-sound-stage-lighting-rental, /agm-shareholder-meeting-live-streaming, /live-surgery-medical-conference-broadcast, /guides/smd-led-wall-rental-cost-pakistan, /case-studies + 3 verified field case studies). Mounted 7 restrained interactive widgets (SMD Pitch Calculator, Sound/Lighting Estimator, SECP AGM Checklist, Medical OT Fiber Diagram, Bidirectional Buy-vs-Rent Selector, Brand Engineering Specs & Dual-Office NAP), unified Lahore (Johar Town Block N), Karachi (CTC Building, Clifton), and Islamabad LocalBusiness JSON-LD, added 17 blueprint 1-hop 301 aliases (88 verified), and enforced production-safe combined Host+Path 1-hop 301 domain consolidation.',
+  },
 ];
 
 const NICHE_PRESETS = [
@@ -313,12 +334,15 @@ ${ledgerLines}
 - **Wave 1 (HTTP GET < 50ms TTFB)**: \`server.ts\` (\`injectRouteSeoIntoHtml\`) intercepts every canonical route, performs 301 redirects for legacy/MPN/ID paths, injects \`<title data-rh="true">\`, \`<link rel="canonical" data-rh="true">\`, \`@graph\` JSON-LD, and pre-renders \`<main class="ssr-seo-snapshot">\` (containing \`<h1>\`, 60-word Answer-First verdict, and native HTML \`<table>\` matrices) inside \`<div id="root">\`.
 - **Wave 2 (0ms Client Hydration)**: React 19 initializes state synchronously from \`PRODUCT_GMC_METADATA\` (88 SKUs), \`FALLBACK_PRODUCT_CATEGORIES\` (13 categories), and \`FALLBACK_SERVICES_CATALOG\` (9 services) before Firestore responds—eliminating 100% of Soft-404 loading spinners.
 
-## 2. Hub-and-Spoke Topical Silo & Anti-Cannibalization Graph (193 Canonical URLs)
+## 2. Hub-and-Spoke Topical Silo & Anti-Cannibalization Graph (232 Canonical URLs)
 - **National Head Pillars**: \`/video-conference-in-pakistan\`, \`/event-management-in-pakistan\` (with \`/video-conference\` scoped as the interactive Boardroom Configurator)
+- **Commercial Gap, Broadcast & Rental Hubs**: \`/video-conference-equipment-rental\`, \`/video-conference-repair-sla\`, \`/virtual-event-platform-pakistan\`, \`/simultaneous-interpretation-exhibition-av\`, \`/smd-led-screen-wall-rental-pakistan\`, \`/line-array-sound-stage-lighting-rental\`, \`/agm-shareholder-meeting-live-streaming\`, \`/live-surgery-medical-conference-broadcast\`
+- **E-E-A-T Case Studies & Cost Guides**: \`/case-studies\` (+ 3 verified field case study routes) and \`/guides/smd-led-wall-rental-cost-pakistan\`
+- **Programmatic SEO & Conversion Hubs**: \`/templates\` (+ 8 checklists), \`/integrations\` (+ 6 platform blueprints), \`/calculators\` (PKR BoM + Bandwidth), and \`/compare\` (+ 6 brand/agency comparisons)
 - **Category Hubs**: 13 dedicated \`/category/:slug\` hubs (including \`/category/led-tv-displays\`)
 - **Brand Hubs**: 27 authorized OEM \`/brands/:slug\` hubs (including Samsung, TCL, and Horion)
-- **Regional Geo Hubs**: \`/lahore\`, \`/karachi\`, \`/islamabad\`
-- **BoFu Comparison Guides**: 11 \`/blog/:slug\` brand-vs-brand & room-cost guides
+- **Regional Geo Hubs**: \`/lahore\`, \`/karachi\`, \`/islamabad\` (with named hotel/expo PKR deployment matrices)
+- **BoFu Comparison Guides**: 14 \`/blog/:slug\` brand-vs-brand, virtual platform, rental/SLA, interpretation & room-cost guides
 - **Verified Hardware SKUs**: 88 \`/product/:slug-pakistan\` pages (strictly targeting \`[Brand] [Model] [MPN] Price in Pakistan\`)
 
 ## 3. Google Lighthouse 100/100/100/100 Engineering Matrix
@@ -354,14 +378,14 @@ ${learnedRules
 5. **Stage 5: Flat <=2-Click Internal Link Graph**: Header Mega-Menu + Siloed Footer + \`/sitemap\` (\`HtmlSitemap.tsx\`) keep 100% of canonical URLs within <=2 clicks.
 6. **Stage 6: Synchronized Crawler & Shopping Feeds**: \`/sitemap.xml\`, \`/llms.txt\`, \`/llms-full.txt\`, \`/api/gmc-feed.xml\`, \`/api/gmc-feed.tsv\`, \`/api/gmc-sheet-20.tsv\`.
 
-## 2. Complete Canonical Route Inventory (193 Deduplicated Indexable URLs)
-- **Storefront Core & National Pillars (24 URLs)**: \`/\`, \`/shop\`, \`/brands\`, \`/solutions\`, \`/services\`, \`/events-services\`, \`/event-quote\`, \`/room-designer\`, \`/compare\`, \`/guides\`, \`/blog\`, \`/reviews\`, \`/faqs\`, \`/about\`, \`/contact\`, \`/sitemap\`, \`/video-conference\`, \`/video-conference-in-pakistan\`, \`/event-management-in-pakistan\`, \`/zoom-rooms\`, \`/microsoft-teams-rooms\`, \`/3d-hologram\`, \`/projection-mapping\`, \`/live-streaming-services\`, \`/av-equipment-rental\` (deprecated cannibalizing URLs 301-redirected in 1 hop)
+## 2. Complete Canonical Route Inventory (232 Deduplicated Indexable URLs)
+- **Storefront Core, Programmatic Hubs, Case Studies, Gap Hubs & National Pillars (62 URLs)**: \`/\`, \`/shop\`, \`/brands\`, \`/solutions\`, \`/services\`, \`/events-services\`, \`/event-quote\`, \`/room-designer\`, \`/podium-teleprompter\`, \`/compare\` (+ 6 \`/compare/:slug\`), \`/templates\` (+ 8 \`/templates/:slug\`), \`/integrations\` (+ 6 \`/integrations/:slug\`), \`/calculators\`, \`/guides\`, \`/guides/smd-led-wall-rental-cost-pakistan\`, \`/case-studies\` (+ 3 \`/case-studies/:slug\`), \`/blog\`, \`/reviews\`, \`/faqs\`, \`/about\`, \`/contact\`, \`/sitemap\`, \`/video-conference\`, \`/video-conference-in-pakistan\`, \`/event-management-in-pakistan\`, \`/video-conference-equipment-rental\`, \`/video-conference-repair-sla\`, \`/virtual-event-platform-pakistan\`, \`/simultaneous-interpretation-exhibition-av\`, \`/smd-led-screen-wall-rental-pakistan\`, \`/line-array-sound-stage-lighting-rental\`, \`/agm-shareholder-meeting-live-streaming\`, \`/live-surgery-medical-conference-broadcast\`, \`/zoom-rooms\`, \`/microsoft-teams-rooms\`, \`/3d-hologram\`, \`/projection-mapping\`, \`/live-streaming-services\`, \`/av-equipment-rental\` (88 legacy/cannibalizing/blueprint alias URLs + legacy hostnames 301-redirected in 1 hop)
 - **Regional Geo Hubs & Specialty Verticals (5 URLs)**: \`/lahore\`, \`/karachi\`, \`/islamabad\`, \`/esports\`, \`/voip-service-providers\`
 - **B2B Procurement Programs & Policies (13 URLs)**: \`/programs/quote\`, \`/programs/blind-drop-shipping\`, \`/programs/government-education-pricing\`, \`/programs/fulfillment-services\`, \`/programs/promotions\`, \`/programs/provisioning-services\`, \`/programs/reseller-program\`, \`/payment\`, \`/shipping\`, \`/returns\`, \`/rma\`, \`/privacy-policy\`, \`/terms-of-service\`
 - **Authorized OEM Brand Portals (27 URLs)**: \`/brands/poly\`, \`/brands/cisco\`, \`/brands/logitech\`, \`/brands/yealink\`, \`/brands/jabra\`, \`/brands/bosch\`, \`/brands/hikvision\`, \`/brands/dahua\`, \`/brands/axis\`, \`/brands/grandstream\`, \`/brands/fanvil\`, \`/brands/2n\`, \`/brands/epson\`, \`/brands/benq\`, \`/brands/optoma\`, \`/brands/panasonic\`, \`/brands/sony\`, \`/brands/viewsonic\`, \`/brands/uniview\`, \`/brands/itc\`, \`/brands/3cx\`, \`/brands/freepbx\`, \`/brands/sangoma\`, \`/brands/horion\`, \`/brands/google\`, \`/brands/samsung\`, \`/brands/tcl\`
 - **Canonical Hardware Categories (13 URLs)**: \`/category/video-conferencing\`, \`/category/boardroom-codecs\`, \`/category/large-room\`, \`/category/ptz-cameras\`, \`/category/touch-panels\`, \`/category/led-tv-displays\`, \`/category/speakerphones\`, \`/category/ip-phones\`, \`/category/voip-phone-systems\`, \`/category/headsets\`, \`/category/projectors\`, \`/category/ip-cameras\`, \`/category/intercom-paging-access\`
 - **Turnkey Integration & Event Services (9 URLs)**: \`/services/boardroom-integration\`, \`/services/voip-telephony\`, \`/services/corporate-events\`, \`/services/hybrid-events\`, \`/services/esports-events\`, \`/services/expo-organizing\`, \`/services/ai-automation\`, \`/services/ai-development\`, \`/services/ai-agents-workers\`
-- **BoFu Comparison & Engineering Blog Guides (11 URLs)**: \`/blog/logitech-rally-bar-vs-poly-studio-x50-pakistan\`, \`/blog/yealink-vs-cisco-video-conferencing-pakistan\`, \`/blog/boardroom-av-system-price-guide-pakistan\`, \`/blog/banking-healthcare-university-av-solutions-pakistan\`, \`/blog/shure-bosch-ceiling-microphones-vs-table-mics-pakistan\`, \`/blog/future-of-video-conferencing-pakistan-2026\`, \`/blog/how-to-choose-video-conferencing-equipment\`, \`/blog/ip-phones-vs-softphones-pakistan\`, \`/blog/understanding-public-address-systems-pakistan\`, \`/blog/hybrid-events-101-av-integration-pakistan\`, \`/blog/av-live-communications-15-years-pakistan\`
+- **BoFu Comparison & Engineering Blog Guides (14 URLs)**: \`/blog/video-conferencing-solutions-pakistan-2026-buyers-guide\`, \`/blog/best-virtual-hybrid-event-platforms-pakistan-2026\`, \`/blog/simultaneous-interpretation-and-curved-smd-led-pakistan\`, \`/blog/logitech-rally-bar-vs-poly-studio-x50-pakistan\`, \`/blog/yealink-vs-cisco-video-conferencing-pakistan\`, \`/blog/boardroom-av-system-price-guide-pakistan\`, \`/blog/banking-healthcare-university-av-solutions-pakistan\`, \`/blog/shure-bosch-ceiling-microphones-vs-table-mics-pakistan\`, \`/blog/future-of-video-conferencing-pakistan-2026\`, \`/blog/how-to-choose-video-conferencing-equipment\`, \`/blog/ip-phones-vs-softphones-pakistan\`, \`/blog/understanding-public-address-systems-pakistan\`, \`/blog/hybrid-events-101-av-integration-pakistan\`, \`/blog/av-live-communications-15-years-pakistan\`
 - **Verified Enterprise Hardware SKUs (88 URLs)**: All 88 canonical \`/product/*-pakistan\` SKUs in \`PRODUCT_GMC_METADATA\` & \`TV_CATALOG_ENTRIES\` with descriptive local WebP imagery & enriched alt/title metadata.`;
 
   return (
@@ -372,7 +396,7 @@ ${learnedRules
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#00B4D8]/20 border border-[#00B4D8]/40 text-[#00B4D8] text-xs font-bold uppercase tracking-wider mb-3">
               <Cpu size={14} />
-              Apex SEO / AEO / Lighthouse 100 Engine (v4.27 Self-Evolving)
+              Apex SEO / AEO / Lighthouse 100 Engine (v4.30 Self-Evolving)
             </div>
             <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight">
               Website Building Mechanism, AI Agent Profiles & Universal Niche Compiler
@@ -405,7 +429,7 @@ ${learnedRules
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-6 pt-6 border-t border-white/10">
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
             <div className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Canonical Graph</div>
-            <div className="text-xl font-extrabold text-[#00B4D8] mt-0.5">193 / 193 URLs</div>
+            <div className="text-xl font-extrabold text-[#00B4D8] mt-0.5">232 / 232 URLs</div>
             <div className="text-[11px] text-emerald-400 font-medium">0 Duplicates • &le;2 Clicks</div>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/10">
@@ -1066,7 +1090,7 @@ ${learnedRules
                       Protected <code className="bg-gray-100 px-1 rounded">/admin/*</code>, <code className="bg-gray-100 px-1 rounded">/cart</code>, <code className="bg-gray-100 px-1 rounded">/checkout</code>, and <code className="bg-gray-100 px-1 rounded">/setup-wizard</code> routes.
                     </td>
                     <td className="p-3 text-emerald-800 font-medium">
-                      Verified 0 of the 193 canonical URLs have <code className="bg-emerald-50 px-1 rounded">noindex</code>; transactional routes remain strictly isolated with <code className="bg-emerald-50 px-1 rounded">X-Robots-Tag: noindex, nofollow</code>.
+                      Verified 0 of the 232 canonical URLs have <code className="bg-emerald-50 px-1 rounded">noindex</code>; transactional routes remain strictly isolated with <code className="bg-emerald-50 px-1 rounded">X-Robots-Tag: noindex, nofollow</code>.
                     </td>
                   </tr>
                   <tr>
@@ -1144,7 +1168,7 @@ ${learnedRules
                 <div>
                   <span className="text-xs font-mono text-[#00B4D8] font-bold">/WEBSITE_STRUCTURE_BLUEPRINT.md</span>
                   <h3 className="text-base font-bold text-white mt-0.5">
-                    193-Route Website Structure &amp; Canonical Blueprint
+                    232-Route Website Structure &amp; Canonical Blueprint
                   </h3>
                 </div>
                 <div className="flex items-center gap-2">

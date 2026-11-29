@@ -115,15 +115,28 @@ export function Footer() {
               <li><Link to="/projection-mapping" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">3D Projection Mapping</Link></li>
               <li><Link to="/zoom-rooms" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">Zoom Rooms Pakistan</Link></li>
               <li><Link to="/microsoft-teams-rooms" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">Microsoft Teams Rooms</Link></li>
+              <li><Link to="/smd-led-screen-wall-rental-pakistan" className="hover:text-[#00B4D8] transition-colors font-semibold text-white inline-flex items-center py-0.5">SMD LED Screen Wall Rental (P2.6 / P3.9)</Link></li>
+              <li><Link to="/line-array-sound-stage-lighting-rental" className="hover:text-[#00B4D8] transition-colors font-semibold text-white inline-flex items-center py-0.5">Line-Array Sound &amp; Stage Lighting Rental</Link></li>
+              <li><Link to="/video-conference-equipment-rental" className="hover:text-[#00B4D8] transition-colors font-semibold text-white inline-flex items-center py-0.5">Video Conference Equipment Rental</Link></li>
+              <li><Link to="/agm-shareholder-meeting-live-streaming" className="hover:text-[#00B4D8] transition-colors font-semibold text-white inline-flex items-center py-0.5">SECP Hybrid AGM Live Streaming</Link></li>
+              <li><Link to="/live-surgery-medical-conference-broadcast" className="hover:text-[#00B4D8] transition-colors font-semibold text-white inline-flex items-center py-0.5">Live Surgery &amp; Medical 4K Broadcast</Link></li>
+              <li><Link to="/video-conference-repair-sla" className="hover:text-[#00B4D8] transition-colors font-semibold text-white inline-flex items-center py-0.5">Video Conference Repair &amp; SLA (AMC)</Link></li>
+              <li><Link to="/virtual-event-platform-pakistan" className="hover:text-[#00B4D8] transition-colors font-semibold text-white inline-flex items-center py-0.5">Virtual &amp; Hybrid Event Platform</Link></li>
+              <li><Link to="/simultaneous-interpretation-exhibition-av" className="hover:text-[#00B4D8] transition-colors font-semibold text-white inline-flex items-center py-0.5">Simultaneous Interpretation &amp; Expo AV</Link></li>
+              <li><Link to="/case-studies" className="hover:text-[#00B4D8] transition-colors font-semibold text-white inline-flex items-center py-0.5">Enterprise Case Studies &amp; Projects</Link></li>
+              <li><Link to="/guides/smd-led-wall-rental-cost-pakistan" className="hover:text-[#00B4D8] transition-colors font-semibold text-white inline-flex items-center py-0.5">SMD LED Wall Rental Cost Guide (PKR)</Link></li>
+              <li><Link to="/templates" className="hover:text-[#00B4D8] transition-colors font-semibold text-white inline-flex items-center py-0.5">Event Templates &amp; AV Checklists</Link></li>
+              <li><Link to="/integrations" className="hover:text-[#00B4D8] transition-colors font-semibold text-white inline-flex items-center py-0.5">Zoom, Teams &amp; Hardware Integrations</Link></li>
+              <li><Link to="/calculators" className="hover:text-[#00B4D8] transition-colors font-semibold text-white inline-flex items-center py-0.5">PKR Budget &amp; Bandwidth Calculators</Link></li>
               <li><Link to="/guides" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">Enterprise AV Buyer's Guides</Link></li>
-              <li><Link to="/compare" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">Boardroom Comparison Charts</Link></li>
+              <li><Link to="/compare" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">Hardware &amp; Agency Comparisons</Link></li>
               <li><Link to="/faqs" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">Technical FAQs</Link></li>
               <li><Link to="/payment" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">Payment Methods</Link></li>
               <li><Link to="/returns" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">Returns &amp; Warranty Policy</Link></li>
               <li><Link to="/rma" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">RMA Service Form</Link></li>
               <li><Link to="/shipping" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">Nationwide Shipping Methods</Link></li>
               <li><Link to="/reviews" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">Verified Customer Reviews</Link></li>
-              <li><Link to="/sitemap" className="hover:text-[#00B4D8] transition-colors font-bold text-[#00B4D8] inline-flex items-center py-0.5">Complete HTML Sitemap (193 Pages)</Link></li>
+              <li><Link to="/sitemap" className="hover:text-[#00B4D8] transition-colors font-bold text-[#00B4D8] inline-flex items-center py-0.5">Complete HTML Sitemap (232 Pages)</Link></li>
             </ul>
           </div>
 
@@ -152,14 +165,15 @@ export function Footer() {
             <ul className="space-y-2.5 text-xs text-gray-200">
               <li className="flex items-start gap-2.5">
                 <MapPin className="shrink-0 w-4 h-4 mt-0.5 text-[#00B4D8]" />
-                <div>
-                  Johar Town Block N, Lahore, Pakistan
+                <div className="space-y-1">
+                  <div><strong className="text-white">Lahore HQ:</strong> Johar Town Block N, Lahore</div>
+                  <div><strong className="text-white">Karachi Office:</strong> CTC Building, Clifton, Karachi</div>
                 </div>
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="shrink-0 w-4 h-4 mt-0.5 text-[#00B4D8]" />
-                <div className="flex flex-wrap items-center gap-x-1.5">
-                  <a href="tel:+923214256263" className="hover:text-[#00B4D8] transition-colors py-0.5">+92 321 425 6263</a> / <a href="tel:+924232334782" className="hover:text-[#00B4D8] transition-colors py-0.5">+92 42 3233 4782</a>
+                <div className="flex flex-wrap items-center gap-x-1.5 tabular-nums">
+                  <a href="tel:+923214256263" className="hover:text-[#00B4D8] transition-colors py-0.5">0321 425 6263</a> / <a href="tel:+923390000921" className="hover:text-[#00B4D8] transition-colors py-0.5">0339 0000 921</a>
                 </div>
               </li>
               <li className="flex items-center gap-2.5">

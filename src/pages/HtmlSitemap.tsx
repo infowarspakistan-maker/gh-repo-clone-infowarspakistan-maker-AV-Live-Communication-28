@@ -25,6 +25,12 @@ import {
   FALLBACK_BLOG_CATALOG,
   CANONICAL_CATEGORY_SLUGS,
 } from '../lib/sitemap-generator';
+import {
+  TEMPLATE_BLUEPRINTS,
+  INTEGRATION_BLUEPRINTS,
+  COMPARISON_PAGES,
+} from '../lib/programmatic-seo-catalog';
+import { CASE_STUDIES_CATALOG } from '../lib/silo-expansion-catalog';
 
 const CORE_PILLAR_LINKS = [
   { path: '/', label: 'Home — Enterprise AV, Video Conferencing & Event Management Pakistan', tag: 'Core Hub' },
@@ -40,6 +46,16 @@ const CORE_PILLAR_LINKS = [
   { path: '/projection-mapping', label: 'Architectural 3D Projection Mapping & Laser Projectors Pakistan', tag: 'Experiential' },
   { path: '/live-streaming-services', label: 'Corporate Hybrid Event Live Streaming & Multi-Camera Broadcast', tag: 'Broadcast' },
   { path: '/av-equipment-rental', label: 'SMD LED Screen, Line-Array Sound & AV Equipment Rental Pakistan', tag: 'Rental' },
+  { path: '/smd-led-screen-wall-rental-pakistan', label: 'SMD LED Screen Wall Rental Pakistan (P2.6 Indoor / P3.9 Outdoor IP65)', tag: 'SMD Rental' },
+  { path: '/line-array-sound-stage-lighting-rental', label: 'Concert Line-Array Sound & DMX Stage Lighting Rental Pakistan', tag: 'Audio/Light' },
+  { path: '/video-conference-equipment-rental', label: 'Video Conference Equipment on Rent in Pakistan (Poly, Logitech, Polycom)', tag: 'VC Rental' },
+  { path: '/agm-shareholder-meeting-live-streaming', label: 'SECP-Compliant Hybrid AGM & Shareholder Live Streaming Pakistan', tag: 'Hybrid AGM' },
+  { path: '/live-surgery-medical-conference-broadcast', label: 'Live Surgery & Medical Conference 4K Broadcast Solutions Pakistan', tag: 'Medical AV' },
+  { path: '/video-conference-repair-sla', label: 'Video Conference Camera Repairs, Calibration & Annual SLA (AMC)', tag: 'Repair & SLA' },
+  { path: '/virtual-event-platform-pakistan', label: 'Virtual & Hybrid Event Platform + Physical Broadcast Studio Pakistan', tag: 'Virtual Expo' },
+  { path: '/simultaneous-interpretation-exhibition-av', label: 'Simultaneous Interpretation Systems & Curved P2.5 SMD Exhibition AV', tag: 'Expo & IR' },
+  { path: '/guides/smd-led-wall-rental-cost-pakistan', label: 'SMD LED Wall Rental Cost in Pakistan (2026 Per-Sq.Ft PKR Guide)', tag: 'PKR Guide' },
+  { path: '/case-studies', label: 'Verified Enterprise AV & Hybrid Event Case Studies Hub (Pakistan)', tag: 'Case Studies' },
   { path: '/esports', label: 'e-Sports Tournament Arena Engineering & Broadcast Production', tag: 'Arena' },
   { path: '/services', label: 'All Enterprise AV, Event & AI Engineering Services', tag: 'Services' },
   { path: '/events-services', label: 'Corporate Events, Expos & Hybrid Summit Production Hub', tag: 'Events' },
@@ -47,7 +63,10 @@ const CORE_PILLAR_LINKS = [
   { path: '/room-designer', label: 'Interactive 3D Conference Room Designer & BOM Calculator', tag: 'Interactive Tool' },
   { path: '/podium-teleprompter', label: 'AV Live Fold-Flat Podium Teleprompter — 17" Compact & 22" Flagship Stealth IPS', tag: 'Flagship Hardware' },
   { path: '/event-quote', label: '24-Hour Corporate Event & Stage Production Quote Engine', tag: 'Interactive Tool' },
-  { path: '/compare', label: 'Side-by-Side Enterprise Video Bar & Codec Comparison Tool', tag: 'Interactive Tool' },
+  { path: '/compare', label: 'Side-by-Side Enterprise Hardware & Agency Comparison Matrix', tag: 'Interactive Tool' },
+  { path: '/templates', label: 'Corporate Event Agenda Templates & Boardroom AV Checklists Hub', tag: 'Templates' },
+  { path: '/integrations', label: 'Zoom, Microsoft Teams, Webex, VoIP & Broadcast Integrations Directory', tag: 'Integrations' },
+  { path: '/calculators', label: 'Interactive PKR Boardroom/Event Budget & Video Bandwidth Calculators', tag: 'Calculator' },
 ];
 
 const REGIONAL_HUB_LINKS = [
@@ -164,6 +183,10 @@ export function HtmlSitemap() {
     FALLBACK_SERVICES_CATALOG.length +
     FALLBACK_BLOG_CATALOG.length +
     B2B_CORPORATE_LINKS.length +
+    CASE_STUDIES_CATALOG.length +
+    TEMPLATE_BLUEPRINTS.length +
+    INTEGRATION_BLUEPRINTS.length +
+    COMPARISON_PAGES.length +
     allProducts.length;
 
   const sitemapSchema = {
@@ -604,7 +627,98 @@ export function HtmlSitemap() {
           </section>
         </div>
 
-        {/* Section 8: Complete Verified Hardware Catalog (All 53 Canonical Product Pages) */}
+        {/* Section 7B: Programmatic Templates, Platform Integrations & Comparisons (20 Dedicated Guides) */}
+        <section className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm">
+          <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+            <div className="w-10 h-10 rounded-xl bg-[#00B4D8]/10 text-[#00B4D8] flex items-center justify-center">
+              <Layers className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-xl sm:text-2xl font-black text-[#1A2B4C]">
+                Programmatic Templates, Platform Integrations &amp; Comparisons ({TEMPLATE_BLUEPRINTS.length + INTEGRATION_BLUEPRINTS.length + COMPARISON_PAGES.length})
+              </h2>
+              <p className="text-xs text-gray-500">
+                Downloadable event &amp; boardroom checklists, certified software/hardware integration directories, and brand-vs-brand comparisons
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div>
+              <h3 className="text-xs font-black uppercase tracking-wider text-[#1A2B4C] mb-3">
+                Event &amp; Boardroom Checklists ({TEMPLATE_BLUEPRINTS.length})
+              </h3>
+              <div className="space-y-2">
+                {TEMPLATE_BLUEPRINTS.map((t) => (
+                  <Link
+                    key={t.slug}
+                    to={`/templates/${t.slug}`}
+                    className="block p-3 rounded-xl border border-gray-100 hover:border-[#00B4D8] hover:bg-[#00B4D8]/5 transition-all"
+                  >
+                    <span className="font-bold text-xs text-[#1A2B4C] block leading-snug">{t.title}</span>
+                    <span className="text-[10px] font-mono text-gray-400 block mt-0.5">/templates/{t.slug}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-black uppercase tracking-wider text-[#1A2B4C] mb-3">
+                Platform Integrations ({INTEGRATION_BLUEPRINTS.length})
+              </h3>
+              <div className="space-y-2">
+                {INTEGRATION_BLUEPRINTS.map((i) => (
+                  <Link
+                    key={i.slug}
+                    to={`/integrations/${i.slug}`}
+                    className="block p-3 rounded-xl border border-gray-100 hover:border-[#00B4D8] hover:bg-[#00B4D8]/5 transition-all"
+                  >
+                    <span className="font-bold text-xs text-[#1A2B4C] block leading-snug">{i.headline}</span>
+                    <span className="text-[10px] font-mono text-gray-400 block mt-0.5">/integrations/{i.slug}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-black uppercase tracking-wider text-[#1A2B4C] mb-3">
+                Brand &amp; Agency Comparisons ({COMPARISON_PAGES.length})
+              </h3>
+              <div className="space-y-2">
+                {COMPARISON_PAGES.map((c) => (
+                  <Link
+                    key={c.slug}
+                    to={`/compare/${c.slug}`}
+                    className="block p-3 rounded-xl border border-gray-100 hover:border-[#00B4D8] hover:bg-[#00B4D8]/5 transition-all"
+                  >
+                    <span className="font-bold text-xs text-[#1A2B4C] block leading-snug">{c.headline}</span>
+                    <span className="text-[10px] font-mono text-gray-400 block mt-0.5">/compare/{c.slug}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-6 pt-6 border-t border-gray-100">
+            <h3 className="text-xs font-black uppercase tracking-wider text-[#1A2B4C] mb-3">
+              Verified Enterprise Case Studies ({CASE_STUDIES_CATALOG.length})
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {CASE_STUDIES_CATALOG.map((cs) => (
+                <Link
+                  key={cs.slug}
+                  to={`/case-studies/${cs.slug}`}
+                  className="block p-3 rounded-xl border border-gray-100 hover:border-[#00B4D8] hover:bg-[#00B4D8]/5 transition-all"
+                >
+                  <span className="font-bold text-xs text-[#1A2B4C] block leading-snug">{cs.title}</span>
+                  <span className="text-[10px] font-mono text-gray-400 block mt-0.5">/case-studies/{cs.slug}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Section 8: Complete Verified Hardware Catalog (All 88 Canonical Product Pages) */}
         <section className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 pb-4 border-b border-gray-100">
             <div className="flex items-center gap-3">

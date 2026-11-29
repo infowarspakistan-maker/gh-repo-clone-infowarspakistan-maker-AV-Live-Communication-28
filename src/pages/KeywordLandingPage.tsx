@@ -4,6 +4,16 @@ import { ArrowRight, Phone, CheckCircle2, ShieldCheck, MapPin, Award, Clock } fr
 import { SEO } from '../components/SEO';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { RealProjectsAndClients } from '../components/RealProjectsAndClients';
+import { NEW_COMMERCIAL_PAGES, buildDualOfficeLocalBusinessGraph } from '../lib/silo-expansion-catalog';
+import {
+  RoomSizeSelectorWidget,
+  SmdLedPixelPitchCalculator,
+  AvRentalConfiguratorWidget,
+  SecpAgmChecklistWidget,
+  TechnicalSignalDiagram,
+  CityLocalProofBlock,
+  EnterpriseClientProofBar,
+} from '../components/EnterpriseWidgets';
 
 interface LandingConfig {
   title: string;
@@ -90,6 +100,17 @@ const LANDING_CONFIGS: Record<string, LandingConfig> = {
     primaryCtaText: 'Book a Free Demo at Our Johar Town Experience Center',
     primaryCtaLink: '/contact',
     locationCta: 'Visit Our Johar Town Experience Center in Lahore',
+    answerFirstVerdict: 'Headquartered in Johar Town Block N, Lahore, AV Live Communications executes corporate event management, P2.5 SMD LED wall rentals, 3D hologram stages, and Poly/Cisco/Logitech boardroom video conferencing across Pearl-Continental Lahore, Expo Centre Johar Town, Faletti’s, Nishat, Gulberg, and DHA with 15-minute callback SLA and warehouse-direct PKR pricing.',
+    comparisonTable: {
+      caption: 'Lahore Corporate Event & Boardroom AV Deployment Matrix (Direct Johar Town Warehouse PKR)',
+      headers: ['Lahore Venue / District', 'Typical Project Scope', 'Equipment Deployed', 'Reference Investment (PKR)'],
+      rows: [
+        ['Expo Centre Lahore & PC Hotel', 'Corporate Summit, AGM & International Trade Expo', 'P2.5 3840Hz Curved SMD Wall, Line-Array PA, Bosch Interpretation', 'Rs. 350,000 – Rs. 2,800,000'],
+        ['Gulberg & Main Boulevard HQs', '8–24 Seat Executive Boardroom Video Conferencing', 'Poly Studio X52/X72, Logitech Rally Bar, Samsung 75"–85" UHD', 'Rs. 640,000 – Rs. 2,450,000'],
+        ['DHA, Model Town & Sundar Industrial', 'Townhall Hybrid Broadcast & Multi-Site Zoom/Teams Bridge', '3-Cam 4K SDI Switcher, Mix-Minus Audio, Dual-ISP Failover', 'Rs. 185,000 – Rs. 650,000'],
+        ['Johar Town Experience Center', 'Live Hardware Demo, VC Camera Repair & Emergency Rental', 'Polycom Group 500, Cisco Room Kits, Fold-Flat Teleprompter', 'Free Demo / Rs. 35,000+ Daily Rent']
+      ]
+    },
     features: [
       'Local Johar Town Experience Center for Live Demos',
       '15-Minute Response SLA for Lahore Inquiries',
@@ -101,6 +122,10 @@ const LANDING_CONFIGS: Record<string, LandingConfig> = {
       {
         question: 'Where is AV Live located in Lahore?',
         answer: 'Our main Experience Center and Head Office is located in Johar Town, Lahore, where you can experience live 3D holograms, projection mapping, and Zoom/Teams room setups.'
+      },
+      {
+        question: 'Does AV Live cover Pearl-Continental, Nishat Hotel, and Expo Centre Lahore?',
+        answer: 'Yes. Because our main AV warehouse is minutes from Expo Centre Johar Town and Gulberg, we deliver rapid load-ins, overnight technical rehearsals, and zero-markup direct fleet pricing at every major Lahore venue.'
       }
     ]
   },
@@ -115,6 +140,17 @@ const LANDING_CONFIGS: Record<string, LandingConfig> = {
     primaryCtaText: 'Schedule a Consultation at Our Clifton Office',
     primaryCtaLink: '/contact',
     locationCta: 'Schedule a Consultation at Our Clifton Office in Karachi',
+    answerFirstVerdict: 'Serving Karachi’s banking, pharmaceutical, maritime, and industrial leaders across I.I. Chundrigar Road, Clifton, Shahrah-e-Faisal, Korangi, and Expo Centre Karachi, AV Live delivers turnkey Cisco/Poly boardroom telepresence, multi-camera hybrid AGM webcasting, P2.5 SMD LED exhibition stages, and 24/7 enterprise SLA support with FBR GST invoicing.',
+    comparisonTable: {
+      caption: 'Karachi Enterprise AV, Banking Telepresence & Corporate Event Matrix (PKR Reference)',
+      headers: ['Karachi Business Hub / Venue', 'Primary Enterprise Requirement', 'Certified Hardware / Stage Stack', 'Reference Investment (PKR)'],
+      rows: [
+        ['I.I. Chundrigar & Clifton Bank HQs', 'C-Suite Boardroom & Multi-Branch SIP/H.323 Video Conferencing', 'Cisco Room Kit EQ/Plus, Poly G7500, Bosch Delegate Mics', 'Rs. 895,000 – Rs. 3,450,000'],
+        ['Expo Centre Karachi (ITCN / IDEAS / Health)', 'Curved SMD LED Pavilions, 3D Holograms & Hybrid Broadcast', 'P2.5 3840Hz SMD Cabinets, 4K SDI Multi-Cam, Live Streaming', 'Rs. 450,000 – Rs. 4,200,000'],
+        ['Mövenpick, Marriott & PC Karachi', 'Pharma Symposiums, Medical Congresses & Corporate AGMs', 'Dual SMD Backdrops, Simultaneous Translation, Fold-Flat Prompter', 'Rs. 250,000 – Rs. 1,450,000'],
+        ['Korangi, SITE & Shahrah-e-Faisal', 'Factory PA Systems, VoIP IP-PBX & Daily VC Equipment Rental', 'Grandstream UCM6308, Bosch PAVIRO, Logitech Rally Bar Rental', 'Rs. 45,000+ Rent / Custom BoQ']
+      ]
+    },
     features: [
       'Clifton & Shahrah-e-Faisal Dedicated Engineering Support',
       'Corporate Expo & Gala Production Services',
@@ -126,6 +162,10 @@ const LANDING_CONFIGS: Record<string, LandingConfig> = {
       {
         question: 'Does AV Live handle corporate events in Clifton and DHA Karachi?',
         answer: 'Yes, our Karachi team provides complete on-site event production, SMD rental, sound, and conference room AV installations across Clifton, DHA, PECHS, and Korangi.'
+      },
+      {
+        question: 'Can AV Live manage hybrid AGMs and pharmaceutical congresses at Expo Centre Karachi or PC Karachi?',
+        answer: 'Yes. We provide complete P2.5 SMD LED staging, line-array audio, multi-camera broadcast switching, and two-way Zoom/Teams executive bridging across Karachi’s 5-star hotels and Expo Centre halls.'
       }
     ]
   },
@@ -140,6 +180,17 @@ const LANDING_CONFIGS: Record<string, LandingConfig> = {
     primaryCtaText: 'Request an On-Site Site Survey in Blue Area',
     primaryCtaLink: '/contact',
     locationCta: 'Request an On-Site Site Survey in Blue Area, Islamabad',
+    answerFirstVerdict: 'Trusted by federal ministries, diplomatic missions, UN agencies, World Bank, USAID, and telecom headquarters across Blue Area, Red Zone, Diplomatic Enclave, Serena Hotel, Marriott, and Jinnah Convention Centre Islamabad, AV Live delivers PPRA-compliant video conferencing, Bosch simultaneous interpretation booths, and turnkey summit staging with on-site standby engineers.',
+    comparisonTable: {
+      caption: 'Islamabad & Rawalpindi Diplomatic Summit, Ministry & Corporate AV Matrix (PKR Reference)',
+      headers: ['Islamabad / Rawalpindi Zone', 'Mission-Critical Scope', 'Certified Technology Stack', 'Reference Investment (PKR)'],
+      rows: [
+        ['Serena, Marriott & Jinnah Convention Centre', 'Diplomatic Policy Forums, UN & World Bank Hybrid Summits', 'Bosch Integrus Simultaneous Translation, P2.5 SMD Wall, 4K SDI', 'Rs. 380,000 – Rs. 3,500,000'],
+        ['Red Zone & Federal Ministries', 'Encrypted H.323/SIP Boardrooms & Council Delegate Mics', 'Polycom Group 500, Cisco Codec Pro, Bosch/VISSONIC Mics', 'Rs. 950,000 – Rs. 3,900,000'],
+        ['Blue Area, F-6, F-7 & G-5 Corporate Offices', 'Microsoft Teams Rooms, Zoom Rooms & Interactive Smart Boards', 'Poly Studio X50/X52, Logitech Rally Bar, Horion/Samsung 75"–85"', 'Rs. 399,000 – Rs. 1,650,000'],
+        ['Islamabad / Rawalpindi Short-Term Events', 'Daily Video Conference Kit Rental & Live Press Webcasting', 'Poly X70 / Rally Bar Flypack + Bonded Fiber/4G Streaming', 'Rs. 45,000 – Rs. 220,000 / Day']
+      ]
+    },
     features: [
       'Blue Area Commercial Hub Dedicated Team',
       'Government & Embassy Spec AV Integration',
@@ -151,6 +202,10 @@ const LANDING_CONFIGS: Record<string, LandingConfig> = {
       {
         question: 'Can AV Live perform on-site site surveys in Blue Area Islamabad?',
         answer: 'Yes, our Islamabad technical team performs complimentary site surveys for boardrooms and event venues in Blue Area, F-Sectors, and Rawalpindi.'
+      },
+      {
+        question: 'Do you supply Bosch simultaneous translation and PPRA-compliant quotes in Islamabad?',
+        answer: 'Yes. AV Live supplies ISO 4043 interpreter booths, Bosch IR simultaneous interpretation receivers, delegate conference mics, and full FBR GST/NTN + PPRA documentation for ministries, embassies, and multilateral forums in Islamabad.'
       }
     ]
   },
@@ -345,7 +400,181 @@ const LANDING_CONFIGS: Record<string, LandingConfig> = {
         answer: 'Absolutely. Our quotes include the LED panels, video processors, structural trussing, safe rigging, cabling, and the technical crew required for setup and operation.'
       }
     ]
-  }
+  },
+  'video-conference-equipment-rental': {
+    title: 'Video Conference Equipment on Rent in Pakistan | AV Live',
+    description: 'Rent Poly Studio X50/X70, Logitech Rally Bar, Polycom Group 500 & 75" displays daily or weekly in Lahore, Karachi & Islamabad with standby engineers.',
+    keywords: 'Video conference equipment on rent in Pakistan, rent Logitech Rally Bar Lahore, Polycom rental Karachi, video conferencing camera rental Islamabad, boardroom AV rent Pakistan, AV Live',
+    heroHeading: 'Video Conference Equipment on Rent in Pakistan (Daily & Weekly Plans)',
+    heroSubheading: 'Deploy certified Poly Studio X50/X70, Logitech Rally Bar, Polycom RealPresence Group 500, Bosch conference microphones, and 75"–85" 4K displays for AGMs, court hearings, board meetings, and hotel summits with an on-site standby engineer.',
+    pillar: 'Video Conferencing',
+    primaryCtaText: 'Get Instant VC Rental Quote (PKR)',
+    primaryCtaLink: '/event-quote',
+    locationCta: 'Same-Day Rental Dispatch in Lahore, Islamabad & Karachi',
+    answerFirstVerdict: 'AV Live Communications rents factory-calibrated video conferencing kits across Lahore, Islamabad, and Karachi from Rs. 35,000 per day—including Poly Studio X50/X70, Logitech Rally Bar + Expansion Mic Pods, Polycom Group 500 (12x optical PTZ), 75"–85" mobile 4K LED displays, and an on-site AV engineer with zero-echo Zoom/Teams/Webex testing prior to your meeting.',
+    comparisonTable: {
+      caption: '2026 Video Conference Equipment Rental Rate Card in Pakistan (PKR / Day)',
+      headers: ['Rental Package Tier', 'Included Hardware & Audio', 'Ideal Meeting / Event Use Case', 'Reference Daily Rate (PKR)'],
+      rows: [
+        ['Executive Boardroom Bar Rental', 'Logitech Rally Bar / Poly Studio X50 + Table Mic Pods + Stand', '6–16 Pax Hotel Boardroom Pitch, Audit or Arbitration', 'Rs. 35,000 – Rs. 55,000 / Day'],
+        ['Large Room Dual-4K + 75" Display Kit', 'Poly Studio X70/X72 or Group 500 + Samsung/Horion 75" 4K Trolley', '15–35 Pax Diplomatic Briefing, Press Conference or Court Hearing', 'Rs. 65,000 – Rs. 110,000 / Day'],
+        ['Hybrid AGM & Townhall VC Bridge', 'Multi-Cam 4K PTZ + Bosch Gooseneck Mics + Mix-Minus Zoom/Teams Bridge', '50–300 Pax Corporate AGM, Medical Congress or Multi-City Townhall', 'Rs. 135,000 – Rs. 295,000 / Day'],
+        ['Monthly Try-Before-You-Buy Lease', 'Dedicated Poly/Logitech/Cisco Room Kit + Remote SLA Monitoring', '30–90 Day Temporary Project Offices & Pilot Evaluations', 'Rs. 145,000 – Rs. 320,000 / Month']
+      ]
+    },
+    features: [
+      'Same-Day Dispatch from Lahore (Johar Town), Karachi (Clifton) & Islamabad (Blue Area)',
+      'Zero-Echo Acoustic Mix-Minus Calibration for Hotel Ballrooms & Conference Suites',
+      'Includes On-Site Standby AV Engineer, HDMI/USB-C Cabling & Pre-Call Rehearsal',
+      'Optional 4G/5G Bonded Failover Router for Uninterrupted Hybrid Zoom/Teams/Webex Calls',
+      '100% Rental-to-Own Credit Option Available on Qualifying Enterprise Hardware Orders'
+    ],
+    faqs: [
+      {
+        question: 'How much does video conference equipment rental cost per day in Pakistan?',
+        answer: 'Daily video conferencing kit rentals start from Rs. 35,000/day for an executive Logitech Rally Bar or Poly Studio X50 setup and range up to Rs. 295,000/day for full multi-camera ballroom hybrid bridges with Bosch microphones and standby engineers.'
+      },
+      {
+        question: 'Do your video conference rentals include an operator and pre-meeting technical test?',
+        answer: 'Yes. Every corporate rental includes delivery, tripod/trolley mounting, live Zoom/Teams/Webex/SIP test call with your remote participants 2 hours before start time, and an on-site standby engineer throughout the session.'
+      },
+      {
+        question: 'Can we rent a 75-inch or 85-inch 4K display together with the video conference camera?',
+        answer: 'Yes. We supply wheeled floor-stand Samsung 75"/85" 4K displays and Horion interactive touch panels bundled with our Poly, Cisco, and Logitech video bars.'
+      }
+    ]
+  },
+  'video-conference-repair-sla': {
+    title: 'Video Conference Repair, Calibration & SLA (AMC) | AV Live',
+    description: 'Authorized video conference camera repair, firmware recovery & Annual Maintenance Contracts (SLA/AMC) for Polycom, Cisco, Logitech & Yealink in Pakistan.',
+    keywords: 'Video conference camera repairs Pakistan, Polycom repair Lahore, Cisco Room Kit support Karachi, video conference SLA AMC Pakistan, Logitech Rally Bar repair Islamabad, AV Live',
+    heroHeading: 'Video Conference Repair, Firmware Recovery & Annual SLA (AMC) in Pakistan',
+    heroSubheading: 'Restore faulty Polycom Group 500 codecs, EagleEye PTZ cameras, Cisco Room Kits, Logitech Rally Bars, and Bosch conference systems—or protect your boardrooms year-round with 15-minute remote SLA response and 4-hour hot-swap replacement units.',
+    pillar: 'Video Conferencing',
+    primaryCtaText: 'Book Diagnostic Bench or Annual SLA',
+    primaryCtaLink: '/contact',
+    locationCta: 'Certified Hardware Repair Lab in Lahore + Field Engineers in Karachi & Islamabad',
+    answerFirstVerdict: 'AV Live Communications operates Pakistan’s specialized boardroom video conferencing repair bench and enterprise Annual Maintenance Contract (SLA/AMC) program. We service HP Poly (Polycom Group 500, EagleEye IV PTZ, Studio X-Series), Cisco Room Kits, Logitech Rally Bar/Plus, Yealink, and Bosch audio with 15-minute remote troubleshooting, preventative quarterly calibration, and hot-swap loaner units.',
+    comparisonTable: {
+      caption: '2026 Video Conferencing Repair & Enterprise Annual Maintenance SLA Plans (PKR)',
+      headers: ['Support / Repair Tier', 'Covered Hardware & Faults', 'Response & Resolution SLA', 'Reference Pricing (PKR)'],
+      rows: [
+        ['On-Demand Hardware Repair & Diagnostic', 'PTZ motor/lens faults, HDMI/HDCI ports, mic pod failure, firmware brick recovery', '24–48 Hr Bench Diagnostic • Genuine OEM Spare Parts', 'Rs. 15,000 Diagnostic + Parts'],
+        ['Bronze Preventative AMC (Per Room / Yr)', 'Quarterly firmware updates, Teams/Zoom re-auth, acoustic check & remote support', 'Next-Business-Day On-Site • 30-Min Remote Callback', 'Rs. 65,000 – Rs. 95,000 / Year'],
+        ['Silver Enterprise SLA (5–15 Rooms)', 'Priority field visits in Lahore, Karachi & Islamabad + quarterly RT60 tuning', '15-Min Remote SLA • Same-Day On-Site Dispatch', 'Rs. 85,000 – Rs. 140,000 / Room / Yr'],
+        ['Gold Zero-Downtime Hot-Swap SLA', 'C-Suite boardrooms & banking command centers with identical standby loaner codec', '15-Min Remote SLA • 4-Hour Hot-Swap Replacement Unit', 'Rs. 165,000 – Rs. 245,000 / Room / Yr']
+      ]
+    },
+    features: [
+      'Component-Level Diagnostics for Polycom Group 500, EagleEye IV PTZ & Poly Studio X-Series',
+      'Cisco RoomOS / Touch 10 / Navigator & Logitech CollabOS / Rally Mic Hub Troubleshooting',
+      'Hot-Swap Standby Units for Mission-Critical C-Suite Boardrooms & Banking HQs',
+      'Acoustic Re-Calibration, SIP/H.323 Firewall Port Audits & VLAN QoS Optimization',
+      'Nationwide Multi-Branch Annual Maintenance Contracts (AMC) with FBR GST Compliance'
+    ],
+    faqs: [
+      {
+        question: 'Can you repair legacy Polycom RealPresence Group 500 codecs and EagleEye IV PTZ cameras in Pakistan?',
+        answer: 'Yes. Our Lahore engineering lab repairs EagleEye IV PTZ motors, HDCI cables, power modules, firmware locks, and RealPresence microphone arrays, and supplies verified replacement components nationwide.'
+      },
+      {
+        question: 'What is included in an Annual Video Conferencing SLA / AMC with AV Live?',
+        answer: 'Our enterprise SLAs include scheduled quarterly preventative maintenance, Microsoft Teams Rooms / Zoom Rooms / Cisco RoomOS firmware updates, acoustic tuning, priority 15-minute engineering response, and optional 4-hour hot-swap replacement hardware.'
+      },
+      {
+        question: 'Do you service video conferencing rooms that were originally installed by another vendor?',
+        answer: 'Yes. We begin with a one-time room health and wiring audit across your Poly, Cisco, Logitech, Yealink, or Bosch rooms and onboard them directly into our nationwide SLA program.'
+      }
+    ]
+  },
+  'virtual-event-platform-pakistan': {
+    title: 'Virtual & Hybrid Event Platform in Pakistan | AV Live',
+    description: 'Turnkey virtual & hybrid event platform in Pakistan with local PKR pricing, physical P2.5 SMD broadcast studio, AI B2B matchmaking & ISO/GDPR/WCAG compliance.',
+    keywords: 'Virtual event platform Pakistan, hybrid event platform Pakistan, virtual expo platform Lahore Karachi Islamabad, vFairs alternative Pakistan, online conference platform PKR, AV Live',
+    heroHeading: 'Virtual & Hybrid Event Platform + Broadcast Studio in Pakistan',
+    heroSubheading: 'Unlike software-only global platforms that charge USD licenses without local production crews, AV Live unifies an enterprise virtual expo & conference portal with our physical P2.5 SMD stage, 4K SDI multi-cam studio, and local PKR pricing.',
+    pillar: 'Event Management',
+    primaryCtaText: 'Request Hybrid Platform + Studio BoQ',
+    primaryCtaLink: '/event-quote',
+    locationCta: 'Physical Broadcast Studios & On-Site Crew in Lahore, Karachi & Islamabad',
+    answerFirstVerdict: 'Global virtual event platforms (such as vFairs, Airmeet, or Zoom Events) bill in USD and leave Pakistani organizers to source separate camera crews, audio engineers, and hotel internet failover. AV Live delivers a unified Virtual + Physical Hybrid Event package in PKR—combining branded registration, virtual exhibition booths, B2B matchmaking, live Q&A/polling, ISO-aligned stream security, WCAG 2.2 AA accessibility, and full physical stage production.',
+    comparisonTable: {
+      caption: 'AV Live Turnkey Hybrid Platform + Onsite AV vs. Software-Only Global Virtual Platforms',
+      headers: ['Capability & Compliance Layer', 'AV Live Hybrid Platform + In-House Broadcast Studio', 'Software-Only Global SaaS (vFairs / Airmeet / Zoom Events)'],
+      rows: [
+        ['Billing & Procurement Currency', 'Local PKR with FBR GST/NTN & PPRA Compliance', 'USD Credit Card / Wire Only (FX Exposure, No Local GST)'],
+        ['Physical Stage & 4K Broadcast Crew', '100% Included (P2.5 SMD Wall, 4K SDI Switchers, Mix-Minus Audio)', 'Not Included — Requires Separate Local AV Vendor Coordination'],
+        ['Virtual Lobby, Booths & Matchmaking', 'Custom Branded Portal, Sponsor Booths, Live Q&A, Polls & Analytics', 'Included Software Portal Only'],
+        ['Security & Accessibility Readiness', 'AES-256 Encrypted Streams, GDPR Consent Logs, WCAG 2.2 AA UI', 'SOC 2 / ISO 27001 / GDPR Cloud SaaS'],
+        ['Typical Turnkey Event Budget (PKR)', 'Rs. 380,000 – Rs. 1,650,000 (Platform + Studio Combined)', '$4,500 – $18,000+ USD Software + Separate Local AV Cost']
+      ]
+    },
+    features: [
+      'Unified Virtual Conference Portal + Physical Hotel Ballroom / Studio Production in One PKR Contract',
+      'Branded Registration, QR Check-In, Virtual Sponsor Booths, Lead Capture & B2B Matchmaking',
+      'Enterprise Security & Compliance: Encrypted RTMP/SRT Ingest, Role-Based Access, GDPR Consent & WCAG 2.2 AA',
+      'Zero-Echo Two-Way Bridging for Remote Keynotes via Zoom, Microsoft Teams, Webex & vMix Call',
+      'Dedicated Dual-ISP Fiber + 4G/5G Bonded Redundancy with Live Analytics & Post-Event Recording'
+    ],
+    faqs: [
+      {
+        question: 'How does AV Live compare to global virtual event platforms like vFairs or Zoom Events for Pakistani organizations?',
+        answer: 'While global SaaS tools provide software portals in USD, they do not own physical cameras, P2.5 SMD LED walls, audio mixers, or on-site broadcast engineers in Pakistan. AV Live bundles both the branded virtual/hybrid platform AND the complete physical production crew in one transparent PKR contract.'
+      },
+      {
+        question: 'Can you run a hybrid international trade expo with both physical booths and virtual international buyers?',
+        answer: 'Yes. We combine physical exhibition pavilions at Expo Centre Lahore/Karachi or Jinnah Convention Centre Islamabad with a live virtual booth directory, B2B video matchmaking rooms, and multi-track 4K keynote live streams.'
+      },
+      {
+        question: 'Does your hybrid event setup meet banking, UN, and diplomatic security requirements?',
+        answer: 'Yes. We support private SSO/token-gated attendee access, AES-256 encrypted SRT/RTMPS broadcast streams, local cloud recording custody, and WCAG 2.2 AA accessible interfaces for financial, healthcare, and diplomatic summits.'
+      }
+    ]
+  },
+  'simultaneous-interpretation-exhibition-av': {
+    title: 'Simultaneous Interpretation & Exhibition AV Pakistan | AV Live',
+    description: 'Bosch Integrus simultaneous translation systems, ISO 4043 booths, curved P2.5 SMD LED displays & exhibition AV management in Islamabad, Lahore & Karachi.',
+    keywords: 'Simultaneous translation systems Pakistan, simultaneous interpretation equipment Islamabad, curved SMD LED displays Pakistan, exhibition management AV Lahore Karachi, Bosch Integrus rental, AV Live',
+    heroHeading: 'Simultaneous Interpretation Systems & Curved SMD Exhibition AV in Pakistan',
+    heroSubheading: 'Engineered for diplomatic conferences, UN/World Bank policy forums, and mega trade exhibitions across Jinnah Convention Centre Islamabad, Serena Hotel, Expo Centre Lahore, and Expo Centre Karachi.',
+    pillar: 'Event Management',
+    primaryCtaText: 'Request Diplomatic / Expo Technical BoQ',
+    primaryCtaLink: '/event-quote',
+    locationCta: 'In-House Bosch Translation Fleet & Curved P2.5 SMD Inventory Nationwide',
+    answerFirstVerdict: 'AV Live Communications supplies complete diplomatic simultaneous interpretation systems (ISO 4043 soundproof interpreter booths, digital IR/RF language transmitters, multi-channel delegate headsets, and Bosch/VISSONIC discussion microphones) alongside curved fine-pitch P2.5 3840Hz SMD LED exhibition backdrops, custom 3D truss pavilions, and hybrid webcast bridging across Islamabad, Lahore, and Karachi.',
+    comparisonTable: {
+      caption: 'Simultaneous Interpretation & Mega-Exhibition AV Specification Matrix (Pakistan PKR)',
+      headers: ['Diplomatic / Expo Subsystem', 'Engineering Specification', 'Typical Capacity & Venues', 'Reference Rental Tier (PKR)'],
+      rows: [
+        ['Simultaneous Interpretation (2–4 Languages)', 'ISO 4043 Dual-Person Soundproof Booths + Digital IR/RF Transmitters + Receivers', '100–600 Delegates • Serena, Marriott, Jinnah Convention Centre', 'Rs. 185,000 – Rs. 680,000 / Day'],
+        ['Digital Delegate Conference Mic System', 'Bosch / VISSONIC Chairman & Delegate Gooseneck Units with Camera Auto-Tracking', '20–120 Roundtable Seats • Ministries, Embassies & Boards', 'Rs. 140,000 – Rs. 520,000 / Day'],
+        ['Curved P2.5 3840Hz SMD LED Stage Wall', 'Concave/Convex Die-Cast P2.5 Cabinets + Novastar 4K Scaling + Fold-Flat Prompter', '300–2,000 Pax • Expo Centre Lahore/Karachi & Hotel Ballrooms', 'Rs. 260,000 – Rs. 950,000 / Day'],
+        ['Turnkey Trade Expo Pavilion & Hybrid Broadcast', 'Custom 3D Aluminum Truss, Pavilion LED Fascia, Line-Array PA & Multi-Cam Stream', 'National Trade Shows, IDEAS, ITCN, Health & Pharma Expos', 'Rs. 650,000 – Rs. 3,800,000 / Event']
+      ]
+    },
+    features: [
+      'ISO 4043 Compliant Soundproof Interpreter Booths & Interference-Free Digital IR Headsets',
+      'Multi-Language Audio Routing Directly Into Zoom, Microsoft Teams & YouTube Hybrid Channels',
+      'Curved P2.5 3840Hz Broadcast-Grade SMD LED Walls with Zero Moiré Flicker on 4K Cameras',
+      'Bosch & VISSONIC Chairman/Delegate Discussion Microphones with Auto-PTZ Speaker Tracking',
+      'Proven Execution for World Bank Group, USAID, UN Agencies, NIMA & Major National Expos'
+    ],
+    faqs: [
+      {
+        question: 'Can remote Zoom or Microsoft Teams participants hear our live simultaneous translation channels?',
+        answer: 'Yes. Unlike conventional translation vendors that only serve physical room headsets, AV Live routes each interpreter booth directly into Zoom’s multi-language audio interpretation channels so remote global delegates select English, Urdu, Chinese, Arabic, or French live.'
+      },
+      {
+        question: 'Do you supply curved SMD LED screens for trade exhibitions at Expo Centre Lahore and Karachi?',
+        answer: 'Yes. We own high-refresh 3840Hz P2.5 curved SMD LED cabinets, structural aluminum trussing, Novastar 4K processors, and floor-to-ceiling exhibition booth displays deployed by our in-house rigging engineers.'
+      },
+      {
+        question: 'How many delegates can your simultaneous interpretation receivers support at one summit?',
+        answer: 'Our in-house digital infrared (IR) and encrypted RF inventory scales from 50-seat bilateral meetings to 1,000+ delegate international conventions with full spare headset buffers on site.'
+      }
+    ]
+  },
+  ...NEW_COMMERCIAL_PAGES,
 };
 
 export function KeywordLandingPage() {
@@ -394,6 +623,7 @@ export function KeywordLandingPage() {
         schema={{
           "@context": "https://schema.org",
           "@graph": [
+            ...(config.city ? buildDualOfficeLocalBusinessGraph() : []),
             {
               "@type": "WebPage",
               "@id": `https://avlive.com.pk/${slug}`,
@@ -402,6 +632,35 @@ export function KeywordLandingPage() {
               "url": `https://avlive.com.pk/${slug}`,
               "publisher": { "@id": "https://avlive.com.pk/#organization" }
             },
+            ...(slug === 'smd-led-screen-wall-rental-pakistan'
+              ? [{
+                  "@type": "Product",
+                  "@id": `https://avlive.com.pk/${slug}#product`,
+                  "name": "P2.6 Indoor & P3.9 Outdoor SMD LED Screen Wall Rental Pakistan",
+                  "description": config.description,
+                  "brand": { "@type": "Brand", "name": "AV Live Communications" },
+                  "offers": {
+                    "@type": "AggregateOffer",
+                    "priceCurrency": "PKR",
+                    "lowPrice": 95000,
+                    "highPrice": 1450000,
+                    "offerCount": 4,
+                    "availability": "https://schema.org/InStock"
+                  }
+                }]
+              : []),
+            ...(slug === '3d-hologram'
+              ? [{
+                  "@type": "VideoObject",
+                  "@id": "https://avlive.com.pk/3d-hologram#showcase-video",
+                  "name": "3D Hologram Display & Stage Projection Mapping Showcase in Pakistan",
+                  "description": "Live corporate product launch 3D hologram pods, holographic fan arrays, and Pepper's Ghost stage projection executed by AV Live across Lahore, Karachi, and Islamabad.",
+                  "thumbnailUrl": "https://avlive.com.pk/images/projects/novo-nordisk-ryzodeg-smd-launch.webp",
+                  "uploadDate": "2026-03-01",
+                  "contentUrl": "https://avlive.com.pk/3d-hologram",
+                  "publisher": { "@id": "https://avlive.com.pk/#organization" }
+                }]
+              : []),
             {
               "@type": "Service",
               "name": config.heroHeading,
@@ -540,7 +799,26 @@ export function KeywordLandingPage() {
             <p className="text-[10px] text-gray-500 font-medium">FBR GST/NTN Compliant Proposals</p>
           </Link>
         </div>
+        <div className="max-w-7xl mx-auto mt-3 pt-3 border-t border-gray-200/80 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[11px] font-bold text-slate-600">
+          <span className="inline-flex items-center gap-1.5"><CheckCircle2 size={13} className="text-emerald-600" /> FBR GST &amp; NTN Registered</span>
+          <span className="inline-flex items-center gap-1.5"><CheckCircle2 size={13} className="text-emerald-600" /> PPRA Government &amp; Diplomatic Tender Ready</span>
+          <span className="inline-flex items-center gap-1.5"><CheckCircle2 size={13} className="text-emerald-600" /> OEM Manufacturer Authorization Letters (MAL)</span>
+          <span className="inline-flex items-center gap-1.5"><CheckCircle2 size={13} className="text-emerald-600" /> ISO-Aligned Encrypted Streams &amp; WCAG 2.2 AA</span>
+        </div>
       </section>
+
+      {/* Route-Specific Interactive Enterprise Module */}
+      {slug === 'video-conference-in-pakistan' && <RoomSizeSelectorWidget />}
+      {slug === 'smd-led-screen-wall-rental-pakistan' && <SmdLedPixelPitchCalculator />}
+      {slug === 'av-equipment-rental' && <AvRentalConfiguratorWidget />}
+      {slug === 'agm-shareholder-meeting-live-streaming' && <SecpAgmChecklistWidget />}
+      {slug === 'live-surgery-medical-conference-broadcast' && <TechnicalSignalDiagram variant="live-surgery" />}
+      {slug === 'event-management-in-pakistan' && <EnterpriseClientProofBar />}
+      {(slug === 'lahore' || slug === 'karachi' || slug === 'islamabad') && (
+        <CityLocalProofBlock
+          city={slug === 'lahore' ? 'Lahore' : slug === 'karachi' ? 'Karachi' : 'Islamabad'}
+        />
+      )}
 
       {/* Answer-First Verdict & Semantic Specification/Pricing Comparison Table (AEO / GEO Standard) */}
       <section className="max-w-7xl mx-auto px-3 sm:px-6 pt-6 lg:pt-10">
@@ -746,11 +1024,16 @@ export function KeywordLandingPage() {
                 <li><Link to="/services/corporate-events" className="hover:underline">Corporate Event Production Services</Link></li>
                 <li><Link to="/services/hybrid-events" className="hover:underline">Hybrid Event Production</Link></li>
                 <li><Link to="/av-equipment-rental" className="hover:underline">AV &amp; SMD Screen Equipment Rental</Link></li>
+                <li><Link to="/smd-led-screen-wall-rental-pakistan" className="hover:underline">SMD LED Screen Wall Rental (P2.6 / P3.9)</Link></li>
+                <li><Link to="/line-array-sound-stage-lighting-rental" className="hover:underline">Line-Array Sound &amp; Stage Lighting Rental</Link></li>
+                <li><Link to="/agm-shareholder-meeting-live-streaming" className="hover:underline">SECP Hybrid AGM &amp; Shareholder Streaming</Link></li>
+                <li><Link to="/live-surgery-medical-conference-broadcast" className="hover:underline">Live Surgery &amp; Medical 4K Broadcast</Link></li>
                 <li><Link to="/live-streaming-services" className="hover:underline">Live Streaming Services</Link></li>
                 <li><Link to="/services/boardroom-integration" className="hover:underline">Boardroom AV Integration &amp; Design</Link></li>
                 <li><Link to="/services/expo-organizing" className="hover:underline">Expo &amp; Trade Show Organizing</Link></li>
                 <li><Link to="/esports" className="hover:underline">e-Sports Arena Production</Link></li>
                 <li><Link to="/3d-hologram" className="hover:underline">3D Hologram Display Stages</Link></li>
+                <li><Link to="/case-studies" className="hover:underline">Verified Pakistan Case Studies</Link></li>
               </ul>
             </div>
 

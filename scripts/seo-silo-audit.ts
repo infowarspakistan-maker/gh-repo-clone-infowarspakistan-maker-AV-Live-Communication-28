@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { buildDynamicSitemapXml } from '../src/lib/sitemap-generator';
+import { BLUEPRINT_SINGLE_HOP_301_ALIASES } from '../src/lib/silo-expansion-catalog';
 
 const BASE_URL = 'http://localhost:3000';
 const CANONICAL_ORIGIN = 'https://avlive.com.pk';
@@ -156,7 +157,13 @@ async function runAudit() {
   // Add Navbar Mega-Menu global edges (present on every page via React Navbar + /sitemap)
   const navbarMegaMenuLinks = [
     '/', '/shop', '/brands', '/services', '/solutions', '/sitemap', '/about', '/contact', '/blog', '/guides',
+    '/templates', '/integrations', '/calculators', '/compare',
     '/video-conference', '/video-conference-in-pakistan', '/event-management-in-pakistan',
+    '/smd-led-screen-wall-rental-pakistan', '/line-array-sound-stage-lighting-rental',
+    '/agm-shareholder-meeting-live-streaming', '/live-surgery-medical-conference-broadcast',
+    '/guides/smd-led-wall-rental-cost-pakistan', '/case-studies',
+    '/video-conference-equipment-rental', '/video-conference-repair-sla',
+    '/virtual-event-platform-pakistan', '/simultaneous-interpretation-exhibition-av',
     '/services/boardroom-integration', '/services/corporate-events',
     '/projection-mapping', '/services/ai-automation', '/services/ai-development', '/services/ai-agents-workers',
     '/voip-service-providers', '/room-designer', '/av-equipment-rental', '/3d-hologram',
@@ -301,7 +308,29 @@ async function runAudit() {
     '/corporate-event-management': '/event-management-in-pakistan',
     '/corporate-event-management-pakistan': '/event-management-in-pakistan',
     '/services/video-conferencing-solutions': '/services/boardroom-integration',
-    '/services/corporate-event-management': '/services/corporate-events'
+    '/services/corporate-event-management': '/services/corporate-events',
+    // v4.28 Programmatic Hubs Shorthand & Unknown Child 1-Hop 301s
+    '/template': '/templates',
+    '/integration': '/integrations',
+    '/calculator': '/calculators',
+    '/bandwidth-calculator': '/calculators',
+    '/budget-calculator': '/calculators',
+    '/templates/unknown-tpl-999': '/templates',
+    '/integrations/unknown-int-999': '/integrations',
+    '/compare/unknown-cmp-999': '/compare',
+    // v4.29 4-Tier Competitor Gap Commercial Shorthand 1-Hop 301s
+    '/vc-rental': '/video-conference-equipment-rental',
+    '/video-conferencing-rental': '/video-conference-equipment-rental',
+    '/video-conference-repair': '/video-conference-repair-sla',
+    '/video-conference-sla': '/video-conference-repair-sla',
+    '/av-amc': '/video-conference-repair-sla',
+    '/virtual-event-platform': '/virtual-event-platform-pakistan',
+    '/hybrid-event-platform': '/virtual-event-platform-pakistan',
+    '/simultaneous-translation': '/simultaneous-interpretation-exhibition-av',
+    '/exhibition-management-pakistan': '/simultaneous-interpretation-exhibition-av',
+    // v4.30 Zero-Cannibalization Blueprint Single-Hop 301 Aliases (17 aliases + unknown case-study fallback)
+    ...BLUEPRINT_SINGLE_HOP_301_ALIASES,
+    '/case-studies/unknown-case-study-999': '/case-studies'
   };
 
   let redirectPassCount = 0;
@@ -316,6 +345,27 @@ async function runAudit() {
     }
   }
   console.log(`Single-Hop 301 Canonical & GSC Redirects: ${redirectPassCount}/${redirectEntries.length}`);
+
+  // Verify Production Host + Path Combined Single-Hop 301 Consolidation
+  const hostRedirectChecks = [
+    { host: 'www.avlive.com.pk', path: '/video-conference-in-pakistan', expected: 'https://avlive.com.pk/video-conference-in-pakistan' },
+    { host: 'av-live.com.pk', path: '/', expected: 'https://avlive.com.pk' },
+    { host: 'www.av-live.com.pk', path: '/video-conferencing-solutions-pakistan', expected: 'https://avlive.com.pk/video-conference-in-pakistan' },
+  ];
+  let hostPassCount = 0;
+  for (const hc of hostRedirectChecks) {
+    const res = await fetch(`${BASE_URL}${hc.path}`, {
+      redirect: 'manual',
+      headers: { 'x-forwarded-host': hc.host }
+    });
+    const loc = res.headers.get('location') || '';
+    if (res.status === 301 && loc === hc.expected) {
+      hostPassCount++;
+    } else {
+      console.log(`  Host 301 mismatch on ${hc.host}${hc.path}: status=${res.status}, location=${loc}, expected=${hc.expected}`);
+    }
+  }
+  console.log(`Canonical Host + Path Single-Hop 301 Consolidation: ${hostPassCount}/${hostRedirectChecks.length}`);
 
   const pagesWithIssues = results.filter(r => r.issues.length > 0);
   if (pagesWithIssues.length > 0) {

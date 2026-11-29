@@ -33,6 +33,7 @@ import { BlurProductImage } from '../components/BlurProductImage';
 import { useCurrency } from '../contexts/CurrencyContext';
 import { buildProductImageSeo } from '../lib/image-seo';
 import { cleanRichTextHtml } from '../lib/html-sanitize';
+import { BrandEngineeringEnrichment } from '../components/EnterpriseWidgets';
 import {
   EBAY_ROOM_SIZE_FACETS,
   EBAY_FORM_FACTOR_FACETS,
@@ -1251,19 +1252,22 @@ export function Shop() {
 
         {/* Authorized Brand Hub Executive Engineering Summary (SSR-to-CSR Parity on /brands/:brandSlug) */}
         {activeSingleBrandName && (
-          <div className="mb-4 bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 shadow-xs">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#00B4D8]">
-                Authorized {activeSingleBrandName} Enterprise Partner &amp; Systems Integrator — Pakistan
-              </span>
-              <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full w-fit">
-                PTA Compliant • FBR GST Invoice • 1–3 Year Local Warranty
-              </span>
+          <>
+            <div className="mb-4 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                <span className="text-xs font-semibold text-[#00B4D8]">
+                  Authorized {activeSingleBrandName} Enterprise Partner &amp; Systems Integrator · Pakistan
+                </span>
+                <span className="text-xs font-medium text-slate-500">
+                  PTA Compliant · FBR GST Invoice · 1–3 Year Local Warranty
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm font-medium text-[#1A2B4C] leading-relaxed">
+                AV Live Communications supplies genuine <strong>{activeSingleBrandName}</strong> hardware across Lahore, Karachi, and Islamabad. Every unit includes verified OEM MPN and GS1 GTIN identifiers, official local warranty coverage, and turnkey boardroom or network integration by our certified engineering teams.
+              </p>
             </div>
-            <p className="text-xs sm:text-sm font-semibold text-[#1A2B4C] leading-relaxed">
-              AV Live Communications supplies genuine <strong>{activeSingleBrandName}</strong> hardware across Lahore, Karachi, and Islamabad. Every unit includes verified OEM MPN and GS1 GTIN identifiers, official local warranty coverage, and turnkey boardroom or network integration by our certified engineering teams.
-            </p>
-          </div>
+            {activeSingleBrandSlug && <BrandEngineeringEnrichment brandSlug={activeSingleBrandSlug} />}
+          </>
         )}
 
         {/* Featured Poly Studio X50 4K + TC8 Special Offer Banner Associated with Brochure Popup */}

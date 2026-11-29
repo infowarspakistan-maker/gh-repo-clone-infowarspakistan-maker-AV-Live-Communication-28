@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowRight, Loader2, Info, Phone, ShieldCheck, Clock, Award, MapPin, CheckCircle2, Sparkles } from 'lucide-react';
+import { ArrowRight, Loader2, Info, Phone, ShieldCheck, Clock, Award, MapPin, CheckCircle2 } from 'lucide-react';
 import { getAllServices } from '../../lib/firebase/firestore-helpers';
 import { FALLBACK_SERVICES_CATALOG, mergeWithFallbackServices, EnrichedService } from '../../lib/services-catalog';
 import { optimizeGalleryImageUrl } from '../../lib/image-optimize';
 import { DeepQueryModal } from '../../components/DeepQueryModal';
 import { SEO } from '../../components/SEO';
 import { Breadcrumbs } from '../../components/Breadcrumbs';
+import { TechnicalSignalDiagram } from '../../components/EnterpriseWidgets';
 import { buildEditorialImageSeo, buildImageObjectSchema } from '../../lib/image-seo';
 import { cleanRichTextHtml } from '../../lib/html-sanitize';
 
@@ -207,10 +208,9 @@ export function ServiceDetail() {
            </div>
         )}
         <div className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 relative z-10 w-full overflow-hidden">
-          <div className="inline-flex items-center gap-1.5 bg-[#00B4D8]/15 border border-[#00B4D8]/30 text-[#00B4D8] px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-2.5 w-fit">
-            <Sparkles size={12} />
-            <span>Lahore (Johar Town &amp; DHA) • Karachi • Islamabad</span>
-          </div>
+          <p className="text-xs font-semibold text-[#38BDF8] mb-2">
+            Lahore (Johar Town HQ) · Karachi (CTC Building, Clifton) · Islamabad (Blue Area)
+          </p>
           <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black mb-2.5 max-w-4xl tracking-tight leading-tight break-words">
             {service.localizedH1 || service.title}
           </h1>
@@ -281,16 +281,27 @@ export function ServiceDetail() {
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mt-12 grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-12 w-full overflow-hidden">
         {/* Content */}
         <div className="w-full min-w-0 space-y-12">
-          <div className="bg-white rounded-[3rem] p-6 sm:p-12 border border-gray-100 shadow-sm w-full overflow-hidden">
+          <div className="bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 w-full overflow-hidden">
             {/* Answer-First Turnkey Engineering Summary */}
-            <div className="bg-[#1A2B4C]/5 border-l-4 border-[#00B4D8] rounded-2xl p-6 mb-8">
-              <span className="block text-[11px] font-black uppercase tracking-widest text-[#00B4D8] mb-2">
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 sm:p-6 mb-8">
+              <span className="block text-xs font-semibold text-[#00B4D8] mb-1.5">
                 Answer-First Service Overview
               </span>
-              <p className="text-sm sm:text-base font-bold text-[#1A2B4C] leading-relaxed">
+              <p className="text-sm sm:text-base font-medium text-[#1A2B4C] leading-relaxed">
                 <strong>{service.title}</strong> by AV Live Communications delivers turnkey engineering, certified hardware staging, and on-site execution across <strong>Lahore, Karachi, Islamabad, and nationwide Pakistan</strong>—backed by a 15-minute consultation SLA, 24-hour custom Bill of Materials (BoM) proposals, and official FBR GST/NTN compliance.
               </p>
             </div>
+
+            {service.slug === 'hybrid-events' && (
+              <div className="mb-8 space-y-4">
+                <TechnicalSignalDiagram variant="hybrid-broadcast" compact />
+                <div className="flex flex-wrap gap-3 text-xs font-semibold text-[#00B4D8]">
+                  <Link to="/agm-shareholder-meeting-live-streaming" className="hover:underline">SECP Hybrid AGM Live Streaming →</Link>
+                  <Link to="/live-surgery-medical-conference-broadcast" className="hover:underline">Live Surgery 4K Medical Broadcast →</Link>
+                  <Link to="/case-studies/multi-campus-hybrid-university-conference-lahore" className="hover:underline">Hybrid University Case Study (Lahore) →</Link>
+                </div>
+              </div>
+            )}
 
             {/* Semantic HTML Service Architecture & SLA Matrix */}
             <div className="mb-10 overflow-x-auto rounded-2xl border border-gray-200">

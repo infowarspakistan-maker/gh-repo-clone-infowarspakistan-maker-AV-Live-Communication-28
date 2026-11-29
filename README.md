@@ -8,22 +8,23 @@ Welcome to the **AV Live Communications** source code repository and platform bl
 
 | Endpoint / File | Purpose | Live Count / Status |
 | :--- | :--- | :--- |
-| **`/sitemap.xml`** (`public/sitemap.xml`) | Dynamic XML 1.0 Sitemap synced from Firestore + synchronous fallback catalogs | **193 Canonical URLs** (72 Static/Brand/Geo/Pillar including `/sitemap`, `/video-conference-in-pakistan`, `/event-management-in-pakistan`, `/video-conference`, `/brands/samsung`, `/brands/tcl` & `/user-data-deletion`, 88 Products, 13 Categories, 9 Services, 11 Blogs) |
-| **`/sitemap`** (`src/pages/HtmlSitemap.tsx`) | Human & Googlebot HTML Sitemap & Enterprise Hardware Directory (all 193 URLs within 2 clicks) | Active (Linked in Navbar & Footer) |
+| **`/sitemap.xml`** (`public/sitemap.xml`) | Dynamic XML 1.0 Sitemap synced from Firestore + synchronous fallback catalogs | **232 Canonical URLs** (108 Static/Programmatic/Brand/Geo/Pillar/Case-Study including `/sitemap`, `/templates`, `/integrations`, `/calculators`, `/compare/*`, `/case-studies/*`, `/guides/smd-led-wall-rental-cost-pakistan`, `/smd-led-screen-wall-rental-pakistan`, `/line-array-sound-stage-lighting-rental`, `/agm-shareholder-meeting-live-streaming`, `/live-surgery-medical-conference-broadcast`, `/video-conference-in-pakistan`, `/event-management-in-pakistan`, `/video-conference-equipment-rental`, `/video-conference-repair-sla`, `/virtual-event-platform-pakistan`, `/simultaneous-interpretation-exhibition-av`, `/video-conference`, `/brands/samsung`, `/brands/tcl` & `/user-data-deletion`, 88 Products, 13 Categories, 9 Services, 14 Blogs) |
+| **`/sitemap`** (`src/pages/HtmlSitemap.tsx`) | Human & Googlebot HTML Sitemap & Enterprise Hardware Directory (all 232 URLs within 2 clicks) | Active (Linked in Navbar & Footer) |
 | **`/llms.txt`** (`public/llms.txt`) | Concise AI Search (ChatGPT, Perplexity, Claude, Gemini) index & entity directory | Active (HTTP 200 `text/plain`) |
-| **`/llms-full.txt`** (`public/llms-full.txt`) | Complete 45KB+ Markdown corpus of all 88 SKUs (MPNs, GTINs, real model-specific PKR prices), BoM tables & guides | Active (HTTP 200 `text/plain`) |
+| **`/llms-full.txt`** (`public/llms-full.txt`) | Complete 60KB+ Markdown corpus of all 88 SKUs (MPNs, GTINs, real model-specific PKR prices), programmatic templates/integrations/comparisons, case studies, BoM tables & guides | Active (HTTP 200 `text/plain`) |
 | **`/api/gmc-feed.xml`** | Google Merchant Center RSS 2.0 XML Product Feed (`g:id`, `g:size`, `g:item_group_id`, `g:price` in PKR, multi-angle images, 5+ specs) | **88 Verified Hardware & LED TV SKUs** |
 | **`/api/gmc-feed.tsv`** | Google Merchant Center Tab-Separated Values (TSV) Feed for Google Sheets scheduled fetch | **88 Verified Hardware & LED TV SKUs** |
 | **`/robots.txt`** (`public/robots.txt`) | Explicit `Allow: /` for `Googlebot`, `Google-Extended`, `GPTBot`, `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot` | Active (Blocks `/admin/` & private `/api/`, allows GMC feeds & `X-Robots-Tag: noindex` observation) |
 
 ---
 
-## 2. Canonical Route Blueprint (193 Deduplicated Indexable URLs)
+## 2. Canonical Route Blueprint (232 Deduplicated Indexable URLs)
 
-### A. Core Commercial, Geo & Solution Hubs (72 URLs)
-- **Storefront & Discovery**: `/`, `/shop`, `/brands`, `/solutions`, `/services`, `/events-services`, `/event-quote`, `/esports`, `/room-designer`, `/podium-teleprompter`, `/compare`, `/guides`, `/reviews`, `/blog`, `/faqs`, `/contact`, `/about`, `/sitemap`
-- **High-Intent Commercial Pillar Pages**: `/video-conference-in-pakistan` *(absorbs `/video-conferencing`, `/video-conferencing-solutions`, `/conference-room-solutions` via `301`)*, `/event-management-in-pakistan` *(absorbs `/corporate-event-management`, `/corporate-event-management-pakistan` via `301`)*, `/video-conference` *(Interactive Boardroom Configurator & Protocol Hub)*, `/zoom-rooms`, `/microsoft-teams-rooms`, `/3d-hologram`, `/projection-mapping`, `/live-streaming-services`, `/av-equipment-rental`, `/voip-service-providers`
-- **Regional Local SEO Hubs**: `/lahore`, `/karachi`, `/islamabad`
+### A. Core Commercial, Programmatic, Case Studies, Geo & Solution Hubs (108 URLs)
+- **Storefront & Discovery**: `/`, `/shop`, `/brands`, `/solutions`, `/services`, `/events-services`, `/event-quote`, `/esports`, `/room-designer`, `/podium-teleprompter`, `/compare`, `/guides`, `/guides/smd-led-wall-rental-cost-pakistan`, `/case-studies` (+ 3 `/case-studies/:slug` verified field showcases), `/reviews`, `/blog`, `/faqs`, `/contact`, `/about`, `/sitemap`
+- **Programmatic SEO & Conversion Hubs (23 URLs)**: `/templates` (+ 8 `/templates/:slug` Corporate Event Agendas & Boardroom AV Checklists), `/integrations` (+ 6 `/integrations/:slug` Zoom, Teams, Webex, Meet, VoIP & Broadcast Guides), `/calculators` (PKR BoM & Video Bandwidth/QoS Calculator), and 6 `/compare/:slug` Brand vs. Brand & Agency Comparison Pages
+- **High-Intent Commercial Pillar & Gap Pages**: `/video-conference-in-pakistan` *(absorbs `/video-conferencing`, `/video-conferencing-solutions`, `/conference-room-solutions`, `/video-conferencing-solutions-pakistan` via `301`)*, `/event-management-in-pakistan` *(absorbs `/corporate-event-management`, `/corporate-event-management-pakistan` via `301`)*, `/video-conference` *(Interactive Boardroom Configurator & Protocol Hub)*, `/video-conference-equipment-rental`, `/video-conference-repair-sla`, `/virtual-event-platform-pakistan`, `/simultaneous-interpretation-exhibition-av`, `/smd-led-screen-wall-rental-pakistan`, `/line-array-sound-stage-lighting-rental`, `/agm-shareholder-meeting-live-streaming`, `/live-surgery-medical-conference-broadcast`, `/zoom-rooms`, `/microsoft-teams-rooms`, `/3d-hologram`, `/projection-mapping`, `/live-streaming-services`, `/av-equipment-rental`, `/voip-service-providers`
+- **Regional Local SEO Hubs**: `/lahore` *(Johar Town Block N HQ)*, `/karachi` *(CTC Building, Clifton)*, `/islamabad` *(Blue Area, Jinnah Avenue)*
 - **B2B Procurement Programs (`/programs/*`)**: `/programs/quote`, `/programs/blind-drop-shipping`, `/programs/government-education-pricing`, `/programs/fulfillment-services`, `/programs/promotions`, `/programs/provisioning-services`, `/programs/reseller-program`
 - **Trust & Policy Pages**: `/returns`, `/shipping`, `/payment`, `/rma`, `/privacy-policy`, `/terms-of-service`, `/user-data-deletion`
 - **27 Authorized Brand Pages (`/brands/:brandSlug`)**:
@@ -47,13 +48,13 @@ Welcome to the **AV Live Communications** source code repository and platform bl
 ### C. Turnkey Integration & Event Services (9 URLs — `/services/:serviceSlug`)
 - `/services/boardroom-integration`, `/services/voip-telephony`, `/services/corporate-events`, `/services/hybrid-events`, `/services/esports-events`, `/services/expo-organizing`, `/services/ai-automation`, `/services/ai-development`, `/services/ai-agents-workers`
 
-### D. Bottom-of-Funnel (BoFu) Engineering & Comparison Blog Guides (11 Canonical URLs — `/blog/:postSlug`)
+### D. Bottom-of-Funnel (BoFu) Engineering & Comparison Blog Guides (14 Canonical URLs — `/blog/:postSlug`)
 - **Brand vs. Brand Comparisons**:
   - `/blog/logitech-rally-bar-vs-poly-studio-x50-pakistan`
   - `/blog/yealink-vs-cisco-video-conferencing-pakistan`
   - `/blog/shure-bosch-ceiling-microphones-vs-table-mics-pakistan`
   - `/blog/ip-phones-vs-softphones-pakistan`
-- **Room-Size & Industry Vertical Guides**:
+- **Room-Size, Competitor-Gap & Industry Vertical Guides**:
   - `/blog/boardroom-av-system-price-guide-pakistan`
   - `/blog/banking-healthcare-university-av-solutions-pakistan`
   - `/blog/future-of-video-conferencing-pakistan-2026`
@@ -61,7 +62,10 @@ Welcome to the **AV Live Communications** source code repository and platform bl
   - `/blog/understanding-public-address-systems-pakistan`
   - `/blog/hybrid-events-101-av-integration-pakistan`
   - `/blog/av-live-communications-15-years-pakistan`
-  - *(Legacy IDs `/blog/1..11` and old Firestore slugs 301-redirect permanently to the canonical slugs above).*
+  - `/blog/video-conferencing-solutions-pakistan-2026-buyers-guide`
+  - `/blog/simultaneous-interpretation-and-curved-smd-led-pakistan`
+  - `/blog/best-virtual-hybrid-event-platforms-pakistan-2026`
+  - *(Legacy IDs `/blog/1..14` and old Firestore slugs 301-redirect permanently to the canonical slugs above).*
 
 ### E. Verified Enterprise Hardware & LED TV Products (88 URLs — `/product/:slug`)
 - All 88 hardware & LED TV SKUs defined in `PRODUCT_GMC_METADATA` (`src/lib/gmc-feed.ts` + `src/lib/tv-catalog.ts`) resolve via canonical `-pakistan` slugs (e.g., `/product/polycom-realpresence-group-500-pakistan`, `/product/samsung-u8000f-55-inch-4k-crystal-uhd-smart-tv-pakistan`, `/product/tcl-v6d-55-inch-4k-google-tv-pakistan`), with 1-hop `301` server redirects from raw MPNs, GMC TV SKU IDs (`TCL-*`, `SAM-*`), or legacy Firestore IDs.
@@ -94,10 +98,10 @@ Welcome to the **AV Live Communications** source code repository and platform bl
 # Start full-stack development server (port 3000 with SSR SEO injection)
 npm run dev
 
-# Regenerate public/sitemap.xml (193 deduplicated canonical URLs) and public/llms-full.txt
+# Regenerate public/sitemap.xml (223 deduplicated canonical URLs) and public/llms-full.txt
 npx tsx scripts/generate-sitemap.ts
 
-# Run 20-parameter Hub-and-Spoke Silo & Technical SEO Audit across all 193 canonical URLs + 301 consolidation redirects
+# Run 20-parameter Hub-and-Spoke Silo & Technical SEO Audit across all 223 canonical URLs + 70 301 consolidation redirects
 npx tsx scripts/seo-silo-audit.ts
 
 # Type-check codebase
@@ -119,6 +123,6 @@ npm run build
 | **`docs/AI_AGENT_PROFILES_COMPLETE.md`** | Dialectical reasoning and standalone system prompts for the **1st Agent** (Systems/SSR/Lighthouse), **2nd Agent** (GSC/Schema/GMC/Site Structure), **3rd Agent** (AEO/GEO/UX/Competitor Outranker), and **Unified Apex Master Agent**. |
 | **`docs/WEBSITE_BUILDING_MECHANISM_REPORT.md`** | Complete engineering report of the Dual-Wave Express SSR + Frame-0 Synchronous Hydration + Hub-and-Spoke Silo + AEO/GEO/GMC mechanism. |
 | **`NICHE_WEBSITE_BLUEPRINT.md`** | Universal parameterized starter blueprint (`{{BRAND_NAME}}`, `{{PRIMARY_DOMAIN}}`, `{{NICHE_INDUSTRY}}`, etc.) to recreate this entire architecture for any new niche. |
-| **`SITE_CHANGE_LOG.md`** | Chronological append-only engineering change log (`v1.0`–`v4.27`), modified files ledger, and deterministic state recovery commands. |
-| **`WEBSITE_STRUCTURE_BLUEPRINT.md`** | Complete 193-route Website Structure Map, 88-SKU inventory, 6-stage SSR/hydration architecture, and Single-Hop 301 Redirect Matrix. |
+| **`SITE_CHANGE_LOG.md`** | Chronological append-only engineering change log (`v1.0`–`v4.29`), modified files ledger, and deterministic state recovery commands. |
+| **`WEBSITE_STRUCTURE_BLUEPRINT.md`** | Complete 223-route Website Structure Map, 88-SKU inventory, 23 programmatic hubs, 4 commercial gap hubs, 14 BoFu guides, 6-stage SSR/hydration architecture, and 70 Single-Hop 301 Redirects. |
 | **`/admin/blueprint-hub` & `/blueprint-hub`** | Interactive browser UI (`src/pages/admin/BlueprintGeneratorHub.tsx`) to inspect the mechanism report, evolve `SKILL.md` monotonically, audit GSC link health, and download `SITE_CHANGE_LOG.md` & `WEBSITE_STRUCTURE_BLUEPRINT.md`. |

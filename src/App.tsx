@@ -57,6 +57,11 @@ const Checkout = React.lazy(() => import('./pages/Checkout').then(m => ({ defaul
 const HtmlSitemap = React.lazy(() => import('./pages/HtmlSitemap').then(m => ({ default: m.HtmlSitemap })));
 const FoldFlatTeleprompter = React.lazy(() => import('./pages/FoldFlatTeleprompter').then(m => ({ default: m.FoldFlatTeleprompter })));
 const VideoConferenceHub = React.lazy(() => import('./pages/VideoConferenceHub').then(m => ({ default: m.VideoConferenceHub })));
+const TemplatesHub = React.lazy(() => import('./pages/TemplatesHub').then(m => ({ default: m.TemplatesHub })));
+const IntegrationsDirectory = React.lazy(() => import('./pages/IntegrationsDirectory').then(m => ({ default: m.IntegrationsDirectory })));
+const CalculatorsHub = React.lazy(() => import('./pages/CalculatorsHub').then(m => ({ default: m.CalculatorsHub })));
+const CaseStudies = React.lazy(() => import('./pages/CaseStudies').then(m => ({ default: m.CaseStudies })));
+const SmdLedCostGuide = React.lazy(() => import('./pages/SmdLedCostGuide').then(m => ({ default: m.SmdLedCostGuide })));
 
 // Lazy-loaded admin panels & setup wizard
 const AdminLayout = React.lazy(() => import('./pages/admin/AdminLayout').then(m => ({ default: m.AdminLayout || m.default })));
@@ -161,6 +166,10 @@ const StaticPrimaryNav = React.memo(function StaticPrimaryNav({ pathname }: { pa
     pathname === '/contact' ||
     pathname.startsWith('/blog') ||
     pathname === '/guides' ||
+    pathname.startsWith('/templates') ||
+    pathname.startsWith('/integrations') ||
+    pathname === '/calculators' ||
+    pathname.startsWith('/compare') ||
     pathname === '/sitemap';
 
   const isProductsActive =
@@ -218,13 +227,18 @@ const StaticPrimaryNav = React.memo(function StaticPrimaryNav({ pathname }: { pa
           >
             HOME <ChevronDown size={12} className="transition-transform duration-150 group-hover:rotate-180 group-focus-within:rotate-180 shrink-0" />
           </Link>
-          <div className="absolute top-10 left-0 w-[240px] bg-white shadow-2xl z-50 border border-gray-100 rounded-b-2xl p-4 transition-opacity duration-150 opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto">
+          <div className="absolute top-10 left-0 w-[265px] bg-white shadow-2xl z-50 border border-gray-100 rounded-b-2xl p-4 transition-opacity duration-150 opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto">
             <ul className="space-y-2.5 text-[12px] text-gray-700 font-semibold capitalize tracking-normal whitespace-normal">
               <li><Link to="/about" className="hover:text-[#00B4D8] focus-visible:text-[#00B4D8] transition-colors block">About Us</Link></li>
               <li><Link to="/contact" className="hover:text-[#00B4D8] focus-visible:text-[#00B4D8] transition-colors block">Contact Us</Link></li>
               <li><Link to="/blog" className="hover:text-[#00B4D8] focus-visible:text-[#00B4D8] transition-colors block">Company Blog</Link></li>
-              <li><Link to="/guides" className="hover:text-[#00B4D8] focus-visible:text-[#00B4D8] transition-colors block">Buyer's Guides</Link></li>
-              <li className="pt-2 border-t border-gray-100"><Link to="/sitemap" className="text-[#00B4D8] hover:text-[#1A2B4C] focus-visible:text-[#1A2B4C] font-bold transition-colors block">Complete Site Directory (193 Pages)</Link></li>
+              <li><Link to="/guides" className="hover:text-[#00B4D8] focus-visible:text-[#00B4D8] transition-colors block">Buyer's Guides &amp; PKR Pricing</Link></li>
+              <li><Link to="/case-studies" className="hover:text-[#00B4D8] focus-visible:text-[#00B4D8] transition-colors block font-bold text-[#1A2B4C]">Enterprise Case Studies</Link></li>
+              <li className="pt-2 border-t border-gray-100"><Link to="/templates" className="hover:text-[#00B4D8] focus-visible:text-[#00B4D8] transition-colors block">Templates &amp; AV Checklists</Link></li>
+              <li><Link to="/integrations" className="hover:text-[#00B4D8] focus-visible:text-[#00B4D8] transition-colors block">Platform Integrations Directory</Link></li>
+              <li><Link to="/calculators" className="hover:text-[#00B4D8] focus-visible:text-[#00B4D8] transition-colors block">PKR &amp; Bandwidth Calculators</Link></li>
+              <li><Link to="/compare" className="hover:text-[#00B4D8] focus-visible:text-[#00B4D8] transition-colors block">Hardware &amp; Agency Comparisons</Link></li>
+              <li className="pt-2 border-t border-gray-100"><Link to="/sitemap" className="text-[#00B4D8] hover:text-[#1A2B4C] focus-visible:text-[#1A2B4C] font-bold transition-colors block">Complete Site Directory (232 Pages)</Link></li>
             </ul>
           </div>
         </div>
@@ -343,9 +357,18 @@ const StaticPrimaryNav = React.memo(function StaticPrimaryNav({ pathname }: { pa
               <li><Link to="/services/hybrid-events" className="hover:text-[#00B4D8] transition-colors block font-semibold text-gray-600">Hybrid Event Production</Link></li>
               <li><Link to="/services/boardroom-integration" className="hover:text-[#00B4D8] transition-colors block font-semibold text-gray-600">Boardroom AV Integration</Link></li>
               <li><Link to="/services/voip-telephony" className="hover:text-[#00B4D8] transition-colors block font-semibold text-gray-600">Enterprise VoIP &amp; IP-PBX</Link></li>
-              <li><Link to="/av-equipment-rental" className="hover:text-[#00B4D8] transition-colors block">SMD LED Wall &amp; AV Equipment Rental</Link></li>
+              <li><Link to="/av-equipment-rental" className="hover:text-[#00B4D8] transition-colors block">AV Equipment Rental Hub (PKR)</Link></li>
+              <li><Link to="/smd-led-screen-wall-rental-pakistan" className="hover:text-[#00B4D8] transition-colors block">SMD LED Screen Wall Rental (P2.6 / P3.9)</Link></li>
+              <li><Link to="/line-array-sound-stage-lighting-rental" className="hover:text-[#00B4D8] transition-colors block">Line-Array Sound &amp; Stage Lighting Rental</Link></li>
+              <li><Link to="/video-conference-equipment-rental" className="hover:text-[#00B4D8] transition-colors block">Video Conference Equipment Rental (Daily/Event)</Link></li>
+              <li><Link to="/agm-shareholder-meeting-live-streaming" className="hover:text-[#00B4D8] transition-colors block">SECP Hybrid AGM &amp; Townhall Streaming</Link></li>
+              <li><Link to="/live-surgery-medical-conference-broadcast" className="hover:text-[#00B4D8] transition-colors block">Live Surgery &amp; Medical 4K Broadcast</Link></li>
+              <li><Link to="/video-conference-repair-sla" className="hover:text-[#00B4D8] transition-colors block">VC Camera Repair &amp; Annual SLA (AMC)</Link></li>
+              <li><Link to="/virtual-event-platform-pakistan" className="hover:text-[#00B4D8] transition-colors block">Virtual &amp; Hybrid Event Platform + Studio</Link></li>
+              <li><Link to="/simultaneous-interpretation-exhibition-av" className="hover:text-[#00B4D8] transition-colors block">Simultaneous Interpretation &amp; Expo AV</Link></li>
               <li><Link to="/3d-hologram" className="hover:text-[#00B4D8] transition-colors block">3D Hologram Display Stages</Link></li>
-              <li className="pt-2 border-t border-gray-100"><Link to="/solutions" className="text-[#00B4D8] hover:text-[#1A2B4C] transition-colors block font-black">Solutions by Industry (Healthcare, Banking, HEC) →</Link></li>
+              <li className="pt-2 border-t border-gray-100"><Link to="/case-studies" className="text-[#1A2B4C] hover:text-[#00B4D8] transition-colors block font-black">Verified Enterprise Case Studies →</Link></li>
+              <li><Link to="/solutions" className="text-[#00B4D8] hover:text-[#1A2B4C] transition-colors block font-black">Solutions by Industry (Healthcare, Banking, HEC) →</Link></li>
             </ul>
           </div>
         </div>
@@ -1134,10 +1157,18 @@ function Navbar() {
                   { label: 'AV Live Lahore Head Office', path: '/lahore', badge: 'LH' },
                   { label: 'AV Live Karachi Regional Hub', path: '/karachi', badge: 'KH' },
                   { label: 'AV Live Islamabad Regional Hub', path: '/islamabad', badge: 'IS' },
+                  { label: 'Video Conference Equipment Rental', path: '/video-conference-equipment-rental', badge: 'VR' },
+                  { label: 'VC Camera Repair & Annual SLA', path: '/video-conference-repair-sla', badge: 'SL' },
+                  { label: 'Virtual & Hybrid Event Platform', path: '/virtual-event-platform-pakistan', badge: 'VP' },
+                  { label: 'Simultaneous Interpretation & Expo AV', path: '/simultaneous-interpretation-exhibition-av', badge: 'SI' },
+                  { label: 'Templates & AV Checklists', path: '/templates', badge: 'TP' },
+                  { label: 'Platform Integrations Directory', path: '/integrations', badge: 'IN' },
+                  { label: 'PKR & Bandwidth Calculators', path: '/calculators', badge: 'CL' },
+                  { label: 'Hardware & Agency Comparisons', path: '/compare', badge: 'CM' },
                   { label: 'Enterprise AV Buyer’s Guides', path: '/guides', badge: 'BG' },
                   { label: 'Company Blog & Case Studies', path: '/blog', badge: 'BL' },
                   { label: 'RMA & Hardware Warranty Service', path: '/rma', badge: 'RM' },
-                  { label: 'Complete Site Directory (193 Pages)', path: '/sitemap', badge: 'SD' },
+                  { label: 'Complete Site Directory (223 Pages)', path: '/sitemap', badge: 'SD' },
                   { label: 'Contact Engineering Support', path: '/contact', badge: 'CS' },
                 ].map((item) => (
                   <Link
@@ -1406,9 +1437,20 @@ export default function App() {
             <Route path="/corporate-event-management" element={<Navigate to="/event-management-in-pakistan" replace />} />
             <Route path="/live-streaming-services" element={<KeywordLandingPage />} />
             <Route path="/av-equipment-rental" element={<KeywordLandingPage />} />
+            <Route path="/smd-led-screen-wall-rental-pakistan" element={<KeywordLandingPage />} />
+            <Route path="/line-array-sound-stage-lighting-rental" element={<KeywordLandingPage />} />
+            <Route path="/agm-shareholder-meeting-live-streaming" element={<KeywordLandingPage />} />
+            <Route path="/live-surgery-medical-conference-broadcast" element={<KeywordLandingPage />} />
+            <Route path="/video-conference-equipment-rental" element={<KeywordLandingPage />} />
+            <Route path="/video-conference-repair-sla" element={<KeywordLandingPage />} />
+            <Route path="/virtual-event-platform-pakistan" element={<KeywordLandingPage />} />
+            <Route path="/simultaneous-interpretation-exhibition-av" element={<KeywordLandingPage />} />
             <Route path="/conference-room-solutions" element={<Navigate to="/video-conference-in-pakistan" replace />} />
             <Route path="/zoom-rooms" element={<KeywordLandingPage />} />
             <Route path="/microsoft-teams-rooms" element={<KeywordLandingPage />} />
+            <Route path="/case-studies" element={<CaseStudies />} />
+            <Route path="/case-studies/:caseSlug" element={<CaseStudies />} />
+            <Route path="/guides/smd-led-wall-rental-cost-pakistan" element={<SmdLedCostGuide />} />
 
             <Route path="/esports" element={<Esports />} />
             <Route path="/room-designer" element={<RoomDesigner />} />
@@ -1462,6 +1504,12 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/compare" element={<Compare />} />
+          <Route path="/compare/:slug" element={<Compare />} />
+          <Route path="/templates" element={<TemplatesHub />} />
+          <Route path="/templates/:slug" element={<TemplatesHub />} />
+          <Route path="/integrations" element={<IntegrationsDirectory />} />
+          <Route path="/integrations/:slug" element={<IntegrationsDirectory />} />
+          <Route path="/calculators" element={<CalculatorsHub />} />
           <Route path="/faqs" element={<FAQs />} />
           <Route path="/payment" element={<Payment />} />
           <Route path="/shipping" element={<Shipping />} />
@@ -1498,6 +1546,20 @@ export default function App() {
           <Route path="/buyers-guides" element={<Navigate to="/guides" replace />} />
           <Route path="/voip-service" element={<Navigate to="/voip-service-providers" replace />} />
           <Route path="/products/compare" element={<Navigate to="/compare" replace />} />
+          <Route path="/template" element={<Navigate to="/templates" replace />} />
+          <Route path="/integration" element={<Navigate to="/integrations" replace />} />
+          <Route path="/calculator" element={<Navigate to="/calculators" replace />} />
+          <Route path="/bandwidth-calculator" element={<Navigate to="/calculators" replace />} />
+          <Route path="/budget-calculator" element={<Navigate to="/calculators" replace />} />
+          <Route path="/vc-rental" element={<Navigate to="/video-conference-equipment-rental" replace />} />
+          <Route path="/video-conferencing-rental" element={<Navigate to="/video-conference-equipment-rental" replace />} />
+          <Route path="/video-conference-repair" element={<Navigate to="/video-conference-repair-sla" replace />} />
+          <Route path="/video-conference-sla" element={<Navigate to="/video-conference-repair-sla" replace />} />
+          <Route path="/av-amc" element={<Navigate to="/video-conference-repair-sla" replace />} />
+          <Route path="/virtual-event-platform" element={<Navigate to="/virtual-event-platform-pakistan" replace />} />
+          <Route path="/hybrid-event-platform" element={<Navigate to="/virtual-event-platform-pakistan" replace />} />
+          <Route path="/simultaneous-translation" element={<Navigate to="/simultaneous-interpretation-exhibition-av" replace />} />
+          <Route path="/exhibition-management-pakistan" element={<Navigate to="/simultaneous-interpretation-exhibition-av" replace />} />
           <Route path="/tools/room-designer" element={<Navigate to="/room-designer" replace />} />
           <Route path="/category/about" element={<Navigate to="/about" replace />} />
           <Route path="/category/compare" element={<Navigate to="/compare" replace />} />
@@ -1562,6 +1624,25 @@ export default function App() {
           <Route path="/services/corporate-event-management" element={<Navigate to="/services/corporate-events" replace />} />
           <Route path="/product/poly-studio-x50-tc8-bundle-pakistan" element={<Navigate to="/product/poly-studio-x50-tc8-special-offer-pakistan" replace />} />
           <Route path="/product/poly-studio-x50-special-offer" element={<Navigate to="/product/poly-studio-x50-tc8-special-offer-pakistan" replace />} />
+
+          {/* Zero-Cannibalization Blueprint Single-Hop Canonical Aliases (v4.30) */}
+          <Route path="/video-conferencing-solutions-pakistan" element={<Navigate to="/video-conference-in-pakistan" replace />} />
+          <Route path="/poly-video-conferencing-pakistan" element={<Navigate to="/brands/poly" replace />} />
+          <Route path="/cisco-webex-room-systems-pakistan" element={<Navigate to="/brands/cisco" replace />} />
+          <Route path="/logitech-video-conferencing-pakistan" element={<Navigate to="/brands/logitech" replace />} />
+          <Route path="/horion-interactive-flat-panels-pakistan" element={<Navigate to="/brands/horion" replace />} />
+          <Route path="/boardroom-huddle-auditorium-av-setup" element={<Navigate to="/video-conference" replace />} />
+          <Route path="/av-equipment-rental-pakistan" element={<Navigate to="/av-equipment-rental" replace />} />
+          <Route path="/video-conferencing-equipment-rental" element={<Navigate to="/video-conference-equipment-rental" replace />} />
+          <Route path="/3d-hologram-stage-projection-mapping-rental" element={<Navigate to="/3d-hologram" replace />} />
+          <Route path="/hybrid-event-management-pakistan" element={<Navigate to="/services/hybrid-events" replace />} />
+          <Route path="/esports-tournament-arena-production" element={<Navigate to="/esports" replace />} />
+          <Route path="/locations" element={<Navigate to="/lahore" replace />} />
+          <Route path="/locations/event-management-av-rental-lahore" element={<Navigate to="/lahore" replace />} />
+          <Route path="/locations/event-management-av-rental-karachi" element={<Navigate to="/karachi" replace />} />
+          <Route path="/locations/event-management-av-rental-islamabad" element={<Navigate to="/islamabad" replace />} />
+          <Route path="/guides/video-conferencing-systems-price-pakistan" element={<Navigate to="/blog/video-conferencing-solutions-pakistan-2026-buyers-guide" replace />} />
+          <Route path="/guides/poly-studio-x52-vs-logitech-rally-bar" element={<Navigate to="/compare/poly-vs-logitech-pakistan" replace />} />
 
           {/* Fallback 404 route for unhandled paths */}
           <Route path="*" element={<KeywordLandingPage />} />

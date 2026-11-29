@@ -1313,10 +1313,17 @@ export function ProductDetails() {
                       <span>→</span>
                     </Link>
                     <Link
-                      to="/voip-service-providers"
+                      to="/video-conference-equipment-rental"
                       className="px-3.5 py-2.5 min-h-[48px] min-w-[48px] lg:min-h-0 lg:min-w-0 rounded-xl bg-white/10 hover:bg-[#00B4D8] text-white text-[11px] font-bold transition-colors flex items-center justify-between"
                     >
-                      <span>VoIP &amp; IP-PBX Pillar</span>
+                      <span>Need Short-Term Rental?</span>
+                      <span>→</span>
+                    </Link>
+                    <Link
+                      to="/case-studies"
+                      className="px-3.5 py-2.5 min-h-[48px] min-w-[48px] lg:min-h-0 lg:min-w-0 rounded-xl bg-white/10 hover:bg-[#00B4D8] text-white text-[11px] font-bold transition-colors flex items-center justify-between"
+                    >
+                      <span>Enterprise Case Studies</span>
                       <span>→</span>
                     </Link>
                   </div>

@@ -1,6 +1,6 @@
 # AV Live Communications (`avlive.com.pk`) — Master Website Structure & Architecture Blueprint
 
-> **Purpose**: This document is the authoritative structural map of the **AV Live Communications** platform (`https://avlive.com.pk`). It documents the complete **193 Deduplicated Canonical Indexable URLs**, the **Hub-and-Spoke Topical Silo Hierarchy**, the **88 Active Enterprise Hardware & LED TV SKUs** (87 `/product/*` SKUs + flagship `/podium-teleprompter` product showcase with MPNs, SKUs, and verified studio/local images), the **Single-Hop 301 Canonical Redirect Matrix**, and the **Dual-Wave Express SSR + Frame-0 Synchronous Hydration** mechanism so previous progress is permanently preserved.
+> **Purpose**: This document is the authoritative structural map of the **AV Live Communications** platform (`https://avlive.com.pk`). It documents the complete **232 Deduplicated Canonical Indexable URLs**, the **Hub-and-Spoke Topical Silo Hierarchy**, the **88 Active Enterprise Hardware & LED TV SKUs** (87 `/product/*` SKUs + flagship `/podium-teleprompter` product showcase with MPNs, SKUs, and verified studio/local images), the **23 Programmatic Templates, Integrations, Calculators & Comparison Pages**, the **8 Commercial Competitor-Gap & Broadcast Rental Hubs**, the **4 E-E-A-T Case Study Pages & SMD LED Cost Guide**, the **Single-Hop 301 Path & Domain Redirect Matrix**, and the **Dual-Wave Express SSR + Frame-0 Synchronous Hydration** mechanism so previous progress is permanently preserved.
 
 ---
 
@@ -17,9 +17,9 @@
 
 ---
 
-## 2. Complete Canonical URL Inventory (193 Deduplicated Indexable URLs)
+## 2. Complete Canonical URL Inventory (232 Deduplicated Indexable URLs)
 
-### 2.1 Tier 1 — Storefront Core & National Commercial Pillar Hubs (26 URLs)
+### 2.1 Tier 1 — Storefront Core, Programmatic Hubs, Case Studies & National Commercial Pillars (62 URLs)
 1. `/` — Homepage (`Home.tsx`) — *Video Conference in Pakistan | Event Management | AV Live*
 2. `/shop` — Enterprise Hardware Store (`Shop.tsx`) — *All 88 Verified Pro-AV, UC & LED TV SKUs*
 3. `/brands` — Authorized OEM Brand Directory (`Shop.tsx`) — *27 Global Pro-AV, VoIP & Display Brands*
@@ -46,12 +46,26 @@
 24. `/projection-mapping` — 3D Architectural & Stage Projection Mapping (`KeywordLandingPage.tsx`)
 25. `/live-streaming-services` — Multi-Cam 4K Broadcast & Hybrid Event Streaming (`KeywordLandingPage.tsx`)
 26. `/av-equipment-rental` — SMD LED Wall, Line-Array Audio & Conference Mic Rental (`KeywordLandingPage.tsx`)
+27. `/templates` + 8 `/templates/:slug` routes — Corporate Event & Agenda Templates + Boardroom AV Setup Checklists (`TemplatesHub.tsx`)
+28. `/integrations` + 6 `/integrations/:slug` routes — Zoom Rooms, Microsoft Teams Rooms, Cisco Webex, Google Meet, 3CX/FreePBX/Grandstream VoIP & vMix/OBS Hybrid Broadcast Integration Directory (`IntegrationsDirectory.tsx`)
+29. `/calculators` — Interactive PKR Boardroom/Event BoM Estimator & Video Conferencing/RTMP Bandwidth Calculator (`CalculatorsHub.tsx`)
+30. 6 `/compare/:slug` routes — Brand vs. Brand Hardware & Pakistan Agency Evaluation Pages (`Compare.tsx`)
+31. `/video-conference-equipment-rental` — Daily & Event Video Conference Hardware Rental in Pakistan (`KeywordLandingPage.tsx`)
+32. `/video-conference-repair-sla` — Video Conference Camera Repair, Firmware & 15-Min SLA Annual Maintenance (`KeywordLandingPage.tsx`)
+33. `/virtual-event-platform-pakistan` — Turnkey Virtual & Hybrid Event Platform + Broadcast Studio in PKR (`KeywordLandingPage.tsx`)
+34. `/simultaneous-interpretation-exhibition-av` — Bosch Integrus Simultaneous Interpretation Booths & Curved SMD Exhibition AV (`KeywordLandingPage.tsx`)
+35. `/smd-led-screen-wall-rental-pakistan` — P2.6 & P3.9 Indoor/Outdoor SMD LED Video Wall Rental + Interactive Pixel Pitch Calculator (`KeywordLandingPage.tsx`)
+36. `/line-array-sound-stage-lighting-rental` — Line-Array Concert Audio, Moving-Head Lighting & Truss Rental + Interactive Stage Estimator (`KeywordLandingPage.tsx`)
+37. `/agm-shareholder-meeting-live-streaming` — SECP-Compliant Hybrid AGM Live Streaming & Shareholder Webcasting + Compliance Checklist (`KeywordLandingPage.tsx`)
+38. `/live-surgery-medical-conference-broadcast` — 4K Fiber-Optic Live Surgery & Medical Conference OT-to-Auditorium Broadcast (`KeywordLandingPage.tsx`)
+39. `/guides/smd-led-wall-rental-cost-pakistan` — SMD LED Video Wall Rental Cost in Pakistan (PKR per Sq.Ft) & Interactive Calculator Guide (`SmdLedCostGuide.tsx`)
+40. `/case-studies` + 3 `/case-studies/:slug` routes — Verified Enterprise Case Studies Hub & 3 Field Showcases (`multi-campus-hybrid-university-conference-lahore`, `world-bank-meta-executive-summit-islamabad`, `f-plus-cricket-launch-expo-center-lahore`, `CaseStudies.tsx`)
 
 ### 2.2 Tier 2 — Regional Geo Hubs, Specialty Verticals, B2B Programs & Trust Policies (19 URLs)
 - **Regional Local SEO Hubs (3 URLs)**:
   - `/lahore` — Lahore Head Office (Johar Town Block N, Gulberg, DHA)
-  - `/karachi` — Karachi Regional Hub (Clifton, Shahrah-e-Faisal, I.I. Chundrigar)
-  - `/islamabad` — Islamabad Regional Hub (Blue Area, Red Zone, F-6/G-5)
+  - `/karachi` — Karachi Regional Hub (CTC Building, Clifton, Shahrah-e-Faisal, I.I. Chundrigar)
+  - `/islamabad` — Islamabad Regional Hub (Blue Area, Jinnah Avenue, Red Zone, F-6/G-5)
 - **Specialty Verticals (2 URLs)**:
   - `/esports` — E-Sports Arena Production, Low-Latency LED & Broadcast Rigging (`Esports.tsx`)
   - `/voip-service-providers` — Enterprise SIP Trunking, IP-PBX & Call Center VoIP (`VoipService.tsx`)
@@ -95,7 +109,7 @@
 8. `/services/ai-development` — Custom RAG Knowledge Base & AI Software Engineering
 9. `/services/ai-agents-workers` — Autonomous AI Voice & Support Agents for Pakistani Enterprises
 
-### 2.6 Tier 6 — 11 Bottom-of-Funnel (BoFu) Engineering & Comparison Blog Guides (`/blog/:postSlug`)
+### 2.6 Tier 6 — 14 Bottom-of-Funnel (BoFu) Engineering & Comparison Blog Guides (`/blog/:postSlug`)
 1. `/blog/logitech-rally-bar-vs-poly-studio-x50-pakistan`
 2. `/blog/yealink-vs-cisco-video-conferencing-pakistan`
 3. `/blog/boardroom-av-system-price-guide-pakistan`
@@ -107,6 +121,9 @@
 9. `/blog/understanding-public-address-systems-pakistan`
 10. `/blog/hybrid-events-101-av-integration-pakistan`
 11. `/blog/av-live-communications-15-years-pakistan`
+12. `/blog/video-conferencing-solutions-pakistan-2026-buyers-guide`
+13. `/blog/simultaneous-interpretation-and-curved-smd-led-pakistan`
+14. `/blog/best-virtual-hybrid-event-platforms-pakistan-2026`
 
 ### 2.7 Tier 7 — 88 Verified Enterprise Hardware & LED TV SKUs (`/product/:slug` + `/podium-teleprompter`)
 All 88 hardware & LED TV SKUs in `PRODUCT_GMC_METADATA` (`/src/lib/gmc-feed.ts` + `/src/lib/tv-catalog.ts`) use verified studio/local `.jpg`/`.webp` assets or direct `https://` OEM URLs, verified MPNs/IDs, GS1 GTINs (or `identifier_exists=no` on Samsung/TCL TVs), and exact PKR pricing:

@@ -59,6 +59,25 @@ import {
   VIDEO_CONFERENCE_MEDIA_SEO,
   buildImageObjectSchema,
 } from './src/lib/image-seo';
+import {
+  TEMPLATE_BLUEPRINTS,
+  INTEGRATION_BLUEPRINTS,
+  COMPARISON_PAGES,
+  TEMPLATE_SLUG_SET,
+  INTEGRATION_SLUG_SET,
+  COMPARISON_SLUG_SET,
+  getTemplateBySlug,
+  getIntegrationBySlug,
+  getComparisonBySlug,
+} from './src/lib/programmatic-seo-catalog';
+import {
+  NEW_COMMERCIAL_PAGES,
+  CASE_STUDIES_CATALOG,
+  SMD_COST_GUIDE_SPEC,
+  BLUEPRINT_SINGLE_HOP_301_ALIASES,
+  buildDualOfficeLocalBusinessGraph,
+  getCaseStudyBySlug,
+} from './src/lib/silo-expansion-catalog';
 
 // Silence noisy Node.js @firebase/firestore GrpcConnection idle 'Listen' stream disconnect messages
 setClientFirestoreLogLevel('silent');
@@ -2958,14 +2977,14 @@ async function startServer() {
       },
       '/sitemap': {
         title: 'HTML Sitemap & Enterprise AV Directory | AV Live',
-        description: 'Browse the complete directory of 193 verified pages on AV Live Pakistan: Video Conferencing, Event Management, 88 Products, 27 Brands & Guides.',
+        description: 'Browse the complete directory of 232 verified pages on AV Live Pakistan: Video Conferencing, Event Management, 88 Products, 27 Brands & Case Studies.',
         schema: {
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
           '@id': 'https://avlive.com.pk/sitemap#collection',
           name: 'AV Live Communications Complete HTML Sitemap & Enterprise Hardware Directory',
           url: 'https://avlive.com.pk/sitemap',
-          description: 'Complete crawlable directory of all 193 verified pages on avlive.com.pk including Polycom Group 500, Poly Studio X70, Cisco, Logitech, Yealink, Samsung & TCL LED TVs, Corporate Event Management, and 3D Hologram Displays.'
+          description: 'Complete crawlable directory of all 223 verified pages on avlive.com.pk including Polycom Group 500, Poly Studio X70, Cisco, Logitech, Yealink, Samsung & TCL LED TVs, Corporate Event Management, and 3D Hologram Displays.'
         }
       },
       '/shop': {
@@ -3056,6 +3075,198 @@ async function startServer() {
           ]
         }
       },
+      '/video-conference-equipment-rental': {
+        title: 'Video Conference Equipment on Rent in Pakistan | AV Live',
+        description: 'Rent Poly Studio X50/X70, Logitech Rally Bar, Polycom Group 500, and 75-inch displays daily or weekly in Lahore, Karachi, and Islamabad.',
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Service',
+              '@id': 'https://avlive.com.pk/video-conference-equipment-rental#service',
+              name: 'Video Conference Equipment on Rent in Pakistan (Daily & Weekly Plans)',
+              serviceType: 'Short-Term Boardroom & AGM Video Conferencing Rental',
+              description: 'Daily and weekly rental of HP Poly Studio X50/X70, Logitech Rally Bar, Polycom RealPresence Group 500, Bosch conference microphones, and 75"-85" 4K displays across Lahore, Karachi, and Islamabad.',
+              provider: { '@id': 'https://avlive.com.pk/#organization' },
+              areaServed: ['Lahore', 'Karachi', 'Islamabad', 'Pakistan']
+            },
+            {
+              '@type': 'FAQPage',
+              '@id': 'https://avlive.com.pk/video-conference-equipment-rental#faq',
+              mainEntity: [
+                {
+                  '@type': 'Question',
+                  name: 'How much does video conference equipment rental cost per day in Pakistan?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Daily video conferencing kit rentals start from Rs. 35,000/day for an executive Logitech Rally Bar or Poly Studio X50 setup and range up to Rs. 295,000/day for full multi-camera ballroom hybrid bridges with Bosch microphones and standby engineers.'
+                  }
+                },
+                {
+                  '@type': 'Question',
+                  name: 'Do your video conference rentals include an operator and pre-meeting technical test?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Yes. Every corporate rental includes delivery, tripod/trolley mounting, live Zoom/Teams/Webex/SIP test call with your remote participants 2 hours before start time, and an on-site standby engineer throughout the session.'
+                  }
+                },
+                {
+                  '@type': 'Question',
+                  name: 'Can we rent a 75-inch or 85-inch 4K display together with the video conference camera?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Yes. We supply wheeled floor-stand Samsung 75"/85" 4K displays and Horion interactive touch panels bundled with our Poly, Cisco, and Logitech video bars.'
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      '/video-conference-repair-sla': {
+        title: 'Video Conference Repair, Calibration & SLA (AMC) | AV Live',
+        description: 'Authorized video conference camera repair, firmware recovery & Annual Maintenance Contracts (SLA/AMC) for Polycom, Cisco, Logitech & Yealink in Pakistan.',
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Service',
+              '@id': 'https://avlive.com.pk/video-conference-repair-sla#service',
+              name: 'Video Conference Repair, Firmware Recovery & Annual SLA (AMC) in Pakistan',
+              serviceType: 'Boardroom Hardware Diagnostics, PTZ Repair & Annual Maintenance',
+              description: 'Component-level diagnostics, PTZ camera repair, firmware updates, acoustic recalibration, hot-swap loaners, and 15-minute response SLA contracts for Poly, Cisco, Logitech, and Yealink boardrooms.',
+              provider: { '@id': 'https://avlive.com.pk/#organization' },
+              areaServed: ['Lahore', 'Karachi', 'Islamabad', 'Pakistan']
+            },
+            {
+              '@type': 'FAQPage',
+              '@id': 'https://avlive.com.pk/video-conference-repair-sla#faq',
+              mainEntity: [
+                {
+                  '@type': 'Question',
+                  name: 'Can you repair legacy Polycom RealPresence Group 500 codecs and EagleEye IV PTZ cameras in Pakistan?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Yes. Our Lahore engineering lab repairs EagleEye IV PTZ motors, HDCI cables, power modules, firmware locks, and RealPresence microphone arrays, and supplies verified replacement components nationwide.'
+                  }
+                },
+                {
+                  '@type': 'Question',
+                  name: 'What is included in an Annual Video Conferencing SLA / AMC with AV Live?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Our enterprise SLAs include scheduled quarterly preventative maintenance, Microsoft Teams Rooms / Zoom Rooms / Cisco RoomOS firmware updates, acoustic tuning, priority 15-minute engineering response, and optional 4-hour hot-swap replacement hardware.'
+                  }
+                },
+                {
+                  '@type': 'Question',
+                  name: 'Do you service video conferencing rooms that were originally installed by another vendor?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Yes. We begin with a one-time room health and wiring audit across your Poly, Cisco, Logitech, Yealink, or Bosch rooms and onboard them directly into our nationwide SLA program.'
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      '/virtual-event-platform-pakistan': {
+        title: 'Virtual & Hybrid Event Platform in Pakistan | AV Live',
+        description: 'Turnkey virtual & hybrid event platform in Pakistan with local PKR pricing, physical P2.5 SMD broadcast studio, AI B2B matchmaking & ISO/GDPR/WCAG compliance.',
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Service',
+              '@id': 'https://avlive.com.pk/virtual-event-platform-pakistan#service',
+              name: 'Virtual & Hybrid Event Platform + Broadcast Studio in Pakistan',
+              serviceType: 'Enterprise Virtual Expo Portal & Turnkey Hybrid Broadcast Production',
+              description: 'Branded virtual expo and hybrid AGM portal combined with AV Live in-house 4K SDI cameras, P2.5 SMD LED stage walls, encrypted streaming, and transparent PKR billing.',
+              provider: { '@id': 'https://avlive.com.pk/#organization' },
+              areaServed: ['Lahore', 'Karachi', 'Islamabad', 'Pakistan']
+            },
+            {
+              '@type': 'FAQPage',
+              '@id': 'https://avlive.com.pk/virtual-event-platform-pakistan#faq',
+              mainEntity: [
+                {
+                  '@type': 'Question',
+                  name: 'How does AV Live compare to global virtual event platforms like vFairs or Zoom Events for Pakistani organizations?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'While global SaaS tools provide software portals in USD, they do not own physical cameras, P2.5 SMD LED walls, audio mixers, or on-site broadcast engineers in Pakistan. AV Live bundles both the branded virtual/hybrid platform AND the complete physical production crew in one transparent PKR contract.'
+                  }
+                },
+                {
+                  '@type': 'Question',
+                  name: 'Can you run a hybrid international trade expo with both physical booths and virtual international buyers?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Yes. We combine physical exhibition pavilions at Expo Centre Lahore/Karachi or Jinnah Convention Centre Islamabad with a live virtual booth directory, B2B video matchmaking rooms, and multi-track 4K keynote live streams.'
+                  }
+                },
+                {
+                  '@type': 'Question',
+                  name: 'Does your hybrid event setup meet banking, UN, and diplomatic security requirements?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Yes. We support private SSO/token-gated attendee access, AES-256 encrypted SRT/RTMPS broadcast streams, local cloud recording custody, and WCAG 2.2 AA accessible interfaces for financial, healthcare, and diplomatic summits.'
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      '/simultaneous-interpretation-exhibition-av': {
+        title: 'Simultaneous Interpretation & Exhibition AV Pakistan | AV Live',
+        description: 'Bosch Integrus simultaneous translation systems, ISO 4043 booths, curved P2.5 SMD LED displays & exhibition AV management in Islamabad, Lahore & Karachi.',
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Service',
+              '@id': 'https://avlive.com.pk/simultaneous-interpretation-exhibition-av#service',
+              name: 'Simultaneous Interpretation Systems & Curved SMD Exhibition AV in Pakistan',
+              serviceType: 'Multilingual Diplomatic Interpretation Booths & Mega-Expo AV Production',
+              description: 'ISO 4043 soundproof interpreter booths, Bosch Integrus infrared translation transmitters, delegate conference mics, curved P2.5 3840Hz SMD LED walls, and multi-hall expo AV across Islamabad, Lahore, and Karachi.',
+              provider: { '@id': 'https://avlive.com.pk/#organization' },
+              areaServed: ['Islamabad', 'Lahore', 'Karachi', 'Pakistan']
+            },
+            {
+              '@type': 'FAQPage',
+              '@id': 'https://avlive.com.pk/simultaneous-interpretation-exhibition-av#faq',
+              mainEntity: [
+                {
+                  '@type': 'Question',
+                  name: 'Can remote Zoom or Microsoft Teams participants hear our live simultaneous translation channels?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Yes. Unlike conventional translation vendors that only serve physical room headsets, AV Live routes each interpreter booth directly into Zoom’s multi-language audio interpretation channels so remote global delegates select English, Urdu, Chinese, Arabic, or French live.'
+                  }
+                },
+                {
+                  '@type': 'Question',
+                  name: 'Do you supply curved SMD LED screens for trade exhibitions at Expo Centre Lahore and Karachi?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Yes. We own high-refresh 3840Hz P2.5 curved SMD LED cabinets, structural aluminum trussing, Novastar 4K processors, and floor-to-ceiling exhibition booth displays deployed by our in-house rigging engineers.'
+                  }
+                },
+                {
+                  '@type': 'Question',
+                  name: 'How many delegates can your simultaneous interpretation receivers support at one summit?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Our in-house digital infrared (IR) and encrypted RF inventory scales from 50-seat bilateral meetings to 1,000+ delegate international conventions with full spare headset buffers on site.'
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
       '/zoom-rooms': {
         title: 'Zoom Rooms Hardware & Integration Pakistan | AV Live',
         description: 'Certified Zoom Rooms hardware deployment in Pakistan. One-touch wireless sharing, speaker tracking & pro-AV setup in Lahore, Karachi & Islamabad.'
@@ -3066,7 +3277,30 @@ async function startServer() {
       },
       '/3d-hologram': {
         title: '3D Hologram Events & Stage Displays Pakistan | AV Live',
-        description: 'Book high-impact 3D hologram displays in Pakistan for corporate product launches, keynote telepresence & hybrid events in Lahore & Karachi.'
+        description: 'Book high-impact 3D hologram displays in Pakistan for corporate product launches, keynote telepresence & hybrid events in Lahore & Karachi.',
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Service',
+              '@id': 'https://avlive.com.pk/3d-hologram#service',
+              name: '3D Hologram Display Stages & HoloGauze Rental Pakistan',
+              serviceType: 'Experiential 3D Hologram Stage & Projection Mapping Production',
+              provider: { '@id': 'https://avlive.com.pk/#organization' },
+              areaServed: ['Lahore', 'Karachi', 'Islamabad', 'Pakistan']
+            },
+            {
+              '@type': 'VideoObject',
+              '@id': 'https://avlive.com.pk/3d-hologram#video',
+              name: 'AV Live 3D Hologram Display Stage & Projection Mapping Showreel Pakistan',
+              description: 'Live 3D holographic keynote telepresence, floating product reveals, and HoloGauze corporate launch stages engineered by AV Live Communications in Lahore, Karachi, and Islamabad.',
+              thumbnailUrl: 'https://avlive.com.pk/images/projects/novo-nordisk-ryzodeg-smd-launch.webp',
+              uploadDate: '2026-03-15',
+              contentUrl: 'https://www.youtube.com/watch?v=E6g2YXA9Zys',
+              embedUrl: 'https://www.youtube-nocookie.com/embed/E6g2YXA9Zys'
+            }
+          ]
+        }
       },
       '/projection-mapping': {
         title: '3D Projection Mapping & Stage AV Pakistan | AV Live',
@@ -3074,15 +3308,209 @@ async function startServer() {
       },
       '/lahore': {
         title: 'Video Conferencing & Event Management Lahore | AV Live',
-        description: 'AV Live head office in Johar Town, Lahore. Enterprise video conferencing hardware, SMD LED walls, 3D hologram stages & corporate event production.'
+        description: 'AV Live head office in Johar Town, Lahore. Enterprise video conferencing hardware, SMD LED walls, 3D hologram stages & corporate event production.',
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': buildDualOfficeLocalBusinessGraph()
+        }
       },
       '/karachi': {
         title: 'Video Conferencing & Event Production Karachi | AV Live',
-        description: 'Enterprise AV integration, Poly & Logitech video conferencing systems, expo fabrication & hybrid corporate event management across Karachi.'
+        description: 'Enterprise AV integration, Poly & Logitech video conferencing systems, expo fabrication & hybrid corporate event management across Karachi.',
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': buildDualOfficeLocalBusinessGraph()
+        }
       },
       '/islamabad': {
         title: 'Video Conferencing & Event AV in Islamabad | AV Live',
-        description: 'Secure boardroom video conferencing, Bosch digital conference microphones & diplomatic corporate event production in Islamabad and Rawalpindi.'
+        description: 'Secure boardroom video conferencing, Bosch digital conference microphones & diplomatic corporate event production in Islamabad and Rawalpindi.',
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': buildDualOfficeLocalBusinessGraph()
+        }
+      },
+      '/smd-led-screen-wall-rental-pakistan': {
+        title: NEW_COMMERCIAL_PAGES['smd-led-screen-wall-rental-pakistan'].title,
+        description: NEW_COMMERCIAL_PAGES['smd-led-screen-wall-rental-pakistan'].description,
+        image: `https://avlive.com.pk${NEW_COMMERCIAL_PAGES['smd-led-screen-wall-rental-pakistan'].image}`,
+        imageAlt: NEW_COMMERCIAL_PAGES['smd-led-screen-wall-rental-pakistan'].imageAlt,
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Product',
+              '@id': 'https://avlive.com.pk/smd-led-screen-wall-rental-pakistan#product',
+              name: 'SMD LED Screen Wall Rental Pakistan (P2.6 Indoor & P3.9 Outdoor IP65)',
+              description: NEW_COMMERCIAL_PAGES['smd-led-screen-wall-rental-pakistan'].answerFirstVerdict,
+              brand: { '@type': 'Brand', name: 'AV Live Communications' },
+              image: `https://avlive.com.pk${NEW_COMMERCIAL_PAGES['smd-led-screen-wall-rental-pakistan'].image}`,
+              offers: {
+                '@type': 'AggregateOffer',
+                priceCurrency: 'PKR',
+                lowPrice: '350',
+                highPrice: '650',
+                offerCount: '4',
+                availability: 'https://schema.org/InStock'
+              }
+            },
+            {
+              '@type': 'FAQPage',
+              '@id': 'https://avlive.com.pk/smd-led-screen-wall-rental-pakistan#faq',
+              mainEntity: NEW_COMMERCIAL_PAGES['smd-led-screen-wall-rental-pakistan'].faqs.map(f => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: { '@type': 'Answer', text: f.answer }
+              }))
+            }
+          ]
+        }
+      },
+      '/line-array-sound-stage-lighting-rental': {
+        title: NEW_COMMERCIAL_PAGES['line-array-sound-stage-lighting-rental'].title,
+        description: NEW_COMMERCIAL_PAGES['line-array-sound-stage-lighting-rental'].description,
+        image: `https://avlive.com.pk${NEW_COMMERCIAL_PAGES['line-array-sound-stage-lighting-rental'].image}`,
+        imageAlt: NEW_COMMERCIAL_PAGES['line-array-sound-stage-lighting-rental'].imageAlt,
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Service',
+              '@id': 'https://avlive.com.pk/line-array-sound-stage-lighting-rental#service',
+              name: NEW_COMMERCIAL_PAGES['line-array-sound-stage-lighting-rental'].heroHeading,
+              serviceType: 'Concert Line-Array Sound & Intelligent DMX Stage Lighting Rental',
+              description: NEW_COMMERCIAL_PAGES['line-array-sound-stage-lighting-rental'].answerFirstVerdict,
+              provider: { '@id': 'https://avlive.com.pk/#organization' },
+              areaServed: ['Lahore', 'Karachi', 'Islamabad', 'Pakistan']
+            },
+            {
+              '@type': 'FAQPage',
+              '@id': 'https://avlive.com.pk/line-array-sound-stage-lighting-rental#faq',
+              mainEntity: NEW_COMMERCIAL_PAGES['line-array-sound-stage-lighting-rental'].faqs.map(f => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: { '@type': 'Answer', text: f.answer }
+              }))
+            }
+          ]
+        }
+      },
+      '/agm-shareholder-meeting-live-streaming': {
+        title: NEW_COMMERCIAL_PAGES['agm-shareholder-meeting-live-streaming'].title,
+        description: NEW_COMMERCIAL_PAGES['agm-shareholder-meeting-live-streaming'].description,
+        image: `https://avlive.com.pk${NEW_COMMERCIAL_PAGES['agm-shareholder-meeting-live-streaming'].image}`,
+        imageAlt: NEW_COMMERCIAL_PAGES['agm-shareholder-meeting-live-streaming'].imageAlt,
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Service',
+              '@id': 'https://avlive.com.pk/agm-shareholder-meeting-live-streaming#service',
+              name: NEW_COMMERCIAL_PAGES['agm-shareholder-meeting-live-streaming'].heroHeading,
+              serviceType: 'SECP-Compliant Hybrid AGM & Shareholder Meeting Live Streaming',
+              description: NEW_COMMERCIAL_PAGES['agm-shareholder-meeting-live-streaming'].answerFirstVerdict,
+              provider: { '@id': 'https://avlive.com.pk/#organization' },
+              areaServed: ['Karachi', 'Lahore', 'Islamabad', 'Pakistan']
+            },
+            {
+              '@type': 'FAQPage',
+              '@id': 'https://avlive.com.pk/agm-shareholder-meeting-live-streaming#faq',
+              mainEntity: NEW_COMMERCIAL_PAGES['agm-shareholder-meeting-live-streaming'].faqs.map(f => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: { '@type': 'Answer', text: f.answer }
+              }))
+            }
+          ]
+        }
+      },
+      '/live-surgery-medical-conference-broadcast': {
+        title: NEW_COMMERCIAL_PAGES['live-surgery-medical-conference-broadcast'].title,
+        description: NEW_COMMERCIAL_PAGES['live-surgery-medical-conference-broadcast'].description,
+        image: `https://avlive.com.pk${NEW_COMMERCIAL_PAGES['live-surgery-medical-conference-broadcast'].image}`,
+        imageAlt: NEW_COMMERCIAL_PAGES['live-surgery-medical-conference-broadcast'].imageAlt,
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Service',
+              '@id': 'https://avlive.com.pk/live-surgery-medical-conference-broadcast#service',
+              name: NEW_COMMERCIAL_PAGES['live-surgery-medical-conference-broadcast'].heroHeading,
+              serviceType: 'Hospital-to-Auditorium Live Surgery & Medical Conference Broadcast',
+              description: NEW_COMMERCIAL_PAGES['live-surgery-medical-conference-broadcast'].answerFirstVerdict,
+              provider: { '@id': 'https://avlive.com.pk/#organization' },
+              areaServed: ['Lahore', 'Karachi', 'Islamabad', 'Pakistan']
+            },
+            {
+              '@type': 'FAQPage',
+              '@id': 'https://avlive.com.pk/live-surgery-medical-conference-broadcast#faq',
+              mainEntity: NEW_COMMERCIAL_PAGES['live-surgery-medical-conference-broadcast'].faqs.map(f => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: { '@type': 'Answer', text: f.answer }
+              }))
+            }
+          ]
+        }
+      },
+      '/guides/smd-led-wall-rental-cost-pakistan': {
+        title: SMD_COST_GUIDE_SPEC.title,
+        description: SMD_COST_GUIDE_SPEC.description,
+        image: `https://avlive.com.pk${SMD_COST_GUIDE_SPEC.image}`,
+        imageAlt: SMD_COST_GUIDE_SPEC.imageAlt,
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Article',
+              '@id': 'https://avlive.com.pk/guides/smd-led-wall-rental-cost-pakistan#article',
+              headline: SMD_COST_GUIDE_SPEC.h1,
+              description: SMD_COST_GUIDE_SPEC.description,
+              image: `https://avlive.com.pk${SMD_COST_GUIDE_SPEC.image}`,
+              datePublished: SMD_COST_GUIDE_SPEC.publishedIso,
+              dateModified: '2026-11-28',
+              author: { '@type': 'Organization', name: 'AV Live Communications' },
+              publisher: { '@id': 'https://avlive.com.pk/#organization' }
+            },
+            {
+              '@type': 'FAQPage',
+              '@id': 'https://avlive.com.pk/guides/smd-led-wall-rental-cost-pakistan#faq',
+              mainEntity: SMD_COST_GUIDE_SPEC.faqs.map(f => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: { '@type': 'Answer', text: f.answer }
+              }))
+            }
+          ]
+        }
+      },
+      '/case-studies': {
+        title: 'Enterprise AV & Event Case Studies in Pakistan | AV Live',
+        description: 'Documented video conferencing, diplomatic summit, medical congress & Expo Center Lahore SMD LED event case studies executed by AV Live Pakistan.',
+        image: `https://avlive.com.pk${CASE_STUDIES_CATALOG[0].image}`,
+        imageAlt: CASE_STUDIES_CATALOG[0].imageAlt,
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'CollectionPage',
+              '@id': 'https://avlive.com.pk/case-studies#collection',
+              name: 'Enterprise AV & Event Case Studies in Pakistan | AV Live Communications',
+              url: 'https://avlive.com.pk/case-studies'
+            },
+            {
+              '@type': 'ItemList',
+              '@id': 'https://avlive.com.pk/case-studies#list',
+              itemListElement: CASE_STUDIES_CATALOG.map((cs, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: cs.title,
+                url: `https://avlive.com.pk/case-studies/${cs.slug}`
+              }))
+            },
+            ...buildDualOfficeLocalBusinessGraph()
+          ]
+        }
       },
       '/events-services': {
         title: 'Event Production & AV Rental in Pakistan | AV Live',
@@ -3413,18 +3841,101 @@ async function startServer() {
         }
       },
       '/compare': {
-        title: 'Compare Video Conferencing & VoIP Hardware | AV Live',
-        description: 'Compare technical specifications, camera optics, microphone pickup range & PKR pricing across Poly, Cisco, Logitech and Yealink hardware.',
+        title: 'Compare Video Conferencing, LED TVs & Event Agencies | AV Live',
+        description: 'Interactive side-by-side hardware comparison matrix for Poly, Cisco, Logitech, Samsung, and TCL in Pakistan, plus unbiased brand and event agency evaluations.',
         schema: {
           '@context': 'https://schema.org',
-          '@type': 'WebApplication',
-          '@id': 'https://avlive.com.pk/compare#app',
-          name: 'Enterprise AV & Video Conferencing Side-by-Side Hardware Comparator',
-          url: 'https://avlive.com.pk/compare',
-          applicationCategory: 'BusinessApplication',
-          operatingSystem: 'All',
-          description: 'Side-by-side technical specification and PKR price comparison tool for HP Poly, Logitech, Cisco, and Yealink hardware.',
-          offers: { '@type': 'Offer', price: '0', priceCurrency: 'PKR' }
+          '@graph': [
+            {
+              '@type': 'WebApplication',
+              '@id': 'https://avlive.com.pk/compare#app',
+              name: 'Enterprise AV & Video Conferencing Side-by-Side Hardware Comparator',
+              url: 'https://avlive.com.pk/compare',
+              applicationCategory: 'BusinessApplication',
+              operatingSystem: 'All',
+              description: 'Live 3-SKU side-by-side technical specification and PKR price comparator for HP Poly, Logitech, Cisco, Yealink, Samsung, and TCL hardware.',
+              offers: { '@type': 'Offer', price: '0', priceCurrency: 'PKR' }
+            },
+            {
+              '@type': 'ItemList',
+              name: 'Hardware Brand & Event Production Comparison Guides',
+              itemListElement: COMPARISON_PAGES.map((c, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: c.headline,
+                url: `https://avlive.com.pk/compare/${c.slug}`
+              }))
+            }
+          ]
+        }
+      },
+      '/templates': {
+        title: 'Corporate Event Templates & Boardroom AV Checklists | AV Live',
+        description: 'Free interactive corporate AGM run-of-show templates, hybrid conference AV checklists, and Zoom/Teams boardroom setup blueprints engineered for Pakistan.',
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'CollectionPage',
+              '@id': 'https://avlive.com.pk/templates#collection',
+              name: 'Corporate Event Agenda Templates & Boardroom AV Checklists',
+              url: 'https://avlive.com.pk/templates',
+              description: 'Downloadable interactive checklists and technical run-of-show templates for corporate AGMs, hybrid conferences, product launches, and Zoom/Teams boardrooms.'
+            },
+            {
+              '@type': 'ItemList',
+              itemListElement: TEMPLATE_BLUEPRINTS.map((t, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: t.title,
+                url: `https://avlive.com.pk/templates/${t.slug}`
+              }))
+            }
+          ]
+        }
+      },
+      '/integrations': {
+        title: 'Zoom, Teams, Webex & VoIP Hardware Integrations | AV Live',
+        description: 'Official enterprise integration directory connecting Zoom Rooms, Microsoft Teams Rooms, Cisco Webex, Google Meet, 3CX VoIP, and vMix hybrid broadcast hardware in Pakistan.',
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'CollectionPage',
+              '@id': 'https://avlive.com.pk/integrations#collection',
+              name: 'Enterprise Platform & Hardware Integration Directory',
+              url: 'https://avlive.com.pk/integrations',
+              description: 'Certified signal-flow architectures and hardware compatibility matrices for Zoom Rooms, Microsoft Teams Rooms, Cisco Webex, Google Meet, 3CX VoIP, and vMix.'
+            },
+            {
+              '@type': 'ItemList',
+              itemListElement: INTEGRATION_BLUEPRINTS.map((i, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: i.headline,
+                url: `https://avlive.com.pk/integrations/${i.slug}`
+              }))
+            }
+          ]
+        }
+      },
+      '/calculators': {
+        title: 'PKR Boardroom Budget & Video Bandwidth Calculator | AV Live',
+        description: 'Free interactive PKR cost estimator for conference rooms and corporate events in Pakistan, plus a real-time Zoom, Teams, and hybrid streaming Mbps bandwidth calculator.',
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'WebApplication',
+              '@id': 'https://avlive.com.pk/calculators#app',
+              name: 'AV Live Pakistan PKR Budget & Video Bandwidth Calculator',
+              url: 'https://avlive.com.pk/calculators',
+              applicationCategory: 'BusinessApplication',
+              operatingSystem: 'All',
+              description: 'Interactive PKR Bill of Materials estimator for boardrooms and corporate events paired with a Zoom, Microsoft Teams, and RTMP fiber bandwidth calculator.',
+              offers: { '@type': 'Offer', price: '0', priceCurrency: 'PKR' }
+            }
+          ]
         }
       },
       '/faqs': {
@@ -4526,6 +5037,360 @@ async function startServer() {
       }
     }
 
+    // Dynamic Programmatic Blueprint SSR: /templates/:slug (HowTo + Event + FAQPage)
+    if (!matched && cleanPath.startsWith('/templates/')) {
+      const tplSlug = cleanPath.replace('/templates/', '');
+      const tpl = getTemplateBySlug(tplSlug);
+      if (tpl) {
+        const graphItems: Record<string, any>[] = [
+          {
+            '@type': 'HowTo',
+            '@id': `${canonicalUrl}#howto`,
+            name: tpl.title,
+            description: tpl.metaDescription,
+            image: `https://avlive.com.pk${tpl.image}`,
+            step: tpl.phases.map((phase, pIdx) => ({
+              '@type': 'HowToSection',
+              position: pIdx + 1,
+              name: `${phase.title} (${phase.timing})`,
+              itemListElement: phase.items.map((item, iIdx) => ({
+                '@type': 'HowToStep',
+                position: iIdx + 1,
+                name: `${item.cue}: ${item.owner}`,
+                text: `${item.task} (${item.spec})`
+              }))
+            }))
+          },
+          {
+            '@type': 'FAQPage',
+            '@id': `${canonicalUrl}#faq`,
+            mainEntity: tpl.faqs.map(f => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a }
+            }))
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://avlive.com.pk' },
+              { '@type': 'ListItem', position: 2, name: 'Templates & Checklists', item: 'https://avlive.com.pk/templates' },
+              { '@type': 'ListItem', position: 3, name: tpl.title, item: canonicalUrl }
+            ]
+          }
+        ];
+        if (tpl.eventSample) {
+          graphItems.push({
+            '@type': 'Event',
+            '@id': `${canonicalUrl}#event-blueprint`,
+            name: tpl.eventSample.name,
+            description: tpl.eventSample.description,
+            eventAttendanceMode: tpl.eventSample.attendanceMode,
+            eventStatus: 'https://schema.org/EventScheduled',
+            startDate: '2026-12-15T09:00:00+05:00',
+            endDate: '2026-12-15T18:00:00+05:00',
+            image: [`https://avlive.com.pk${tpl.image}`],
+            location: {
+              '@type': 'Place',
+              name: tpl.eventSample.typicalVenue,
+              address: { '@type': 'PostalAddress', addressLocality: 'Lahore, Karachi & Islamabad', addressCountry: 'PK' }
+            },
+            organizer: { '@type': 'Organization', name: 'AV Live Communications', url: 'https://avlive.com.pk' }
+          });
+        }
+        matched = {
+          title: tpl.seoTitle,
+          description: tpl.metaDescription,
+          image: `https://avlive.com.pk${tpl.image}`,
+          imageAlt: tpl.imageAlt,
+          schema: { '@context': 'https://schema.org', '@graph': graphItems }
+        };
+        const skuLinksHtml = tpl.recommendedSkus
+          .map(s => buildFallbackProductFromGmcMeta(s))
+          .filter((p): p is NonNullable<typeof p> => Boolean(p))
+          .map(p => `<li><a href="https://avlive.com.pk${getProductHref(p, p.slug)}">${escapeHtmlText(p.productName)} — Rs. ${resolveProductPricing(p).effectivePrice.toLocaleString()}</a></li>`)
+          .join('');
+        const phasesHtml = tpl.phases
+          .map(ph => `<section><h3>${escapeHtmlText(ph.title)} (${escapeHtmlText(ph.timing)})</h3><ul>${ph.items.map(it => `<li><strong>${escapeHtmlText(it.cue)} (${escapeHtmlText(it.owner)}):</strong> ${escapeHtmlText(it.task)} — ${escapeHtmlText(it.spec)}</li>`).join('')}</ul></section>`)
+          .join('');
+        const tableRowsHtml = tpl.referenceTable.rows
+          .map(r => `<tr>${r.map(c => `<td>${escapeHtmlText(c)}</td>`).join('')}</tr>`)
+          .join('');
+        ssrCustomBodyHtml = `
+          <main class="ssr-seo-snapshot">
+            <nav aria-label="Breadcrumb"><a href="https://avlive.com.pk">Home</a> &rsaquo; <a href="https://avlive.com.pk/templates">Templates &amp; Checklists</a> &rsaquo; <span>${escapeHtmlText(tpl.title)}</span></nav>
+            <article>
+              <h1>${escapeHtmlText(tpl.title)}</h1>
+              <p>${escapeHtmlText(tpl.answerFirstSummary)}</p>
+              <h2>Interactive Execution Checklist &amp; Technical Cue Sheet</h2>
+              ${phasesHtml}
+              <h2>${escapeHtmlText(tpl.referenceTable.caption)}</h2>
+              <table border="1" cellpadding="8" cellspacing="0">
+                <caption>${escapeHtmlText(tpl.referenceTable.caption)}</caption>
+                <thead><tr>${tpl.referenceTable.headers.map(h => `<th>${escapeHtmlText(h)}</th>`).join('')}</tr></thead>
+                <tbody>${tableRowsHtml}</tbody>
+              </table>
+              <section aria-label="Recommended Hardware & Pillar Links">
+                <h2>Recommended Hardware &amp; Planning Tools</h2>
+                <h3>Authorized In-Stock Models for ${escapeHtmlText(tpl.title)}</h3>
+                <ul>
+                  ${skuLinksHtml}
+                  <li><a href="https://avlive.com.pk${tpl.parentPillarPath}">${escapeHtmlText(tpl.parentPillarLabel)}</a></li>
+                  <li><a href="https://avlive.com.pk/calculators">PKR Budget &amp; Bandwidth Calculator</a></li>
+                  <li><a href="https://avlive.com.pk/room-designer">3D Conference Room &amp; Stage Designer</a></li>
+                </ul>
+              </section>
+            </article>
+          </main>`;
+      }
+    }
+
+    // Dynamic Platform Integration SSR: /integrations/:slug (SoftwareApplication + HowTo + FAQPage)
+    if (!matched && cleanPath.startsWith('/integrations/')) {
+      const integSlug = cleanPath.replace('/integrations/', '');
+      const integ = getIntegrationBySlug(integSlug);
+      if (integ) {
+        matched = {
+          title: integ.seoTitle,
+          description: integ.metaDescription,
+          image: `https://avlive.com.pk${integ.image}`,
+          imageAlt: integ.imageAlt,
+          schema: {
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'SoftwareApplication',
+                '@id': `${canonicalUrl}#software`,
+                name: `${integ.platformName} Hardware Integration`,
+                applicationCategory: 'BusinessApplication',
+                operatingSystem: 'Zoom Rooms, Microsoft Teams Rooms, Cisco RoomOS, Android, Windows',
+                description: integ.metaDescription,
+                url: canonicalUrl
+              },
+              {
+                '@type': 'HowTo',
+                '@id': `${canonicalUrl}#howto`,
+                name: `How to Deploy ${integ.platformName} with Certified AV Hardware`,
+                description: integ.answerFirstSummary,
+                step: integ.setupSteps.map((s, idx) => ({
+                  '@type': 'HowToStep',
+                  position: idx + 1,
+                  name: s.name,
+                  text: s.text
+                }))
+              },
+              {
+                '@type': 'FAQPage',
+                '@id': `${canonicalUrl}#faq`,
+                mainEntity: integ.faqs.map(f => ({
+                  '@type': 'Question',
+                  name: f.q,
+                  acceptedAnswer: { '@type': 'Answer', text: f.a }
+                }))
+              },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://avlive.com.pk' },
+                  { '@type': 'ListItem', position: 2, name: 'Platform Integrations', item: 'https://avlive.com.pk/integrations' },
+                  { '@type': 'ListItem', position: 3, name: integ.platformName, item: canonicalUrl }
+                ]
+              }
+            ]
+          }
+        };
+        const skuLinksHtml = integ.recommendedSkus
+          .map(s => buildFallbackProductFromGmcMeta(s))
+          .filter((p): p is NonNullable<typeof p> => Boolean(p))
+          .map(p => `<li><a href="https://avlive.com.pk${getProductHref(p, p.slug)}">${escapeHtmlText(p.productName)} — Rs. ${resolveProductPricing(p).effectivePrice.toLocaleString()}</a></li>`)
+          .join('');
+        const tableRowsHtml = integ.compatibilityMatrix.rows
+          .map(r => `<tr>${r.map(c => `<td>${escapeHtmlText(c)}</td>`).join('')}</tr>`)
+          .join('');
+        ssrCustomBodyHtml = `
+          <main class="ssr-seo-snapshot">
+            <nav aria-label="Breadcrumb"><a href="https://avlive.com.pk">Home</a> &rsaquo; <a href="https://avlive.com.pk/integrations">Platform Integrations</a> &rsaquo; <span>${escapeHtmlText(integ.platformName)}</span></nav>
+            <article>
+              <h1>${escapeHtmlText(integ.headline)}</h1>
+              <p>${escapeHtmlText(integ.answerFirstSummary)}</p>
+              <h2>${escapeHtmlText(integ.compatibilityMatrix.caption)}</h2>
+              <h3>Signal-Flow Architecture &amp; Step-by-Step Deployment (${escapeHtmlText(integ.protocolStack)})</h3>
+              <table border="1" cellpadding="8" cellspacing="0">
+                <caption>${escapeHtmlText(integ.compatibilityMatrix.caption)}</caption>
+                <thead><tr>${integ.compatibilityMatrix.headers.map(h => `<th>${escapeHtmlText(h)}</th>`).join('')}</tr></thead>
+                <tbody>${tableRowsHtml}</tbody>
+              </table>
+              <ol>${integ.setupSteps.map(s => `<li><strong>${escapeHtmlText(s.name)}:</strong> ${escapeHtmlText(s.text)}</li>`).join('')}</ol>
+              <section aria-label="Certified Hardware & Pillar Links">
+                <h2>Certified ${escapeHtmlText(integ.platformName)} Hardware in Stock</h2>
+                <h3>Direct Links to Verified SKUs &amp; Calculators</h3>
+                <ul>
+                  ${skuLinksHtml}
+                  <li><a href="https://avlive.com.pk${integ.parentPillarPath}">${escapeHtmlText(integ.parentPillarLabel)}</a></li>
+                  <li><a href="https://avlive.com.pk/calculators">PKR Budget &amp; Bandwidth Calculator</a></li>
+                  <li><a href="https://avlive.com.pk/room-designer">3D Room Designer</a></li>
+                </ul>
+              </section>
+            </article>
+          </main>`;
+      }
+    }
+
+    // Dynamic Brand & Agency Comparison SSR: /compare/:slug (ItemList + FAQPage)
+    if (!matched && cleanPath.startsWith('/compare/')) {
+      const cmpSlug = cleanPath.replace('/compare/', '');
+      const cmp = getComparisonBySlug(cmpSlug);
+      if (cmp) {
+        matched = {
+          title: cmp.seoTitle,
+          description: cmp.metaDescription,
+          image: `https://avlive.com.pk${cmp.image}`,
+          imageAlt: cmp.imageAlt,
+          schema: {
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'ItemList',
+                '@id': `${canonicalUrl}#comparison`,
+                name: cmp.headline,
+                description: cmp.metaDescription,
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: cmp.optionAName },
+                  { '@type': 'ListItem', position: 2, name: cmp.optionBName }
+                ]
+              },
+              {
+                '@type': 'FAQPage',
+                '@id': `${canonicalUrl}#faq`,
+                mainEntity: cmp.faqs.map(f => ({
+                  '@type': 'Question',
+                  name: f.q,
+                  acceptedAnswer: { '@type': 'Answer', text: f.a }
+                }))
+              },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://avlive.com.pk' },
+                  { '@type': 'ListItem', position: 2, name: 'Compare Hardware & Solutions', item: 'https://avlive.com.pk/compare' },
+                  { '@type': 'ListItem', position: 3, name: `${cmp.optionAName} vs ${cmp.optionBName}`, item: canonicalUrl }
+                ]
+              }
+            ]
+          }
+        };
+        const skuLinksHtml = cmp.recommendedSkus
+          .map(s => buildFallbackProductFromGmcMeta(s))
+          .filter((p): p is NonNullable<typeof p> => Boolean(p))
+          .map(p => `<li><a href="https://avlive.com.pk${getProductHref(p, p.slug)}">${escapeHtmlText(p.productName)} — Rs. ${resolveProductPricing(p).effectivePrice.toLocaleString()}</a></li>`)
+          .join('');
+        const tableRowsHtml = cmp.comparisonTable.rows
+          .map(r => `<tr>${r.map(c => `<td>${escapeHtmlText(c)}</td>`).join('')}</tr>`)
+          .join('');
+        ssrCustomBodyHtml = `
+          <main class="ssr-seo-snapshot">
+            <nav aria-label="Breadcrumb"><a href="https://avlive.com.pk">Home</a> &rsaquo; <a href="https://avlive.com.pk/compare">Compare</a> &rsaquo; <span>${escapeHtmlText(cmp.optionAName)} vs ${escapeHtmlText(cmp.optionBName)}</span></nav>
+            <article>
+              <h1>${escapeHtmlText(cmp.headline)}</h1>
+              <p>${escapeHtmlText(cmp.answerFirstSummary)}</p>
+              <h2>${escapeHtmlText(cmp.comparisonTable.caption)}</h2>
+              <h3>Decision Guide: Choose ${escapeHtmlText(cmp.optionAName)} vs. ${escapeHtmlText(cmp.optionBName)}</h3>
+              <table border="1" cellpadding="8" cellspacing="0">
+                <caption>${escapeHtmlText(cmp.comparisonTable.caption)}</caption>
+                <thead><tr>${cmp.comparisonTable.headers.map(h => `<th>${escapeHtmlText(h)}</th>`).join('')}</tr></thead>
+                <tbody>${tableRowsHtml}</tbody>
+              </table>
+              <section aria-label="Verified Hardware & Pillar Links">
+                <h2>Verified Models &amp; Engineering Planning Links</h2>
+                <h3>In-Stock Pakistan Hardware Referenced in This Comparison</h3>
+                <ul>
+                  ${skuLinksHtml}
+                  <li><a href="https://avlive.com.pk${cmp.parentPillarPath}">${escapeHtmlText(cmp.parentPillarLabel)}</a></li>
+                  <li><a href="https://avlive.com.pk/calculators">PKR Budget &amp; Bandwidth Calculator</a></li>
+                  <li><a href="https://avlive.com.pk/room-designer">3D Conference Room Designer</a></li>
+                </ul>
+              </section>
+            </article>
+          </main>`;
+      }
+    }
+
+    // Dynamic Case Study SSR: /case-studies/:caseSlug (Article + BreadcrumbList + Dual-Office LocalBusiness)
+    if (!matched && cleanPath.startsWith('/case-studies/')) {
+      const csSlug = cleanPath.replace('/case-studies/', '');
+      const cs = getCaseStudyBySlug(csSlug);
+      if (cs) {
+        const csSeoTitle = `${cs.shortTitle} | AV Live Case Study`.slice(0, 65);
+        const csMetaDesc = cs.answerFirstSummary.length > 158
+          ? `${cs.answerFirstSummary.slice(0, 155).replace(/\s+\S*$/, '')}...`
+          : cs.answerFirstSummary;
+        matched = {
+          title: csSeoTitle,
+          description: csMetaDesc,
+          image: `https://avlive.com.pk${cs.image}`,
+          imageAlt: cs.imageAlt,
+          schema: {
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'Article',
+                '@id': `${canonicalUrl}#article`,
+                headline: cs.title,
+                description: csMetaDesc,
+                image: `https://avlive.com.pk${cs.image}`,
+                datePublished: cs.datePublished,
+                dateModified: '2026-11-28',
+                author: { '@type': 'Organization', name: 'AV Live Communications' },
+                publisher: { '@id': 'https://avlive.com.pk/#organization' }
+              },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://avlive.com.pk' },
+                  { '@type': 'ListItem', position: 2, name: 'Case Studies', item: 'https://avlive.com.pk/case-studies' },
+                  { '@type': 'ListItem', position: 3, name: cs.title, item: canonicalUrl }
+                ]
+              },
+              ...buildDualOfficeLocalBusinessGraph()
+            ]
+          }
+        };
+        const metricRowsHtml = cs.metrics
+          .map(m => `<tr><td>${escapeHtmlText(m.label)}</td><td>${escapeHtmlText(m.value)}</td></tr>`)
+          .join('');
+        ssrCustomBodyHtml = `
+          <main class="ssr-seo-snapshot">
+            <nav aria-label="Breadcrumb"><a href="https://avlive.com.pk">Home</a> &rsaquo; <a href="https://avlive.com.pk/case-studies">Case Studies</a> &rsaquo; <span>${escapeHtmlText(cs.title)}</span></nav>
+            <article>
+              <h1>${escapeHtmlText(cs.title)}</h1>
+              <p>${escapeHtmlText(cs.answerFirstSummary)}</p>
+              <h2>Deployment Specifications &amp; Verified Results (${escapeHtmlText(cs.venue)}, ${escapeHtmlText(cs.city)})</h2>
+              <h3>Project Challenge, Hardware Stack &amp; Engineering Outcome</h3>
+              <table border="1" cellpadding="8" cellspacing="0">
+                <caption>${escapeHtmlText(cs.title)} — Key Performance Metrics</caption>
+                <thead><tr><th>Metric</th><th>Verified Outcome</th></tr></thead>
+                <tbody>${metricRowsHtml}</tbody>
+              </table>
+              <p><strong>Challenge:</strong> ${escapeHtmlText(cs.challenge)}</p>
+              <p><strong>Solution:</strong> ${escapeHtmlText(cs.engineeringSolution.join(' '))}</p>
+              <p><strong>Outcomes:</strong> ${escapeHtmlText(cs.outcomes.join(' '))}</p>
+              <ul>
+                ${cs.deployedStack.map(h => `<li><a href="https://avlive.com.pk${h.href}">${escapeHtmlText(h.label)}</a></li>`).join('')}
+              </ul>
+              <section aria-label="Related Pillar and Service Links">
+                <h2>Related Solutions &amp; Planning Tools</h2>
+                <h3>Explore Related Services &amp; Hardware</h3>
+                <ul>
+                  ${cs.relatedPillarLinks.map(l => `<li><a href="https://avlive.com.pk${l.href}">${escapeHtmlText(l.label)}</a></li>`).join('')}
+                  <li><a href="https://avlive.com.pk/case-studies">All Enterprise AV &amp; Event Case Studies</a></li>
+                  <li><a href="https://avlive.com.pk/room-designer">3D Room &amp; Stage Designer</a></li>
+                </ul>
+              </section>
+            </article>
+          </main>`;
+      }
+    }
+
     // Route-Specific Static Page SSR Content Engine (eliminates 85%-100% boilerplate duplicate content across static routes)
     if (!ssrCustomBodyHtml && matched && cleanPath !== '' && cleanPath !== '/') {
       const staticPageCustomContent: Record<string, { lead: string; detail: string; tableCaption: string; headers: string[]; rows: string[][]; links: { href: string; label: string }[] }> = {
@@ -4700,7 +5565,9 @@ async function startServer() {
           ],
           links: [
             { href: '/services/corporate-events', label: 'Corporate Event Production & Hybrid Staging Service' },
-            { href: '/product/indoor-smd-led-p2-5-cabinet-pakistan', label: 'P2.5 Indoor SMD LED Stage Wall Display' },
+            { href: '/simultaneous-interpretation-exhibition-av', label: 'Simultaneous Interpretation & Curved SMD Exhibition AV' },
+            { href: '/virtual-event-platform-pakistan', label: 'Virtual & Hybrid Event Platform + Broadcast Studio' },
+            { href: '/product/panasonic-pt-rq45k-pakistan', label: 'Panasonic PT-RQ45K 4K Venue Laser Projector' },
             { href: '/podium-teleprompter', label: 'AV Live Fold-Flat Podium Teleprompter' },
             { href: '/av-equipment-rental', label: 'SMD LED Screen & Concert Sound System Rental' },
             { href: '/3d-hologram', label: '3D Hologram Display Stages Pakistan' },
@@ -4712,6 +5579,258 @@ async function startServer() {
             { href: '/islamabad', label: 'Event Management & AV Rental in Islamabad (Blue Area)' },
             { href: '/karachi', label: 'Event Management & Production in Karachi (Clifton)' },
             { href: '/event-quote', label: 'Instant 24-Hour Event Production Quote Calculator' }
+          ]
+        },
+        '/video-conference-equipment-rental': {
+          lead: 'AV Live Communications rents factory-calibrated video conferencing kits across Lahore, Islamabad, and Karachi from Rs. 35,000 per day—including Poly Studio X50/X70, Logitech Rally Bar + Expansion Mic Pods, Polycom Group 500 (12x optical PTZ), 75"–85" mobile 4K LED displays, and an on-site AV engineer with zero-echo Zoom/Teams/Webex testing prior to your meeting.',
+          detail: 'Every rental kit ships pre-tested with redundant HDMI/USB-C capture, Mix-Minus echo cancellation, optional bonded 4G/5G failover routers, and an on-site AV engineer—backed by FBR GST/NTN invoicing and PPRA-compliant corporate documentation.',
+          tableCaption: '2026 Video Conference Equipment Rental Rate Card in Pakistan (PKR / Day)',
+          headers: ['Rental Package Tier', 'Included Hardware & Audio', 'Ideal Meeting / Event Use Case', 'Reference Daily Rate (PKR)'],
+          rows: [
+            ['Executive Boardroom Bar Rental', 'Logitech Rally Bar / Poly Studio X50 + Table Mic Pods + Stand', '6–16 Pax Hotel Boardroom Pitch, Audit or Arbitration', 'Rs. 35,000 – Rs. 55,000 / Day'],
+            ['Large Room Dual-4K + 75" Display Kit', 'Poly Studio X70/X72 or Group 500 + Samsung/Horion 75" 4K Trolley', '15–35 Pax Diplomatic Briefing, Press Conference or Court Hearing', 'Rs. 65,000 – Rs. 110,000 / Day'],
+            ['Hybrid AGM & Townhall VC Bridge', 'Multi-Cam 4K PTZ + Bosch Gooseneck Mics + Mix-Minus Zoom/Teams Bridge', '50–300 Pax Corporate AGM, Medical Congress or Multi-City Townhall', 'Rs. 135,000 – Rs. 295,000 / Day'],
+            ['Monthly Try-Before-You-Buy Lease', 'Dedicated Poly/Logitech/Cisco Room Kit + Remote SLA Monitoring', '30–90 Day Temporary Project Offices & Pilot Evaluations', 'Rs. 145,000 – Rs. 320,000 / Month']
+          ],
+          links: [
+            { href: '/video-conference-in-pakistan', label: 'Video Conference in Pakistan (Permanent Purchase Pillar)' },
+            { href: '/video-conference-repair-sla', label: 'Video Conference Camera Repair & Annual SLA (AMC)' },
+            { href: '/product/poly-studio-x50-tc8-special-offer-pakistan', label: 'Poly Studio X50 + TC8 Bundle (Buy vs Rent)' },
+            { href: '/product/logitech-rally-bar-pakistan', label: 'Logitech Rally Bar 4K Optical PTZ' },
+            { href: '/av-equipment-rental', label: 'SMD LED Wall & Concert Sound Rental' },
+            { href: '/room-designer', label: '3D Conference Room Designer & BoM Calculator' },
+            { href: '/event-quote', label: 'Request Same-Day Video Conference Rental Quote' }
+          ]
+        },
+        '/video-conference-repair-sla': {
+          lead: 'AV Live Communications operates Pakistan’s specialized boardroom video conferencing repair bench and enterprise Annual Maintenance Contract (SLA/AMC) program. We service HP Poly (Polycom Group 500, EagleEye IV PTZ, Studio X-Series), Cisco Room Kits, Logitech Rally Bar/Plus, Yealink, and Bosch audio with 15-minute remote troubleshooting, preventative quarterly calibration, and hot-swap loaner units.',
+          detail: 'We diagnose PTZ motor/lens faults, HDMI/HDCI port failures, MTR/Zoom OS crashes, SIP/H.323 firewall drops, and room echo issues, while issuing hot-swap loaner units during extended bench repairs so executive meetings never cancel.',
+          tableCaption: '2026 Video Conferencing Repair & Enterprise Annual Maintenance SLA Plans (PKR)',
+          headers: ['Support / Repair Tier', 'Covered Hardware & Faults', 'Response & Resolution SLA', 'Reference Pricing (PKR)'],
+          rows: [
+            ['On-Demand Hardware Repair & Diagnostic', 'PTZ motor/lens faults, HDMI/HDCI ports, mic pod failure, firmware brick recovery', '24–48 Hr Bench Diagnostic • Genuine OEM Spare Parts', 'Rs. 15,000 Diagnostic + Parts'],
+            ['Bronze Preventative AMC (Per Room / Yr)', 'Quarterly firmware updates, Teams/Zoom re-auth, acoustic check & remote support', 'Next-Business-Day On-Site • 30-Min Remote Callback', 'Rs. 65,000 – Rs. 95,000 / Year'],
+            ['Silver Enterprise SLA (5–15 Rooms)', 'Priority field visits in Lahore, Karachi & Islamabad + quarterly RT60 tuning', '15-Min Remote SLA • Same-Day On-Site Dispatch', 'Rs. 85,000 – Rs. 140,000 / Room / Yr'],
+            ['Gold Zero-Downtime Hot-Swap SLA', 'C-Suite boardrooms & banking command centers with identical standby loaner codec', '15-Min Remote SLA • 4-Hour Hot-Swap Replacement Unit', 'Rs. 165,000 – Rs. 245,000 / Room / Yr']
+          ],
+          links: [
+            { href: '/video-conference-in-pakistan', label: 'Video Conference in Pakistan Pillar' },
+            { href: '/video-conference-equipment-rental', label: 'Emergency Video Conference Equipment Rental' },
+            { href: '/rma', label: 'Official Hardware Warranty & RMA Portal' },
+            { href: '/product/polycom-realpresence-group-500-pakistan', label: 'Polycom RealPresence Group 500 Replacement & Parts' },
+            { href: '/product/poly-studio-x72-pakistan', label: 'Upgrade to HP Poly Studio X72' },
+            { href: '/room-designer', label: '3D Boardroom Acoustic & Camera Planner' },
+            { href: '/contact', label: 'Log a 15-Minute Emergency Repair Ticket' }
+          ]
+        },
+        '/virtual-event-platform-pakistan': {
+          lead: 'Global virtual event platforms (such as vFairs, Airmeet, or Zoom Events) bill in USD and leave Pakistani organizers to source separate camera crews, audio engineers, and hotel internet failover. AV Live delivers a unified Virtual + Physical Hybrid Event package in PKR—combining branded registration, virtual exhibition booths, B2B matchmaking, live Q&A/polling, ISO-aligned stream security, WCAG 2.2 AA accessibility, and full physical stage production.',
+          detail: 'Built for pharmaceutical CME congresses, banking AGMs, multinational townhalls, and international trade expos with AES-256 encrypted streams, SSO/passcode access control, live Q&A/polling, virtual sponsor booths, and dual-ISP fiber + 4G/5G failover.',
+          tableCaption: 'AV Live Turnkey Hybrid Platform + Onsite AV vs. Software-Only Global Virtual Platforms',
+          headers: ['Capability & Compliance Layer', 'AV Live Hybrid Platform + In-House Broadcast Studio', 'Software-Only Global SaaS (vFairs / Airmeet / Zoom Events)'],
+          rows: [
+            ['Billing & Procurement Currency', 'Local PKR with FBR GST/NTN & PPRA Compliance', 'USD Credit Card / Wire Only (FX Exposure, No Local GST)'],
+            ['Physical Stage & 4K Broadcast Crew', '100% Included (P2.5 SMD Wall, 4K SDI Switchers, Mix-Minus Audio)', 'Not Included — Requires Separate Local AV Vendor Coordination'],
+            ['Virtual Lobby, Booths & Matchmaking', 'Custom Branded Portal, Sponsor Booths, Live Q&A, Polls & Analytics', 'Included Software Portal Only'],
+            ['Security & Accessibility Readiness', 'AES-256 Encrypted Streams, GDPR Consent Logs, WCAG 2.2 AA UI', 'SOC 2 / ISO 27001 / GDPR Cloud SaaS'],
+            ['Typical Turnkey Event Budget (PKR)', 'Rs. 380,000 – Rs. 1,650,000 (Platform + Studio Combined)', '$4,500 – $18,000+ USD Software + Separate Local AV Cost']
+          ],
+          links: [
+            { href: '/event-management-in-pakistan', label: 'Event Management in Pakistan Pillar' },
+            { href: '/services/hybrid-events', label: 'Hybrid Event Production & Broadcast Engineering' },
+            { href: '/live-streaming-services', label: 'Multi-Camera Live Streaming Services' },
+            { href: '/blog/best-virtual-hybrid-event-platforms-pakistan-2026', label: '2026 Guide: Best Virtual & Hybrid Event Platforms in Pakistan' },
+            { href: '/podium-teleprompter', label: 'AV Live Fold-Flat Podium Teleprompter' },
+            { href: '/room-designer', label: '3D Event Stage & SMD LED Wall Designer' },
+            { href: '/calculators', label: 'PKR Event Budget & Streaming Bandwidth Calculator' }
+          ]
+        },
+        '/simultaneous-interpretation-exhibition-av': {
+          lead: 'AV Live Communications supplies complete diplomatic simultaneous interpretation systems (ISO 4043 soundproof interpreter booths, digital IR/RF language transmitters, multi-channel delegate headsets, and Bosch/VISSONIC discussion microphones) alongside curved fine-pitch P2.5 3840Hz SMD LED exhibition backdrops, custom 3D truss pavilions, and hybrid webcast bridging across Islamabad, Lahore, and Karachi.',
+          detail: 'We pair multi-language translation (English, Urdu, Arabic, Chinese, French, Turkish) routed directly into Zoom/Teams hybrid interpretation channels with curved P2.5 3840Hz SMD LED backdrops and Bosch/VISSONIC delegate microphones.',
+          tableCaption: 'Simultaneous Interpretation & Mega-Exhibition AV Specification Matrix (Pakistan PKR)',
+          headers: ['Diplomatic / Expo Subsystem', 'Engineering Specification', 'Typical Capacity & Venues', 'Reference Rental Tier (PKR)'],
+          rows: [
+            ['Simultaneous Interpretation (2–4 Languages)', 'ISO 4043 Dual-Person Soundproof Booths + Digital IR/RF Transmitters + Receivers', '100–600 Delegates • Serena, Marriott, Jinnah Convention Centre', 'Rs. 185,000 – Rs. 680,000 / Day'],
+            ['Digital Delegate Conference Mic System', 'Bosch / VISSONIC Chairman & Delegate Gooseneck Units with Camera Auto-Tracking', '20–120 Roundtable Seats • Ministries, Embassies & Boards', 'Rs. 140,000 – Rs. 520,000 / Day'],
+            ['Curved P2.5 3840Hz SMD LED Stage Wall', 'Concave/Convex Die-Cast P2.5 Cabinets + Novastar 4K Scaling + Fold-Flat Prompter', '300–2,000 Pax • Expo Centre Lahore/Karachi & Hotel Ballrooms', 'Rs. 260,000 – Rs. 950,000 / Day'],
+            ['Turnkey Trade Expo Pavilion & Hybrid Broadcast', 'Custom 3D Aluminum Truss, Pavilion LED Fascia, Line-Array PA & Multi-Cam Stream', 'National Trade Shows, IDEAS, ITCN, Health & Pharma Expos', 'Rs. 650,000 – Rs. 3,800,000 / Event']
+          ],
+          links: [
+            { href: '/event-management-in-pakistan', label: 'Event Management in Pakistan Pillar' },
+            { href: '/services/expo-organizing', label: 'Expo & Trade Show Organizing Services' },
+            { href: '/blog/simultaneous-interpretation-and-curved-smd-led-pakistan', label: 'Technical Guide: Bosch Interpretation & Curved SMD LED in Pakistan' },
+            { href: '/islamabad', label: 'Diplomatic & Diplomatic Enclave Event AV Islamabad' },
+            { href: '/product/bosch-paviro-pva-4cr12-pakistan', label: 'Bosch PAVIRO & Conference Audio Systems' },
+            { href: '/product/panasonic-pt-rq45k-pakistan', label: 'Panasonic PT-RQ45K 4K Venue Laser Projector' },
+            { href: '/room-designer', label: '3D Exhibition Stage & LED Wall Planner' }
+          ]
+        },
+        '/lahore': {
+          lead: 'Headquartered in Johar Town Block N, Lahore, AV Live Communications executes corporate event management, P2.5 SMD LED wall rentals, 3D hologram stages, and Poly/Cisco/Logitech boardroom video conferencing across Pearl-Continental Lahore, Expo Centre Johar Town, Faletti’s, Nishat, Gulberg, and DHA with 15-minute callback SLA and warehouse-direct PKR pricing.',
+          detail: 'Our Lahore engineering crews deliver same-day hardware installation across Gulberg, DHA, Model Town, Arfa Software Technology Park, and Sundar Industrial Estate, and execute turnkey corporate summits at Pearl-Continental Lahore, Faletti’s, Nishat Hotel, Avari, Royal Palm, and Expo Centre Johar Town.',
+          tableCaption: 'Lahore Corporate Event & Boardroom AV Deployment Matrix (Direct Johar Town Warehouse PKR)',
+          headers: ['Lahore Venue / District', 'Typical Project Scope', 'Equipment Deployed', 'Reference Investment (PKR)'],
+          rows: [
+            ['Expo Centre Lahore & PC Hotel', 'Corporate Summit, AGM & International Trade Expo', 'P2.5 3840Hz Curved SMD Wall, Line-Array PA, Bosch Interpretation', 'Rs. 350,000 – Rs. 2,800,000'],
+            ['Gulberg & Main Boulevard HQs', '8–24 Seat Executive Boardroom Video Conferencing', 'Poly Studio X52/X72, Logitech Rally Bar, Samsung 75"–85" UHD', 'Rs. 640,000 – Rs. 2,450,000'],
+            ['DHA, Model Town & Sundar Industrial', 'Townhall Hybrid Broadcast & Multi-Site Zoom/Teams Bridge', '3-Cam 4K SDI Switcher, Mix-Minus Audio, Dual-ISP Failover', 'Rs. 185,000 – Rs. 650,000'],
+            ['Johar Town Experience Center', 'Live Hardware Demo, VC Camera Repair & Emergency Rental', 'Polycom Group 500, Cisco Room Kits, Fold-Flat Teleprompter', 'Free Demo / Rs. 35,000+ Daily Rent']
+          ],
+          links: [
+            { href: '/video-conference-in-pakistan', label: 'Video Conference in Pakistan Pillar' },
+            { href: '/event-management-in-pakistan', label: 'Event Management in Pakistan Pillar' },
+            { href: '/video-conference-equipment-rental', label: 'Daily Video Conference Rental in Lahore' },
+            { href: '/video-conference-repair-sla', label: 'Lahore Boardroom Camera Repair & SLA Center' },
+            { href: '/product/poly-studio-x50-tc8-special-offer-pakistan', label: 'Poly Studio X50 + TC8 Deal (In Stock Lahore)' },
+            { href: '/room-designer', label: '3D Conference Room & Stage Designer' }
+          ]
+        },
+        '/karachi': {
+          lead: 'Serving Karachi’s banking, pharmaceutical, maritime, and industrial leaders across I.I. Chundrigar Road, Clifton, Shahrah-e-Faisal, Korangi, and Expo Centre Karachi, AV Live delivers turnkey Cisco/Poly boardroom telepresence, multi-camera hybrid AGM webcasting, P2.5 SMD LED exhibition stages, and 24/7 enterprise SLA support with FBR GST invoicing.',
+          detail: 'Backed by local engineering support in Clifton, serialized OEM inventory, FBR GST/SRB-compliant corporate invoicing, and proven execution at Mövenpick, Pearl-Continental Karachi, Avari Towers, Marriott Karachi, and Beach Luxury Hotel.',
+          tableCaption: 'Karachi Enterprise AV, Banking Telepresence & Corporate Event Matrix (PKR Reference)',
+          headers: ['Karachi Business Hub / Venue', 'Primary Enterprise Requirement', 'Certified Hardware / Stage Stack', 'Reference Investment (PKR)'],
+          rows: [
+            ['I.I. Chundrigar & Clifton Bank HQs', 'C-Suite Boardroom & Multi-Branch SIP/H.323 Video Conferencing', 'Cisco Room Kit EQ/Plus, Poly G7500, Bosch Delegate Mics', 'Rs. 895,000 – Rs. 3,450,000'],
+            ['Expo Centre Karachi (ITCN / IDEAS / Health)', 'Curved SMD LED Pavilions, 3D Holograms & Hybrid Broadcast', 'P2.5 3840Hz SMD Cabinets, 4K SDI Multi-Cam, Live Streaming', 'Rs. 450,000 – Rs. 4,200,000'],
+            ['Mövenpick, Marriott & PC Karachi', 'Pharma Symposiums, Medical Congresses & Corporate AGMs', 'Dual SMD Backdrops, Simultaneous Translation, Fold-Flat Prompter', 'Rs. 250,000 – Rs. 1,450,000'],
+            ['Korangi, SITE & Shahrah-e-Faisal', 'Factory PA Systems, VoIP IP-PBX & Daily VC Equipment Rental', 'Grandstream UCM6308, Bosch PAVIRO, Logitech Rally Bar Rental', 'Rs. 45,000+ Rent / Custom BoQ']
+          ],
+          links: [
+            { href: '/video-conference-in-pakistan', label: 'Video Conference in Pakistan Pillar' },
+            { href: '/event-management-in-pakistan', label: 'Event Management in Pakistan Pillar' },
+            { href: '/virtual-event-platform-pakistan', label: 'Karachi Hybrid AGM & Virtual Event Platform' },
+            { href: '/simultaneous-interpretation-exhibition-av', label: 'Expo Centre Karachi AV & Interpretation' },
+            { href: '/product/cisco-room-kit-plus-pakistan', label: 'Cisco Room Kit Plus (Banking Standard)' },
+            { href: '/room-designer', label: '3D Conference Room & Stage Designer' }
+          ]
+        },
+        '/islamabad': {
+          lead: 'Trusted by federal ministries, diplomatic missions, UN agencies, World Bank, USAID, and telecom headquarters across Blue Area, Red Zone, Diplomatic Enclave, Serena Hotel, Marriott, and Jinnah Convention Centre Islamabad, AV Live delivers PPRA-compliant video conferencing, Bosch simultaneous interpretation booths, and turnkey summit staging with on-site standby engineers.',
+          detail: 'Our Blue Area technical team deploys encrypted on-premises Cisco/Poly SIP codecs, Bosch Integrus simultaneous interpretation booths, and 4K hybrid streaming at Serena Hotel Islamabad, Marriott Islamabad, Pak-China Friendship Centre, and Jinnah Convention Centre.',
+          tableCaption: 'Islamabad & Rawalpindi Diplomatic Summit, Ministry & Corporate AV Matrix (PKR Reference)',
+          headers: ['Islamabad / Rawalpindi Zone', 'Mission-Critical Scope', 'Certified Technology Stack', 'Reference Investment (PKR)'],
+          rows: [
+            ['Serena, Marriott & Jinnah Convention Centre', 'Diplomatic Policy Forums, UN & World Bank Hybrid Summits', 'Bosch Integrus Simultaneous Translation, P2.5 SMD Wall, 4K SDI', 'Rs. 380,000 – Rs. 3,500,000'],
+            ['Red Zone & Federal Ministries', 'Encrypted H.323/SIP Boardrooms & Council Delegate Mics', 'Polycom Group 500, Cisco Codec Pro, Bosch/VISSONIC Mics', 'Rs. 950,000 – Rs. 3,900,000'],
+            ['Blue Area, F-6, F-7 & G-5 Corporate Offices', 'Microsoft Teams Rooms, Zoom Rooms & Interactive Smart Boards', 'Poly Studio X50/X52, Logitech Rally Bar, Horion/Samsung 75"–85"', 'Rs. 399,000 – Rs. 1,650,000'],
+            ['Islamabad / Rawalpindi Short-Term Events', 'Daily Video Conference Kit Rental & Live Press Webcasting', 'Poly X70 / Rally Bar Flypack + Bonded Fiber/4G Streaming', 'Rs. 45,000 – Rs. 220,000 / Day']
+          ],
+          links: [
+            { href: '/video-conference-in-pakistan', label: 'Video Conference in Pakistan Pillar' },
+            { href: '/event-management-in-pakistan', label: 'Event Management in Pakistan Pillar' },
+            { href: '/simultaneous-interpretation-exhibition-av', label: 'Simultaneous Interpretation Booths Islamabad' },
+            { href: '/video-conference-repair-sla', label: 'Islamabad Boardroom SLA & Maintenance' },
+            { href: '/programs/government-education-pricing', label: 'PPRA, Diplomatic & HEC Tender Pricing' },
+            { href: '/room-designer', label: '3D Conference Room & Stage Designer' }
+          ]
+        },
+        ...Object.fromEntries(
+          Object.values(NEW_COMMERCIAL_PAGES).map((cfg) => [
+            `/${cfg.slug}`,
+            {
+              lead: cfg.answerFirstVerdict,
+              detail: cfg.heroSubheading,
+              tableCaption: cfg.comparisonTable.caption,
+              headers: cfg.comparisonTable.headers,
+              rows: cfg.comparisonTable.rows,
+              links: cfg.ssrLinks
+            }
+          ])
+        ),
+        '/guides/smd-led-wall-rental-cost-pakistan': {
+          lead: SMD_COST_GUIDE_SPEC.answerFirstVerdict,
+          detail: 'Compare 2026 P2.6 indoor fine-pitch 3840Hz broadcast SMD LED screens against P3.9 outdoor IP65 daylight cabinets, aluminum trussing, Novastar 4K processing, and turnkey ballroom stage packages across Lahore, Karachi, and Islamabad.',
+          tableCaption: '2026 Pakistan SMD LED Wall Per-Sq.Ft Rental Benchmark (PKR)',
+          headers: ['LED Pitch & Environment', 'Optimal Viewing Distance', 'Recommended Applications', '2026 Rate (PKR / Sq.Ft / Day)'],
+          rows: SMD_COST_GUIDE_SPEC.rateRows,
+          links: [
+            { href: '/smd-led-screen-wall-rental-pakistan', label: 'SMD LED Screen Wall Rental Service (P2.6 / P3.9)' },
+            { href: '/line-array-sound-stage-lighting-rental', label: 'Line-Array Sound & DMX Stage Lighting Rental' },
+            { href: '/av-equipment-rental', label: 'All-In-One AV Equipment Rental Hub' },
+            { href: '/case-studies/f-plus-cricket-launch-expo-center-lahore', label: 'Case Study: Expo Center Lahore 48ft Curved SMD Wall' },
+            { href: '/room-designer', label: '3D Event Stage & SMD LED Wall Designer' },
+            { href: '/guides', label: 'All Enterprise AV & PKR Buyer Guides' }
+          ]
+        },
+        '/case-studies': {
+          lead: 'Verified enterprise video conferencing, multi-campus hybrid education, diplomatic summit, and Expo Center Lahore SMD LED event production case studies delivered across Pakistan by AV Live Communications.',
+          detail: 'Every documented deployment includes the verified client sector, Pakistani venue, exact hardware stack (Poly, Cisco, Bosch, P2.6 3840Hz SMD LED walls), and measurable uptime or latency outcomes backed by our Lahore HQ and Karachi CTC Building engineering teams.',
+          tableCaption: 'Verified AV Live Communications Enterprise Case Studies Portfolio (Pakistan)',
+          headers: ['Case Study', 'Sector & City', 'Venue', 'Primary Hardware Deployed'],
+          rows: CASE_STUDIES_CATALOG.map(cs => [cs.title, `${cs.vertical} (${cs.city})`, cs.venue, cs.deployedStack.slice(0, 2).map(s => s.label).join(', ')]),
+          links: [
+            ...CASE_STUDIES_CATALOG.map(cs => ({ href: `/case-studies/${cs.slug}`, label: cs.title })),
+            { href: '/video-conference-in-pakistan', label: 'Video Conference in Pakistan Pillar' },
+            { href: '/event-management-in-pakistan', label: 'Event Management in Pakistan Pillar' },
+            { href: '/smd-led-screen-wall-rental-pakistan', label: 'SMD LED Screen Wall Rental Pakistan' },
+            { href: '/room-designer', label: '3D Conference Room & Stage Designer' }
+          ]
+        },
+        '/templates': {
+          lead: 'Free interactive corporate AGM run-of-show templates, hybrid conference broadcast checklists, product launch stage blueprints, and Zoom/Teams boardroom setup checklists engineered for Pakistan.',
+          detail: 'Run every checklist interactively in your browser, track engineering sign-off progress, download CSV cue sheets, or print directly for hotel ballroom and office load-ins across Lahore, Karachi, and Islamabad.',
+          tableCaption: 'AV Live Corporate Event Templates & Boardroom AV Checklists Directory',
+          headers: ['Blueprint Title', 'Category', 'Target Scope'],
+          rows: TEMPLATE_BLUEPRINTS.map(t => [t.title, t.categoryLabel, t.durationOrCapacity]),
+          links: [
+            ...TEMPLATE_BLUEPRINTS.map(t => ({ href: `/templates/${t.slug}`, label: t.title })),
+            { href: '/calculators', label: 'PKR Budget & Bandwidth Calculators' },
+            { href: '/room-designer', label: '3D Conference Room & Stage Designer' },
+            { href: '/video-conference-in-pakistan', label: 'Video Conference in Pakistan Pillar' },
+            { href: '/event-management-in-pakistan', label: 'Event Management in Pakistan Pillar' },
+            { href: '/product/poly-studio-x50-tc8-special-offer-pakistan', label: 'Poly Studio X50 + TC8 Bundle Pakistan' }
+          ]
+        },
+        '/integrations': {
+          lead: 'Official enterprise integration directory bridging Zoom Rooms, Microsoft Teams Rooms (MTR), Cisco Webex, Google Meet, 3CX/FreePBX/Grandstream VoIP, and vMix/OBS hybrid broadcast hardware.',
+          detail: 'Every integration page includes a 4-layer signal-flow architecture, firewall/VLAN QoS checklist, certified hardware matrix, and live PKR pricing on verified in-stock SKUs.',
+          tableCaption: 'Enterprise Platform & Hardware Integration Directory (Pakistan)',
+          headers: ['Platform', 'Category', 'Protocol & Architecture Stack'],
+          rows: INTEGRATION_BLUEPRINTS.map(i => [i.platformName, i.categoryLabel, i.protocolStack]),
+          links: [
+            ...INTEGRATION_BLUEPRINTS.map(i => ({ href: `/integrations/${i.slug}`, label: i.headline })),
+            { href: '/calculators', label: 'Video Conferencing Bandwidth & PKR Calculator' },
+            { href: '/room-designer', label: '3D Room Designer' },
+            { href: '/video-conference-in-pakistan', label: 'Video Conference in Pakistan Pillar' },
+            { href: '/voip-service-providers', label: 'VoIP Service Providers & SIP Matrix' },
+            { href: '/product/cisco-room-kit-eq-pakistan', label: 'Cisco Room Kit EQ Pakistan' }
+          ]
+        },
+        '/calculators': {
+          lead: 'Dual-mode self-service engineering tool featuring a live PKR Boardroom & Corporate Event Budget Estimator (with CSV BoM download) and a Video Conferencing & Hybrid Stream Bandwidth Calculator.',
+          detail: 'Sized for Pakistan corporate fiber tiers (PTCL Business, StormFiber, Nayatel, Transworld) with 30% QoS headroom and direct warehouse hardware pricing across Poly, Cisco, Logitech, Samsung, and TCL.',
+          tableCaption: '2026 Pakistan Boardroom & Hybrid Event Reference Calculator Matrix',
+          headers: ['Deployment Scope', 'Typical Seating / Guests', 'Recommended Fiber CIR', 'Reference PKR Range'],
+          rows: [
+            ['Huddle Room AV Build', '4–6 Seats', '20 Mbps Symmetric', 'Rs. 450,000 – Rs. 750,000'],
+            ['Executive Boardroom AV Build', '10–16 Seats', '30–50 Mbps Symmetric', 'Rs. 1,100,000 – Rs. 2,400,000'],
+            ['Hybrid Corporate Summit / AGM', '150–400 Guests', '50 Mbps + 4G Failover', 'Rs. 480,000 – Rs. 1,250,000']
+          ],
+          links: [
+            { href: '/room-designer', label: 'Interactive 3D Conference Room Designer' },
+            { href: '/templates', label: 'Corporate Event & Boardroom AV Checklists' },
+            { href: '/integrations', label: 'Zoom, Teams & Webex Integrations Directory' },
+            { href: '/compare', label: 'Side-by-Side Hardware & Agency Comparisons' },
+            { href: '/video-conference-in-pakistan', label: 'Video Conference in Pakistan Pillar' },
+            { href: '/event-management-in-pakistan', label: 'Event Management in Pakistan Pillar' },
+            { href: '/product/poly-studio-x52-pakistan', label: 'HP Poly Studio X52 Pakistan' }
+          ]
+        },
+        '/compare': {
+          lead: 'Live 3-model side-by-side specification and PKR price comparator across Video Conferencing, LED TVs & Displays, IP Phones, and Projectors, paired with 6 unbiased brand and event agency comparisons.',
+          detail: 'Evaluate HP Poly vs. Logitech, Cisco vs. Poly, Yealink vs. Logitech, Samsung vs. TCL, and AV Live in-house production vs. traditional sub-contracting event agencies.',
+          tableCaption: 'Brand vs. Brand & Corporate Event Production Comparisons Directory',
+          headers: ['Comparison Guide', 'Evaluation Type', 'Options Compared'],
+          rows: COMPARISON_PAGES.map(c => [c.headline, c.typeLabel, `${c.optionAName} vs ${c.optionBName}`]),
+          links: [
+            ...COMPARISON_PAGES.map(c => ({ href: `/compare/${c.slug}`, label: c.headline })),
+            { href: '/calculators', label: 'PKR Budget & Bandwidth Calculator' },
+            { href: '/room-designer', label: '3D Conference Room Designer' },
+            { href: '/video-conference-in-pakistan', label: 'Video Conference in Pakistan Pillar' },
+            { href: '/event-management-in-pakistan', label: 'Event Management in Pakistan Pillar' },
+            { href: '/product/logitech-rally-bar-pakistan', label: 'Logitech Rally Bar Pakistan' }
           ]
         }
       };
@@ -4988,8 +6107,8 @@ async function startServer() {
     }
 
     if (ssrCustomBodyHtml) {
-      const ssrHeaderHtml = `<header class="ssr-seo-header"><nav aria-label="Primary Header Navigation"><a href="https://avlive.com.pk">AV Live Communications</a> | <a href="https://avlive.com.pk/video-conference-in-pakistan">Video Conference in Pakistan</a> | <a href="https://avlive.com.pk/event-management-in-pakistan">Event Management in Pakistan</a> | <a href="https://avlive.com.pk/video-conference">Room Configurator</a> | <a href="https://avlive.com.pk/category/led-tv-displays">LED TVs &amp; Displays</a> | <a href="https://avlive.com.pk/shop">Hardware Shop</a> | <a href="https://avlive.com.pk/brands">27 OEM Brands</a> | <a href="https://avlive.com.pk/room-designer">3D Room Designer</a> | <a href="https://avlive.com.pk/contact">Contact (0321-4256263)</a></nav></header>`;
-      const ssrFooterHtml = `<footer class="ssr-seo-footer"><nav aria-label="Footer Directory and Regional Hubs"><a href="https://avlive.com.pk/lahore">AV Live Lahore</a> | <a href="https://avlive.com.pk/karachi">AV Live Karachi</a> | <a href="https://avlive.com.pk/islamabad">AV Live Islamabad</a> | <a href="https://avlive.com.pk/solutions">Industry Solutions</a> | <a href="https://avlive.com.pk/video-conference-in-pakistan">Video Conference in Pakistan</a> | <a href="https://avlive.com.pk/event-management-in-pakistan">Event Management in Pakistan</a> | <a href="https://avlive.com.pk/video-conference">Boardroom Configurator</a> | <a href="https://avlive.com.pk/category/led-tv-displays">Samsung, TCL &amp; Horion LED TVs</a> | <a href="https://avlive.com.pk/esports">Esports Arena Production</a> | <a href="https://avlive.com.pk/sitemap">Complete HTML Sitemap</a> | <a href="https://avlive.com.pk/faqs">FAQs</a> | <a href="https://avlive.com.pk/reviews">Client Reviews</a> | <a href="https://avlive.com.pk/returns">30-Day Returns</a> | <a href="https://avlive.com.pk/shipping">Nationwide Shipping</a> | <a href="https://avlive.com.pk/payment">FBR GST Payment</a> | <a href="https://avlive.com.pk/rma">Warranty &amp; RMA</a> | <a href="https://avlive.com.pk/programs/government-education-pricing">Gov &amp; HEC Pricing</a> | <a href="https://avlive.com.pk/programs/reseller-program">Reseller Program</a> | <a href="https://avlive.com.pk/programs/blind-drop-shipping">Blind Drop Shipping</a> | <a href="https://avlive.com.pk/programs/fulfillment-services">3PL Fulfillment</a> | <a href="https://avlive.com.pk/programs/promotions">Bundles &amp; Rebates</a> | <a href="https://avlive.com.pk/programs/provisioning-services">Zero-Touch Provisioning</a> | <a href="https://avlive.com.pk/privacy-policy">Privacy Policy</a> | <a href="https://avlive.com.pk/terms-of-service">Terms of Service</a> | <a href="https://avlive.com.pk/user-data-deletion">User Data Deletion</a></nav></footer>`;
+      const ssrHeaderHtml = `<header class="ssr-seo-header"><nav aria-label="Primary Header Navigation"><a href="https://avlive.com.pk">AV Live Communications</a> | <a href="https://avlive.com.pk/video-conference-in-pakistan">Video Conference in Pakistan</a> | <a href="https://avlive.com.pk/event-management-in-pakistan">Event Management in Pakistan</a> | <a href="https://avlive.com.pk/video-conference">Room Configurator</a> | <a href="https://avlive.com.pk/category/led-tv-displays">LED TVs &amp; Displays</a> | <a href="https://avlive.com.pk/templates">Templates &amp; Checklists</a> | <a href="https://avlive.com.pk/integrations">Platform Integrations</a> | <a href="https://avlive.com.pk/calculators">PKR &amp; Bandwidth Calculators</a> | <a href="https://avlive.com.pk/compare">Compare Hardware</a> | <a href="https://avlive.com.pk/shop">Hardware Shop</a> | <a href="https://avlive.com.pk/brands">27 OEM Brands</a> | <a href="https://avlive.com.pk/room-designer">3D Room Designer</a> | <a href="https://avlive.com.pk/contact">Contact (0321-4256263)</a></nav></header>`;
+      const ssrFooterHtml = `<footer class="ssr-seo-footer"><nav aria-label="Footer Directory and Regional Hubs"><a href="https://avlive.com.pk/lahore">AV Live Lahore</a> | <a href="https://avlive.com.pk/karachi">AV Live Karachi</a> | <a href="https://avlive.com.pk/islamabad">AV Live Islamabad</a> | <a href="https://avlive.com.pk/solutions">Industry Solutions</a> | <a href="https://avlive.com.pk/video-conference-in-pakistan">Video Conference in Pakistan</a> | <a href="https://avlive.com.pk/event-management-in-pakistan">Event Management in Pakistan</a> | <a href="https://avlive.com.pk/smd-led-screen-wall-rental-pakistan">SMD LED Wall Rental</a> | <a href="https://avlive.com.pk/line-array-sound-stage-lighting-rental">Line-Array Sound &amp; Lighting</a> | <a href="https://avlive.com.pk/agm-shareholder-meeting-live-streaming">SECP Hybrid AGM Streaming</a> | <a href="https://avlive.com.pk/live-surgery-medical-conference-broadcast">Live Surgery 4K Broadcast</a> | <a href="https://avlive.com.pk/guides/smd-led-wall-rental-cost-pakistan">SMD LED Rental Cost Guide</a> | <a href="https://avlive.com.pk/case-studies">Enterprise Case Studies</a> | <a href="https://avlive.com.pk/video-conference-equipment-rental">Video Conference Rental</a> | <a href="https://avlive.com.pk/video-conference-repair-sla">VC Repair &amp; SLA</a> | <a href="https://avlive.com.pk/virtual-event-platform-pakistan">Virtual Event Platform</a> | <a href="https://avlive.com.pk/simultaneous-interpretation-exhibition-av">Simultaneous Interpretation &amp; Expo AV</a> | <a href="https://avlive.com.pk/video-conference">Boardroom Configurator</a> | <a href="https://avlive.com.pk/templates">Templates &amp; AV Checklists</a> | <a href="https://avlive.com.pk/integrations">Platform Integrations</a> | <a href="https://avlive.com.pk/calculators">PKR &amp; Bandwidth Calculators</a> | <a href="https://avlive.com.pk/compare">Compare Hardware &amp; Agencies</a> | <a href="https://avlive.com.pk/category/led-tv-displays">Samsung, TCL &amp; Horion LED TVs</a> | <a href="https://avlive.com.pk/esports">Esports Arena Production</a> | <a href="https://avlive.com.pk/sitemap">Complete HTML Sitemap</a> | <a href="https://avlive.com.pk/faqs">FAQs</a> | <a href="https://avlive.com.pk/reviews">Client Reviews</a> | <a href="https://avlive.com.pk/returns">30-Day Returns</a> | <a href="https://avlive.com.pk/shipping">Nationwide Shipping</a> | <a href="https://avlive.com.pk/payment">FBR GST Payment</a> | <a href="https://avlive.com.pk/rma">Warranty &amp; RMA</a> | <a href="https://avlive.com.pk/programs/government-education-pricing">Gov &amp; HEC Pricing</a> | <a href="https://avlive.com.pk/programs/reseller-program">Reseller Program</a> | <a href="https://avlive.com.pk/programs/blind-drop-shipping">Blind Drop Shipping</a> | <a href="https://avlive.com.pk/programs/fulfillment-services">3PL Fulfillment</a> | <a href="https://avlive.com.pk/programs/promotions">Bundles &amp; Rebates</a> | <a href="https://avlive.com.pk/programs/provisioning-services">Zero-Touch Provisioning</a> | <a href="https://avlive.com.pk/privacy-policy">Privacy Policy</a> | <a href="https://avlive.com.pk/terms-of-service">Terms of Service</a> | <a href="https://avlive.com.pk/user-data-deletion">User Data Deletion</a></nav></footer>`;
       updated = updated.replace(
         /<div id="root">[\s\S]*?<\/div><!--ssr-root-end-->|<div id="root"><\/div>/,
         () => `<div id="root">${ssrHeaderHtml}${ssrCustomBodyHtml}${ssrFooterHtml}</div><!--ssr-root-end-->`
@@ -5023,6 +6142,11 @@ async function startServer() {
     '/store': '/shop',
     '/catalog': '/shop',
     '/categories': '/shop',
+    '/template': '/templates',
+    '/integration': '/integrations',
+    '/calculator': '/calculators',
+    '/bandwidth-calculator': '/calculators',
+    '/budget-calculator': '/calculators',
     '/category': '/shop',
     '/service': '/services',
     '/our-services': '/services',
@@ -5149,7 +6273,21 @@ async function startServer() {
     '/about/compliance': '/programs/government-education-pricing',
     '/services/video-conferencing-solutions': '/services/boardroom-integration',
     '/services/corporate-event-management': '/services/corporate-events',
+    // v4.29 4-Tier Competitor Gap Commercial Shorthand 1-Hop 301s
+    '/vc-rental': '/video-conference-equipment-rental',
+    '/video-conferencing-rental': '/video-conference-equipment-rental',
+    '/video-conference-repair': '/video-conference-repair-sla',
+    '/video-conference-sla': '/video-conference-repair-sla',
+    '/av-amc': '/video-conference-repair-sla',
+    '/virtual-event-platform': '/virtual-event-platform-pakistan',
+    '/hybrid-event-platform': '/virtual-event-platform-pakistan',
+    '/simultaneous-translation': '/simultaneous-interpretation-exhibition-av',
+    '/exhibition-management-pakistan': '/simultaneous-interpretation-exhibition-av',
+    // v4.30 Zero-Cannibalization Blueprint Single-Hop 301 Aliases
+    ...BLUEPRINT_SINGLE_HOP_301_ALIASES,
   };
+
+  const CASE_STUDY_SLUG_SET = new Set<string>(CASE_STUDIES_CATALOG.map(cs => cs.slug));
 
   const productsCategoryAliasMap: Record<string, string> = {
     'video-conference-systems-codecs': 'boardroom-codecs',
@@ -5329,6 +6467,46 @@ async function startServer() {
         break;
       }
 
+      if (lower.startsWith('/templates/')) {
+        const tSlug = lower.slice('/templates/'.length);
+        if (TEMPLATE_SLUG_SET.has(tSlug)) {
+          curr = `/templates/${tSlug}`;
+          break;
+        }
+        curr = '/templates';
+        break;
+      }
+
+      if (lower.startsWith('/integrations/')) {
+        const iSlug = lower.slice('/integrations/'.length);
+        if (INTEGRATION_SLUG_SET.has(iSlug)) {
+          curr = `/integrations/${iSlug}`;
+          break;
+        }
+        curr = '/integrations';
+        break;
+      }
+
+      if (lower.startsWith('/compare/')) {
+        const cSlug = lower.slice('/compare/'.length);
+        if (COMPARISON_SLUG_SET.has(cSlug)) {
+          curr = `/compare/${cSlug}`;
+          break;
+        }
+        curr = '/compare';
+        break;
+      }
+
+      if (lower.startsWith('/case-studies/')) {
+        const csSlug = lower.slice('/case-studies/'.length);
+        if (CASE_STUDY_SLUG_SET.has(csSlug)) {
+          curr = `/case-studies/${csSlug}`;
+          break;
+        }
+        curr = '/case-studies';
+        break;
+      }
+
       if (!lower.startsWith('/admin') && curr !== lower) {
         curr = lower;
         continue;
@@ -5375,6 +6553,29 @@ async function startServer() {
     }
 
     const canonicalTarget = resolveSingleHopCanonicalTarget(p, req.query || {});
+
+    // Production-Safe Canonical Host & Protocol 301 Consolidation (1 single hop combined with path canonicalization)
+    // Strictly bypassed for localhost, 127.0.0.1, and *.run.app preview domains.
+    const rawHost = String(req.headers['x-forwarded-host'] || req.headers.host || '')
+      .split(',')[0]
+      .trim()
+      .toLowerCase()
+      .replace(/:\d+$/, '');
+    const isLegacyOrWwwHost =
+      rawHost === 'www.avlive.com.pk' ||
+      rawHost === 'av-live.com.pk' ||
+      rawHost === 'www.av-live.com.pk';
+    const forwardedProto = String(req.headers['x-forwarded-proto'] || '')
+      .split(',')[0]
+      .trim()
+      .toLowerCase();
+    const isInsecureApex = rawHost === 'avlive.com.pk' && forwardedProto === 'http';
+
+    if (isLegacyOrWwwHost || isInsecureApex) {
+      const targetSuffix = canonicalTarget === '/' ? '' : canonicalTarget;
+      return res.redirect(301, `https://avlive.com.pk${targetSuffix}`);
+    }
+
     const stripQueryParamKeys = [
       'brand', 'category', 'cat', 'sub', 'sort', 'filter', 'page',
       'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',

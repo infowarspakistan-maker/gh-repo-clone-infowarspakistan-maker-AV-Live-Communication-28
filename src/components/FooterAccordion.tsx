@@ -9,6 +9,12 @@ import {
 } from '../lib/gmc-feed';
 import { FALLBACK_SERVICES_CATALOG } from '../lib/services-catalog';
 import { FALLBACK_BLOG_CATALOG } from '../lib/sitemap-generator';
+import {
+  TEMPLATE_BLUEPRINTS,
+  INTEGRATION_BLUEPRINTS,
+  COMPARISON_PAGES,
+} from '../lib/programmatic-seo-catalog';
+import { CASE_STUDIES_CATALOG } from '../lib/silo-expansion-catalog';
 
 export interface SeoFooterLinkItem {
   label: string;
@@ -41,6 +47,16 @@ const CORE_PILLAR_SEO_LINKS: SeoFooterLinkItem[] = [
   { path: '/projection-mapping', label: '3D Projection Mapping Pakistan' },
   { path: '/live-streaming-services', label: 'Hybrid Event Live Streaming' },
   { path: '/av-equipment-rental', label: 'AV & SMD LED Screen Rental' },
+  { path: '/smd-led-screen-wall-rental-pakistan', label: 'SMD LED Screen Wall Rental (P2.6 / P3.9)' },
+  { path: '/line-array-sound-stage-lighting-rental', label: 'Line-Array Sound & Stage Lighting Rental' },
+  { path: '/video-conference-equipment-rental', label: 'Video Conference Equipment Rental' },
+  { path: '/agm-shareholder-meeting-live-streaming', label: 'SECP Hybrid AGM Live Streaming' },
+  { path: '/live-surgery-medical-conference-broadcast', label: 'Live Surgery & Medical 4K Broadcast' },
+  { path: '/video-conference-repair-sla', label: 'Video Conference Repair & Annual SLA' },
+  { path: '/virtual-event-platform-pakistan', label: 'Virtual & Hybrid Event Platform Pakistan' },
+  { path: '/simultaneous-interpretation-exhibition-av', label: 'Simultaneous Interpretation & Expo AV' },
+  { path: '/case-studies', label: 'Enterprise AV & Event Case Studies' },
+  { path: '/guides/smd-led-wall-rental-cost-pakistan', label: 'SMD LED Wall Rental Cost Guide (PKR)' },
   { path: '/esports', label: 'e-Sports Arena Production' },
   { path: '/services', label: 'Enterprise AV & AI Services' },
   { path: '/events-services', label: 'Event Production & Staging Hub' },
@@ -148,11 +164,26 @@ export function buildAll155SeoFooterCategories(): SeoFooterCategoryGroup[] {
     });
   }
 
+  const programmaticLinks: SeoFooterLinkItem[] = [
+    { path: '/templates', label: 'Event Templates & AV Checklists Hub' },
+    { path: '/integrations', label: 'Platform Integrations Directory' },
+    { path: '/calculators', label: 'PKR Budget & Bandwidth Calculators' },
+    ...CASE_STUDIES_CATALOG.map((cs) => ({ path: `/case-studies/${cs.slug}`, label: `Case Study: ${cs.title}` })),
+    ...TEMPLATE_BLUEPRINTS.map((t) => ({ path: `/templates/${t.slug}`, label: t.title })),
+    ...INTEGRATION_BLUEPRINTS.map((i) => ({ path: `/integrations/${i.slug}`, label: `${i.platformName} Integration` })),
+    ...COMPARISON_PAGES.map((c) => ({ path: `/compare/${c.slug}`, label: `${c.optionAName} vs ${c.optionBName}` })),
+  ];
+
   return [
     {
       id: 'pillars',
       title: 'Core AV Pillars & Solutions',
       links: CORE_PILLAR_SEO_LINKS,
+    },
+    {
+      id: 'programmatic-hubs',
+      title: 'Templates, Integrations, Tools & Comparisons',
+      links: programmaticLinks,
     },
     {
       id: 'categories',

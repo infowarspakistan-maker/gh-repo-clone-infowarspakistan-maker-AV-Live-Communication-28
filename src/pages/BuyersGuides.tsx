@@ -58,6 +58,43 @@ export function BuyersGuides() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
         
         <div className="space-y-12">
+          {/* Guide 0: 2026 SMD LED Wall Rental Cost Guide */}
+          <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col lg:flex-row">
+            <div className="lg:w-1/3 bg-slate-50 p-8 sm:p-10 flex flex-col justify-center items-center text-center border-b lg:border-b-0 lg:border-r border-slate-200">
+              <div className="w-16 h-16 bg-white border border-slate-200 rounded-2xl flex items-center justify-center mb-5 text-[#00B4D8]">
+                <BookOpen size={32} />
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold text-[#1A2B4C] mb-4 leading-tight">2026 SMD LED Wall Rental Cost Guide (Per Sq.Ft PKR)</h2>
+              <div className="flex flex-col gap-2.5 w-full mt-2">
+                <Link to="/guides/smd-led-wall-rental-cost-pakistan" className="bg-[#00B4D8] text-white py-3 px-6 min-h-[44px] rounded-lg font-semibold text-sm hover:bg-[#1A2B4C] transition-colors w-full flex items-center justify-center gap-2">
+                  <Download size={16} /> Read Per-Sq.Ft Cost Guide
+                </Link>
+                <Link to="/smd-led-screen-wall-rental-pakistan" className="bg-white border border-[#1A2B4C] text-[#1A2B4C] py-3 px-6 min-h-[44px] rounded-lg font-semibold text-sm hover:bg-slate-50 transition-colors w-full inline-flex items-center justify-center">
+                  Open Pixel Pitch Calculator
+                </Link>
+              </div>
+            </div>
+            <div className="p-8 lg:p-10 lg:w-2/3">
+              <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Overview</h3>
+              <p className="text-slate-600 mb-6 leading-relaxed text-sm sm:text-base">
+                Compare P2.6 fine-pitch indoor and P3.9 weatherproof outdoor SMD LED wall rental pricing per sq.ft in Lahore, Karachi, and Islamabad—including 3840Hz broadcast refresh verification, Novastar 4K processors, aluminum truss rigging, and multi-day exhibition discounts.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                {[
+                  ['Per Sq.Ft PKR Rates', 'Rs. 350 to Rs. 650/sq.ft across P2.6, P2.9, and P3.9 panels.'],
+                  ['Viewing Distance Math', 'Minimum safe viewing distance for ballrooms vs. outdoor arenas.'],
+                  ['Broadcast Refresh Spec', 'Why 3840Hz eliminates camera scan-lines and flicker.'],
+                  ['Turnkey Stage Budgets', '12×8ft, 20×10ft, 32×12ft, and 48×14ft curved expo totals.']
+                ].map(([title, desc], i) => (
+                  <div key={i} className="flex items-start gap-2.5">
+                    <Check size={16} className="text-[#00B4D8] shrink-0 mt-0.5" />
+                    <p className="text-sm text-slate-600"><span className="font-semibold text-[#1A2B4C]">{title}:</span> {desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
           {/* Guide 1: IP Phones */}
           <div className="bg-white rounded-[2rem] border border-gray-200 overflow-hidden shadow-sm flex flex-col lg:flex-row group">
             <div className="lg:w-1/3 bg-gray-50 p-10 flex flex-col justify-center items-center text-center border-r border-gray-100">

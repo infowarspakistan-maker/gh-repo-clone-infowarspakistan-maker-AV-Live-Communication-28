@@ -10,7 +10,7 @@
 If you ever need to verify, regenerate, or restore the full canonical state of `avlive.com.pk`, run the following deterministic recovery pipeline from the workspace root:
 
 ```bash
-# 1. Regenerate public/sitemap.xml (193 deduplicated canonical URLs) & public/llms-full.txt (45KB+ AI RAG Corpus)
+# 1. Regenerate public/sitemap.xml (232 deduplicated canonical URLs) & public/llms-full.txt (60KB+ AI RAG Corpus)
 npx tsx scripts/generate-sitemap.ts
 
 # 2. Execute the 20-parameter Hub-and-Spoke Silo, 1-Hop 301 Redirect & Zero-5xx GSC Audit
@@ -29,7 +29,9 @@ npm run build
 | **88 Hardware & LED TV SKUs, MPNs, GTINs, PKR Prices & Direct/Local Images** | `/src/lib/gmc-feed.ts` + `/src/lib/tv-catalog.ts` (`PRODUCT_GMC_METADATA`) | `buildFallbackProductFromGmcMeta()` + `/public/google_merchant_feed.tsv` |
 | **13 Hardware Categories** | `/src/pages/Category.tsx` (`FALLBACK_PRODUCT_CATEGORIES`) | `src/lib/firebase/firestore-helpers.ts` (`FALLBACK_CATEGORIES_LIST`) |
 | **9 Enterprise Turnkey Services** | `/src/lib/services-catalog.ts` (`FALLBACK_SERVICES_CATALOG`) | `ServiceDetail.tsx` + `server.ts` SSR service snapshot |
-| **11 BoFu Engineering Blog Guides** | `/src/pages/Blog.tsx` (`INITIAL_BLOG_POSTS`) | `server.ts` (`blogMeta` & `legacyBlogSlugRedirects`) |
+| **14 BoFu Engineering Blog Guides** | `/src/pages/Blog.tsx` + `/src/lib/sitemap-generator.ts` (`FALLBACK_BLOG_CATALOG`) | `server.ts` (`blogMeta` & `legacyBlogSlugRedirects`) |
+| **23 Programmatic Templates, Integrations, Calculators & Comparisons** | `/src/lib/programmatic-seo-catalog.ts` (`EVENT_AND_AV_TEMPLATES`, `PLATFORM_INTEGRATION_GUIDES`, `COMPARISON_GUIDES`) | `TemplatesHub.tsx`, `IntegrationsDirectory.tsx`, `CalculatorsHub.tsx`, `Compare.tsx` + `server.ts` Wave-1 SSR |
+| **9 Commercial Silo, SMD Cost Guide & Case Study Pages + Dual-Office NAP** | `/src/lib/silo-expansion-catalog.ts` (`NEW_COMMERCIAL_PAGES`, `CASE_STUDIES_CATALOG`, `SMD_COST_GUIDE_SPEC`, `BLUEPRINT_SINGLE_HOP_301_ALIASES`, `AV_LIVE_OFFICES`) | `CaseStudies.tsx`, `SmdLedCostGuide.tsx`, `EnterpriseWidgets.tsx`, `KeywordLandingPage.tsx` + `server.ts` Wave-1 SSR |
 | **Wave-1 SSR, 1-Hop 301 Normalizer & Zero-5xx Guard** | `/server.ts` (`resolveSingleHopCanonicalTarget`, `injectRouteSeoIntoHtml`) | Static `index.html` + `seoHtml` fault-tolerant fallback |
 | **Client-Side Canonical Router** | `/src/App.tsx` (`<Routes>` + `<Navigate replace />`) | Synchronized 1:1 with `server.ts` `legacyDirectRedirects` |
 | **Canonical Sitemap & AI Corpus Generator** | `/src/lib/sitemap-generator.ts` (`buildDynamicSitemapXml`, `buildLlmsFullTxt`) | Synced on server startup & via `scripts/generate-sitemap.ts` |
@@ -38,6 +40,40 @@ npm run build
 ---
 
 ## 2. Chronological Engineering Change Log (Append-Only)
+
+### `[v4.30]` — 2026-11-28 — Zero-Cannibalization 4-Silo Commercial Architecture, E-E-A-T Case Studies (`/case-studies/*`), SMD LED Cost Guide (`/guides/smd-led-wall-rental-cost-pakistan`), Interactive Enterprise Widgets, Dual-Office NAP Schema & Combined Host+Path 1-Hop 301 Consolidation (`232` Canonical URLs)
+- **Trigger**: User requested implementing the 4-silo commercial architecture, E-E-A-T case studies, SMD LED / Line-Array / SECP AGM / Live Surgery broadcast pages, bidirectional Buy-vs-Rent linking, dual-office Lahore/Karachi/Islamabad schema, and legacy domain 301 consolidation while strictly protecting 100% of existing Google rankings without cannibalization or visual clutter.
+- **Implementation Summary**:
+  1. **Zero-Cannibalization In-Place Pillar Upgrades & 17 New 1-Hop `301` Blueprint Aliases (`src/lib/silo-expansion-catalog.ts`, `src/pages/Shop.tsx`, `src/pages/services/ServiceDetail.tsx`, `src/pages/KeywordLandingPage.tsx`, `src/pages/ProductDetails.tsx`)**:
+     - Preserved all 223 existing ranking URLs intact, enriched `/brands/poly`, `/brands/cisco`, `/brands/logitech`, `/brands/horion`, `/video-conference-in-pakistan`, `/video-conference-equipment-rental`, `/av-equipment-rental`, `/services/hybrid-events`, `/3d-hologram`, `/lahore`, `/karachi`, and `/islamabad` in-place, added bidirectional Buy-vs-Rent links across product/rental/pillar pages, and mapped all 17 alternate blueprint slugs to existing canonical targets via single-hop `301` redirects (`88/88` verified).
+  2. **9 Strictly Net-New Canonical URLs (`CaseStudies.tsx`, `SmdLedCostGuide.tsx`, `KeywordLandingPage.tsx`, `EnterpriseWidgets.tsx`)**:
+     - Launched `/smd-led-screen-wall-rental-pakistan`, `/line-array-sound-stage-lighting-rental`, `/agm-shareholder-meeting-live-streaming`, `/live-surgery-medical-conference-broadcast`, `/guides/smd-led-wall-rental-cost-pakistan`, `/case-studies`, `/case-studies/multi-campus-hybrid-university-conference-lahore`, `/case-studies/world-bank-meta-executive-summit-islamabad`, and `/case-studies/f-plus-cricket-launch-expo-center-lahore` with restrained interactive enterprise calculators/checklists/SVG signal diagrams, `Article`/`CollectionPage`/`ItemList`/`Product`+`AggregateOffer`/`VideoObject` JSON-LD, and Wave-1 Express SSR parity.
+  3. **Dual-Office `LocalBusiness` JSON-LD & Production-Safe Combined Host+Path `301` Middleware (`server.ts`, `index.html`, `Home.tsx`, `Footer.tsx`, `sitemap-generator.ts`, `seo-silo-audit.ts`)**:
+     - Synchronized Lahore HQ (`Johar Town Block N`), Karachi Office (`CTC Building, Clifton`), and Islamabad Office (`Blue Area, Jinnah Avenue`) with hotlines `0321 425 6263` / `0339 0000 921` sitewide, implemented production-safe single-hop `301` host+path consolidation (`http://avlive.com.pk`, `www.avlive.com.pk`, `av-live.com.pk`, `www.av-live.com.pk` $\rightarrow$ `https://avlive.com.pk<canonical>`), and expanded canonical inventory from `223` to **`232` deduplicated canonical URLs** reachable within `<=2` clicks.
+
+### `[v4.29]` — 2026-11-28 — 4-Tier Competitor Gap Exploitation: Daily VC Rental (`/video-conference-equipment-rental`), VC Repair & Annual SLA (`/video-conference-repair-sla`), Virtual Event Platform + Studio (`/virtual-event-platform-pakistan`), Simultaneous Interpretation & Expo AV (`/simultaneous-interpretation-exhibition-av`), Upgraded City Venue Matrices & 3 BoFu 2026 Guides (`Blogs #12–#14`)
+- **Trigger**: User shared a 4-tier Pakistan & global competitor SEO breakdown (`vfairs.com`/`vexpo.pk`, `amtechsys.com`/`conferencing.pk`/`traceenterprise.com`, `badarexpo.com`/`masscomm.pk`/`daaexpo.com`, and local creative event planners) exposing high-intent organic gaps across daily video conference rentals, camera repair/annual SLAs, turnkey PKR virtual event platforms, simultaneous interpretation + curved SMD LED exhibitions, and city-specific venue deployment matrices.
+- **Implementation Summary**:
+  1. **4 Intent-Scoped Commercial Gap Routes (`src/pages/KeywordLandingPage.tsx`, `src/App.tsx`, `server.ts`)**:
+     - Added `/video-conference-equipment-rental`, `/video-conference-repair-sla`, `/virtual-event-platform-pakistan`, and `/simultaneous-interpretation-exhibition-av` with Answer-First verdicts, structured PKR pricing matrices, commercial FAQs, Wave-1 Express SSR `Service` + `FAQPage` JSON-LD, and an Enterprise Compliance & Procurement Readiness bar (`FBR GST/NTN`, `PPRA`, `OEM MAL`, `ISO-Aligned Encrypted Streams & WCAG 2.2 AA`).
+  2. **Upgraded Regional Geo Hubs (`/lahore`, `/karachi`, `/islamabad`) & Broken SSR Link Fix**:
+     - Added venue-specific PKR deployment tables for Lahore (PC, Nishat, Faletti's, Expo Centre Johar Town), Karachi (I.I. Chundrigar Rd, PC/Mövenpick, Expo Centre Karachi), and Islamabad (Diplomatic Enclave, Serena, Pak-China Friendship Centre) in both React CSR and `server.ts` Wave-1 SSR, and repaired the retired `/product/indoor-smd-led-p2-5-cabinet-pakistan` link inside `/event-management-in-pakistan`.
+  3. **3 New 2026 BoFu Blog Guides (`Blogs #12–#14`) & 9 Single-Hop `301` Shorthand Redirects**:
+     - Published `/blog/video-conferencing-solutions-pakistan-2026-buyers-guide`, `/blog/simultaneous-interpretation-and-curved-smd-led-pakistan`, and `/blog/best-virtual-hybrid-event-platforms-pakistan-2026` in `src/lib/sitemap-generator.ts` (auto-hydrated by `server.ts` SSR + `Blog.tsx`).
+     - Expanded canonical inventory from `216` to **`223` deduplicated canonical URLs** (`99` static/programmatic/brand/geo/pillar, `88` products, `13` categories, `9` services, `14` blogs) with `70/70` verified 1-hop `301` redirects and `<=2`-click reachability via Navbar, Mobile Drawer, Footer, FooterAccordion, and `/sitemap`.
+
+### `[v4.28]` — 2026-11-28 — Programmatic SEO & Conversion Engines: Templates/Checklists (`/templates`), Platform Integrations (`/integrations`), PKR Budget & Bandwidth Calculators (`/calculators`) & Brand/Agency Comparisons (`/compare/:slug`)
+- **Trigger**: User requested competitor-driven programmatic SEO hubs covering Corporate Event & Agenda Templates, Boardroom AV Setup Checklists, Zoom/Teams/Hardware Integration Directory, Interactive PKR Budget & Bandwidth Calculators, and Hardware Brand vs. Brand & Agency Comparison pages targeting both local Pakistan agencies and global enterprise search terms.
+- **Implementation Summary**:
+  1. **Unified Programmatic Catalog (`src/lib/programmatic-seo-catalog.ts`)**:
+     - Authored 8 interactive templates/checklists (`4` corporate event/agenda templates + `4` boardroom AV setup checklists), 6 platform integration blueprints (`Zoom Rooms`, `Microsoft Teams Rooms`, `Cisco Webex`, `Google Meet`, `3CX/FreePBX/Grandstream VoIP`, `vMix/OBS Hybrid Broadcast`), and 6 unbiased hardware brand & Pakistan agency comparisons, with 100% of `recommendedSkus` verified against `PRODUCT_GMC_METADATA`.
+  2. **4 Lazy-Loaded Interactive Storefront Hubs (`TemplatesHub.tsx`, `IntegrationsDirectory.tsx`, `CalculatorsHub.tsx`, `Compare.tsx`)**:
+     - `/templates` & `/templates/:slug`: Interactive checklist progress tracker, CSV download, plain-text copy, print stylesheet view, reference specification table, live SKU strip, and `Event` + `HowTo` + `FAQPage` + `BreadcrumbList` JSON-LD.
+     - `/integrations` & `/integrations/:slug`: Category filter bar, 4-layer signal-flow architecture, hardware compatibility matrix, numbered `HowTo` provisioning steps, live SKU cards, and `SoftwareApplication` + `HowTo` + `FAQPage` + `BreadcrumbList` JSON-LD.
+     - `/calculators`: Dual-mode PKR Boardroom/Event BoM Estimator (CSV download, WhatsApp handoff, live SKU cards) + Video Conferencing/Hybrid Stream Bandwidth Calculator (30% QoS headroom, Pakistan ISP fiber guidance, VLAN/DSCP table, `.txt` spec export) with `WebApplication` + `FAQPage` + `BreadcrumbList` JSON-LD.
+     - `/compare` & `/compare/:slug`: Upgraded live 3-SKU dynamic comparator pulling real catalog specs across 4 categories + 6 dedicated comparison pages featuring Answer-First verdicts, Choose A/B decision cards, TCO matrices, live SKUs, and `ItemList` + `Product` + `FAQPage` + `BreadcrumbList` JSON-LD.
+  3. **Full 6-Pillar Canonical Sync (`App.tsx`, `Footer.tsx`, `FooterAccordion.tsx`, `HtmlSitemap.tsx`, `sitemap-generator.ts`, `server.ts`, `seo-silo-audit.ts`)**:
+     - Expanded canonical inventory to **`216` deduplicated canonical URLs** (`95` static/programmatic/brand/geo/pillar, `88` products, `13` categories, `9` services, `11` blogs) with Wave-1 Express SSR snapshots, 8 new 1-hop `301` shorthand & fallback redirects (`61/61` verified), `<=2`-click navigation reachability, and updated `/sitemap.xml`, `/llms.txt`, and `/llms-full.txt`.
 
 ### `[v4.27]` — 2026-11-28 — Canonical Pillar Consolidation (`-in-pakistan`), Deterministic Sitemap `<lastmod>`, Enterprise Catalog UI Refactor & Verified AI Image SEO
 - **Trigger**: User requested a full-site consistency & ranking audit (specifically reviewing `-in-pakistan` URLs, sitemap performance, eliminating AI-generated UI feel, simplifying the hero slider to be cleaner/more CTA-driven, and improving image recognition for Google Images & AI chatbots).
