@@ -1949,34 +1949,39 @@ export async function updateUserProfile(
   uid: string,
   updates: Partial<UserProfile>
 ): Promise<void> {
-  const headers = await getAuthHeader();
-  const response = await fetch('/api/admin/users', {
-    method: 'PUT',
-    headers: {
-      ...headers,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ uid, ...updates }),
-  });
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.message || 'Failed to update user profile');
+  const cleanUpdates: Record<string, any> = {};
+  for (const [key, value] of Object.entries(updates)) {
+    if (value !== undefined) {
+      cleanUpdates[key] = value;
+    }
   }
+  await updateDoc(doc(db, 'users', uid), {
+    ...cleanUpdates,
+    updatedAt: serverTimestamp(),
+  });
 }
 
 export async function deleteUserAccount(uid: string): Promise<void> {
-  const headers = await getAuthHeader();
-  const response = await fetch('/api/admin/users', {
-    method: 'DELETE',
-    headers: {
-      ...headers,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ uid }),
+  // Deactivate and mark deleted in Firestore using authenticated admin client SDK
+  await updateDoc(doc(db, 'users', uid), {
+    isActive: false,
+    isBlocked: true,
+    isDeleted: true,
+    updatedAt: serverTimestamp(),
   });
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.message || 'Failed to delete user account');
+  // Best-effort Firebase Auth deletion if backend Admin SDK IAM is configured on a user-owned project
+  try {
+    const headers = await getAuthHeader();
+    await fetch('/api/admin/users', {
+      method: 'DELETE',
+      headers: {
+        ...headers,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ uid }),
+    });
+  } catch {
+    // Firestore profile is already deactivated; ignore Admin SDK IAM unavailability on Starter projects
   }
 }
 
@@ -1996,8 +2001,8 @@ export async function createStaffUser(data: {
     body: JSON.stringify(data),
   });
   if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.message || 'Failed to create staff user');
+    const error = await response.json().catch(() => ({}));
+    throw new Error(error.message || error.error || 'Failed to create staff user');
   }
   return response.json();
 }
@@ -2009,57 +2014,85 @@ export async function createStaffUser(data: {
 export interface CustomerUser extends UserProfile {
   orders?: number;
   totalSpent?: number;
+  isDeleted?: boolean;
 }
 
 export async function getCustomers(): Promise<CustomerUser[]> {
-  const headers = await getAuthHeader();
-  const response = await fetch('/api/admin/customers', {
-    method: 'GET',
-    headers: {
-      ...headers,
-      'Content-Type': 'application/json',
-    },
-  });
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.message || 'Failed to fetch customers');
+  if (isFirestoreQuotaExhausted()) return [];
+  try {
+    const [usersSnapshot, ordersSnapshot] = await Promise.all([
+      getDocs(collection(db, 'users')),
+      getDocs(collection(db, 'orders')).catch(() => null),
+    ]);
+
+    const ordersByUid = new Map<string, { count: number; totalSpent: number }>();
+    const ordersByEmail = new Map<string, { count: number; totalSpent: number }>();
+
+    if (ordersSnapshot) {
+      ordersSnapshot.forEach((orderDoc) => {
+        const orderData = orderDoc.data();
+        const total = Number(orderData.total || 0);
+        const customerId = typeof orderData.customerId === 'string' ? orderData.customerId : '';
+        const customerEmail = typeof orderData.customerEmail === 'string' ? orderData.customerEmail.trim().toLowerCase() : '';
+
+        if (customerId) {
+          const prev = ordersByUid.get(customerId) || { count: 0, totalSpent: 0 };
+          ordersByUid.set(customerId, { count: prev.count + 1, totalSpent: prev.totalSpent + total });
+        } else if (customerEmail) {
+          const prev = ordersByEmail.get(customerEmail) || { count: 0, totalSpent: 0 };
+          ordersByEmail.set(customerEmail, { count: prev.count + 1, totalSpent: prev.totalSpent + total });
+        }
+      });
+    }
+
+    const customers: CustomerUser[] = [];
+    usersSnapshot.forEach((userDoc) => {
+      const userData = userDoc.data() as CustomerUser;
+      if (userData.role === 'admin' || userData.isDeleted) return;
+      const emailKey = (userData.email || '').trim().toLowerCase();
+      const uidStats = ordersByUid.get(userDoc.id) || { count: 0, totalSpent: 0 };
+      const emailStats = emailKey ? ordersByEmail.get(emailKey) || { count: 0, totalSpent: 0 } : { count: 0, totalSpent: 0 };
+
+      customers.push({
+        ...userData,
+        uid: userDoc.id,
+        orders: uidStats.count + emailStats.count,
+        totalSpent: uidStats.totalSpent + emailStats.totalSpent,
+      });
+    });
+
+    return customers;
+  } catch (error) {
+    checkAndTripQuota(error);
+    console.error('Error fetching customers from Firestore:', error);
+    throw new Error('Failed to fetch customers from Firestore. Verify you are signed in as Admin.');
   }
-  return response.json();
 }
 
 export async function toggleCustomerBlock(
   uid: string,
   isBlocked: boolean
 ): Promise<void> {
-  const headers = await getAuthHeader();
-  const response = await fetch('/api/admin/customers', {
-    method: 'PUT',
-    headers: {
-      ...headers,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ uid, isBlocked }),
+  await updateDoc(doc(db, 'users', uid), {
+    isBlocked,
+    updatedAt: serverTimestamp(),
   });
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.message || 'Failed to update customer status');
-  }
 }
 
 export async function getCustomerOrders(uid: string): Promise<any[]> {
-  const headers = await getAuthHeader();
-  const response = await fetch(`/api/admin/customers?uid=${uid}`, {
-    method: 'GET',
-    headers: {
-      ...headers,
-      'Content-Type': 'application/json',
-    },
-  });
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.message || 'Failed to fetch customer orders');
+  if (isFirestoreQuotaExhausted()) return [];
+  try {
+    const q = query(collection(db, 'orders'), where('customerId', '==', uid));
+    const ordersSnapshot = await getDocs(q);
+    return ordersSnapshot.docs.map((orderDoc) => ({
+      id: orderDoc.id,
+      ...orderDoc.data(),
+    }));
+  } catch (error) {
+    checkAndTripQuota(error);
+    console.error('Error fetching customer orders from Firestore:', error);
+    throw new Error('Failed to fetch customer orders');
   }
-  return response.json();
 }
 
 // ============================================

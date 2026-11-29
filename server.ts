@@ -4979,8 +4979,8 @@ async function startServer() {
           });
         }
         matched = {
-          title: clampSeoTitle(`${blogPost.title} | AV Live`, 65),
-          description: clampSeoDescription(blogPost.answerFirstSummary || blogPost.excerpt, 128),
+          title: blogPost.seoTitle || clampSeoTitle(`${blogPost.title} | AV Live`, 65),
+          description: blogPost.seoDescription || clampSeoDescription(blogPost.answerFirstSummary || blogPost.excerpt, 128),
           schema: {
             '@context': 'https://schema.org',
             '@graph': graphItems
@@ -5002,6 +5002,43 @@ async function startServer() {
                 <tr><td>Townhall &amp; Hybrid Stage</td><td>Bosch PAVIRO PA + P2.5 SMD LED Wall + 4K PTZ Flypack</td><td>100–1,000+ Delegates</td><td>Rs. 450,000 – Rs. 3,500,000+</td></tr>
               </tbody>
             </table>`;
+        const procurementNoteHtml = blogPost.procurementNote
+          ? `<p><strong>${escapeHtmlText(blogPost.procurementNote)}</strong></p>`
+          : '';
+        const structuredSectionsHtml = (blogPost.sections || [])
+          .map(sec => {
+            const subHtml = (sec.subsections || [])
+              .map(
+                sub =>
+                  `<h3>${escapeHtmlText(sub.subheading)}</h3><ul>${sub.bullets
+                    .map(b => `<li><strong>${escapeHtmlText(b.label)}:</strong> ${escapeHtmlText(b.text)}</li>`)
+                    .join('')}</ul>`
+              )
+              .join('');
+            const bulletsHtml = sec.bullets
+              ? `<ul>${sec.bullets
+                  .map(b => `<li><strong>${escapeHtmlText(b.label)}:</strong> ${escapeHtmlText(b.text)}</li>`)
+                  .join('')}</ul>`
+              : '';
+            const secTableHtml = sec.table
+              ? `<table border="1" cellpadding="8" cellspacing="0">
+                  <caption>${escapeHtmlText(sec.table.caption)}</caption>
+                  <thead><tr>${sec.table.headers.map(h => `<th>${escapeHtmlText(h)}</th>`).join('')}</tr></thead>
+                  <tbody>${sec.table.rows.map(r => `<tr>${r.map(c => `<td>${escapeHtmlText(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+                </table>`
+              : '';
+            const calloutsHtml = (sec.callouts || [])
+              .map(c => `<h3>${escapeHtmlText(c.title)}</h3><p>${escapeHtmlText(c.text)}</p>`)
+              .join('');
+            return `<section><h2>${escapeHtmlText(sec.heading)}</h2>${sec.intro ? `<p>${escapeHtmlText(sec.intro)}</p>` : ''}${subHtml}${bulletsHtml}${secTableHtml}${calloutsHtml}</section>`;
+          })
+          .join('');
+        const faqsHtml =
+          blogPost.faqs && blogPost.faqs.length > 0
+            ? `<section aria-label="Frequently Asked Questions"><h2>Frequently Asked Questions</h2>${blogPost.faqs
+                .map(f => `<h3>${escapeHtmlText(f.q)}</h3><p>${escapeHtmlText(f.a)}</p>`)
+                .join('')}</section>`
+            : '';
         const paragraphsHtml = blogPost.content.map(p => `<p>${escapeHtmlText(p)}</p>`).join('');
         const blogIdx = FALLBACK_BLOG_CATALOG.findIndex(b => b.slug === blogPost.slug);
         const relatedBlogs = [1, 2, 3].map(off => FALLBACK_BLOG_CATALOG[(blogIdx + off) % FALLBACK_BLOG_CATALOG.length]);
@@ -5020,7 +5057,10 @@ async function startServer() {
               <h3>Executive Summary &amp; Pakistan B2B BoM Benchmarks</h3>
               <p><strong>Direct Answer (TL;DR):</strong> ${escapeHtmlText(blogPost.answerFirstSummary || blogPost.excerpt)}</p>
               ${tableHtml}
+              ${procurementNoteHtml}
+              ${structuredSectionsHtml}
               ${paragraphsHtml}
+              ${faqsHtml}
               <section aria-label="Related Engineering Guides">
                 <h2>Related Pakistan Pro-AV Hardware &amp; UC Guides</h2>
                 <h3>Featured Hardware Clusters &amp; Further Reading on ${escapeHtmlText(blogPost.category || 'Enterprise AV')}</h3>
@@ -6285,6 +6325,10 @@ async function startServer() {
     '/exhibition-management-pakistan': '/simultaneous-interpretation-exhibition-av',
     // v4.30 Zero-Cannibalization Blueprint Single-Hop 301 Aliases
     ...BLUEPRINT_SINGLE_HOP_301_ALIASES,
+    // v4.31 GSC Historical Category & Legacy Blog 1-Hop 301s
+    '/category/intercom': '/category/intercom-paging-access',
+    '/blog/3cx-vs-freepbx-vs-cisco-cucm-voip-guide-pakistan': '/blog/ip-phones-vs-softphones-pakistan',
+    '/blog/bosch-paviro-pa-system-design-guide-pakistan': '/blog/understanding-public-address-systems-pakistan',
   };
 
   const CASE_STUDY_SLUG_SET = new Set<string>(CASE_STUDIES_CATALOG.map(cs => cs.slug));
@@ -6507,9 +6551,15 @@ async function startServer() {
         break;
       }
 
-      if (!lower.startsWith('/admin') && curr !== lower) {
-        curr = lower;
-        continue;
+      if (!lower.startsWith('/admin')) {
+        // RFC 3986 safe lowercase: keep percent-encoded hex uppercase (%E2%80%99) so crawlers never loop
+        const rfcSafeLower = curr.replace(/(%[0-9a-fA-F]{2})|([^%]+)/g, (_m, pct, text) =>
+          pct ? String(pct).toUpperCase() : String(text).toLowerCase()
+        );
+        if (curr !== rfcSafeLower) {
+          curr = rfcSafeLower;
+          continue;
+        }
       }
       break;
     }
@@ -6571,22 +6621,28 @@ async function startServer() {
       .toLowerCase();
     const isInsecureApex = rawHost === 'avlive.com.pk' && forwardedProto === 'http';
 
+    const toSafeRedirectLocation = (target: string): string =>
+      /[^\x21-\x7E]/.test(target)
+        ? target.replace(/[^\x21-\x7E]/g, ch => encodeURIComponent(ch))
+        : target;
+
     if (isLegacyOrWwwHost || isInsecureApex) {
-      const targetSuffix = canonicalTarget === '/' ? '' : canonicalTarget;
+      const targetSuffix = canonicalTarget === '/' ? '' : toSafeRedirectLocation(canonicalTarget);
       return res.redirect(301, `https://avlive.com.pk${targetSuffix}`);
     }
 
+    // Keep Google Merchant Center ?srsltid= returning 200 OK with self-referencing canonical (prevents GSC "Page with redirect")
     const stripQueryParamKeys = [
       'brand', 'category', 'cat', 'sub', 'sort', 'filter', 'page',
       'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
-      'fbclid', 'gclid', 'srsltid', 'mc_cid', 'mc_eid', 'ref',
+      'fbclid', 'gclid', 'mc_cid', 'mc_eid', 'ref',
     ];
     const hasCanonicalizableQuery =
       !p.startsWith('/admin') &&
       Object.keys(req.query || {}).some(k => stripQueryParamKeys.includes(k.toLowerCase()));
 
     if (canonicalTarget !== p || hasCanonicalizableQuery) {
-      return res.redirect(301, canonicalTarget);
+      return res.redirect(301, toSafeRedirectLocation(canonicalTarget));
     }
 
     next();
@@ -6683,12 +6739,21 @@ async function startServer() {
     console.error('--- SERVER ERROR CAUGHT ---', req.originalUrl, err?.message || err);
     if ((req.method === 'GET' || req.method === 'HEAD') && !req.path.startsWith('/api/')) {
       try {
+        const distIndex = path.join(process.cwd(), 'dist', 'index.html');
         const rootIndex = path.join(process.cwd(), 'index.html');
-        if (fs.existsSync(rootIndex)) {
-          const rawHtml = fs.readFileSync(rootIndex, 'utf8');
+        const indexPath = isProductionServer && fs.existsSync(distIndex) ? distIndex : rootIndex;
+        if (fs.existsSync(indexPath)) {
+          const rawHtml = fs.readFileSync(indexPath, 'utf8');
           res.setHeader('Content-Type', 'text/html; charset=utf-8');
-          const { html: seoHtml, statusCode } = injectRouteSeoIntoHtml(rawHtml, req.path);
-          return res.status(statusCode).send(seoHtml);
+          try {
+            const { html: seoHtml, statusCode } = injectRouteSeoIntoHtml(rawHtml, req.path || '/');
+            if (statusCode === 404) {
+              res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+            }
+            return res.status(statusCode).send(seoHtml);
+          } catch {
+            return res.status(200).send(rawHtml);
+          }
         }
       } catch {
         // Ignore fallback read errors

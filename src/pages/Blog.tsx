@@ -47,10 +47,14 @@ export function Blog() {
               id: fallbackEntry?.id || p.id || canonicalSlug,
               slug: canonicalSlug,
               title: p.title || fallbackEntry?.title || 'AV Live Insights',
+              seoTitle: fallbackEntry?.seoTitle,
+              seoDescription: fallbackEntry?.seoDescription,
               category: p.category || fallbackEntry?.category || 'Industry Trends',
               excerpt: p.excerpt || fallbackEntry?.excerpt || '',
               answerFirstSummary: fallbackEntry?.answerFirstSummary,
               comparisonTable: fallbackEntry?.comparisonTable,
+              procurementNote: fallbackEntry?.procurementNote,
+              sections: fallbackEntry?.sections,
               faqs: fallbackEntry?.faqs,
               relatedLinks: fallbackEntry?.relatedLinks,
               content: Array.isArray(p.content) && p.content.length > 0
@@ -132,8 +136,8 @@ export function Blog() {
       return (
         <div className="bg-[#F8F9FA] min-h-screen pb-16">
           <SEO
-            title={`${matchedPost.title} | AV Live Blog`}
-            description={(matchedPost.answerFirstSummary || matchedPost.excerpt).substring(0, 160)}
+            title={matchedPost.seoTitle || `${matchedPost.title} | AV Live Blog`}
+            description={matchedPost.seoDescription || (matchedPost.answerFirstSummary || matchedPost.excerpt).substring(0, 160)}
             keywords={`${matchedPost.title}, ${matchedPost.category} Pakistan, Video Conferencing Guide Pakistan, Enterprise AV Architecture Lahore Karachi Islamabad, AV Live Communications`}
             url={canonicalUrl}
             type="article"
@@ -188,13 +192,13 @@ export function Blog() {
 
               {/* Semantic HTML Comparison & Specification Matrix */}
               {matchedPost.comparisonTable && (
-                <div className="mb-10 overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
-                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
-                    <caption className="bg-[#1A2B4C] text-white font-black text-left px-5 py-3.5 text-xs uppercase tracking-wider">
+                <div className="mb-6 overflow-x-auto rounded-2xl border border-slate-200">
+                  <table className="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
+                    <caption className="bg-[#1A2B4C] text-white font-bold text-left px-5 py-3.5 text-xs uppercase tracking-wider">
                       {matchedPost.comparisonTable.caption}
                     </caption>
                     <thead>
-                      <tr className="bg-gray-50 border-b border-gray-200 text-[#1A2B4C] font-black uppercase text-[11px] tracking-wider">
+                      <tr className="bg-slate-50 border-b border-slate-200 text-[#1A2B4C] font-bold uppercase text-xs tracking-wider">
                         {matchedPost.comparisonTable.headers.map((header, hIdx) => (
                           <th key={hIdx} className="py-3.5 px-4">
                             {header}
@@ -202,14 +206,14 @@ export function Blog() {
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-100">
+                    <tbody className="divide-y divide-slate-100">
                       {matchedPost.comparisonTable.rows.map((row, rIdx) => (
-                        <tr key={rIdx} className="hover:bg-gray-50/80 transition-colors">
+                        <tr key={rIdx} className="hover:bg-slate-50/80 transition-colors">
                           {row.map((cell, cIdx) => (
                             <td
                               key={cIdx}
                               className={`py-3.5 px-4 ${
-                                cIdx === 0 ? 'font-black text-[#1A2B4C]' : 'font-medium text-gray-600'
+                                cIdx === 0 ? 'font-bold text-[#1A2B4C]' : 'font-medium text-slate-600'
                               }`}
                             >
                               {cell}
@@ -219,6 +223,108 @@ export function Blog() {
                       ))}
                     </tbody>
                   </table>
+                </div>
+              )}
+
+              {/* Optional Procurement Tax & Licensing Note */}
+              {matchedPost.procurementNote && (
+                <div className="mb-10 rounded-xl border border-slate-200 bg-slate-50 p-5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  {matchedPost.procurementNote}
+                </div>
+              )}
+
+              {/* Optional Structured Engineering Guide Sections */}
+              {matchedPost.sections && matchedPost.sections.length > 0 && (
+                <div className="space-y-10 mb-10">
+                  {matchedPost.sections.map((section, sIdx) => (
+                    <section key={sIdx} className="pt-2">
+                      <h2 className="text-xl sm:text-2xl font-bold text-[#1A2B4C] tracking-tight mb-4">
+                        {section.heading}
+                      </h2>
+                      {section.intro && (
+                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
+                          {section.intro}
+                        </p>
+                      )}
+                      {section.subsections && section.subsections.length > 0 && (
+                        <div className="space-y-5">
+                          {section.subsections.map((sub, subIdx) => (
+                            <div key={subIdx} className="rounded-xl border border-slate-200 bg-slate-50/60 p-5">
+                              <h3 className="text-base sm:text-lg font-bold text-[#1A2B4C] mb-3">
+                                {sub.subheading}
+                              </h3>
+                              <ul className="space-y-2.5 text-sm text-slate-600 leading-relaxed">
+                                {sub.bullets.map((b, bIdx) => (
+                                  <li key={bIdx}>
+                                    <span className="font-bold text-[#1A2B4C]">{b.label}: </span>
+                                    {b.text}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      {section.bullets && section.bullets.length > 0 && (
+                        <ul className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/60 p-5 text-sm text-slate-600 leading-relaxed">
+                          {section.bullets.map((b, bIdx) => (
+                            <li key={bIdx}>
+                              <span className="font-bold text-[#1A2B4C]">{b.label}: </span>
+                              {b.text}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {section.table && (
+                        <div className="my-5 overflow-x-auto rounded-2xl border border-slate-200">
+                          <table className="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
+                            <caption className="bg-[#1A2B4C] text-white font-bold text-left px-5 py-3.5 text-xs uppercase tracking-wider">
+                              {section.table.caption}
+                            </caption>
+                            <thead>
+                              <tr className="bg-slate-50 border-b border-slate-200 text-[#1A2B4C] font-bold uppercase text-xs tracking-wider">
+                                {section.table.headers.map((header, hIdx) => (
+                                  <th key={hIdx} className="py-3.5 px-4">
+                                    {header}
+                                  </th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-100">
+                              {section.table.rows.map((row, rIdx) => (
+                                <tr key={rIdx} className="hover:bg-slate-50/80 transition-colors">
+                                  {row.map((cell, cIdx) => (
+                                    <td
+                                      key={cIdx}
+                                      className={`py-3.5 px-4 ${
+                                        cIdx === 0 ? 'font-bold text-[#1A2B4C]' : 'font-medium text-slate-600'
+                                      }`}
+                                    >
+                                      {cell}
+                                    </td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+                      {section.callouts && section.callouts.length > 0 && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+                          {section.callouts.map((c, cIdx) => (
+                            <div key={cIdx} className="rounded-xl border border-slate-200 bg-white p-5">
+                              <h3 className="text-sm sm:text-base font-bold text-[#1A2B4C] mb-2">
+                                {c.title}
+                              </h3>
+                              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                {c.text}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </section>
+                  ))}
                 </div>
               )}
 

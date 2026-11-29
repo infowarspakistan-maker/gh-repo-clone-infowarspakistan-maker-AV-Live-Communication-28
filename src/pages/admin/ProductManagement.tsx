@@ -815,6 +815,21 @@ export function ProductManagement() {
         }
       }
 
+      const stripUndefinedFields = (input: Record<string, any>): Record<string, any> => {
+        const clean: Record<string, any> = {};
+        for (const [k, v] of Object.entries(input)) {
+          if (v === undefined) continue;
+          if (Array.isArray(v)) {
+            clean[k] = v.filter((item) => item !== undefined);
+          } else if (v && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype) {
+            clean[k] = stripUndefinedFields(v);
+          } else {
+            clean[k] = v;
+          }
+        }
+        return clean;
+      };
+
       for (const slugKey of Object.keys(PRODUCT_GMC_METADATA)) {
         if (PRODUCT_ID_TO_SEO_SLUG[slugKey]) continue;
         const canonical = getCanonicalProductSlug({ slug: slugKey }, slugKey);
@@ -822,15 +837,18 @@ export function ProductManagement() {
         const fb = buildFallbackProductFromGmcMeta(canonical);
         if (!fb) continue;
         const pricing = resolveProductPricing(fb);
+        const sanitizedPayload = stripUndefinedFields({
+          ...fb,
+          id: canonical,
+          slug: canonical,
+          regularPrice: pricing.regularPrice,
+          salePrice: pricing.salePrice,
+          isActive: true,
+        });
         await setDoc(
           doc(db, 'products', canonical),
           {
-            ...fb,
-            id: canonical,
-            slug: canonical,
-            regularPrice: pricing.regularPrice,
-            salePrice: pricing.salePrice,
-            isActive: true,
+            ...sanitizedPayload,
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp(),
           },

@@ -1356,32 +1356,46 @@ class RouteErrorBoundary extends React.Component<
   }
 }
 
+class SilentWidgetBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean }
+> {
+  declare state: { hasError: boolean };
+  declare props: { children: React.ReactNode };
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+  componentDidCatch() {
+    // Isolate optional deferred widget failures so the main page never re-renders synchronously
+  }
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
+
 export default function App() {
   const [showDeferredWidgets, setShowDeferredWidgets] = useState(false);
   const [showCookieConsent, setShowCookieConsent] = useState(false);
 
   useEffect(() => {
     const widgetTimer = setTimeout(() => {
-      React.startTransition(() => {
-        setShowDeferredWidgets(true);
-      });
+      setShowDeferredWidgets(true);
     }, 4200);
     const cookieTimer = setTimeout(() => {
-      React.startTransition(() => {
-        setShowCookieConsent(true);
-      });
+      setShowCookieConsent(true);
     }, 15000);
 
     const handleEarlyCookieSettings = () => {
       (window as unknown as { __avliveOpenCookieSettings?: boolean }).__avliveOpenCookieSettings = true;
-      React.startTransition(() => {
-        setShowCookieConsent(true);
-      });
+      setShowCookieConsent(true);
     };
     const handleEarlyOfferPopup = () => {
-      React.startTransition(() => {
-        setShowDeferredWidgets(true);
-      });
+      setShowDeferredWidgets(true);
     };
     window.addEventListener('open-cookie-settings', handleEarlyCookieSettings);
     window.addEventListener('open-poly-x50-offer', handleEarlyOfferPopup);
@@ -1653,15 +1667,19 @@ export default function App() {
       </main>
       <Footer />
       {showDeferredWidgets && (
-        <React.Suspense fallback={null}>
-          <AIAssist />
-          <PolyX50OfferPopup />
-        </React.Suspense>
+        <SilentWidgetBoundary>
+          <React.Suspense fallback={null}>
+            <AIAssist />
+            <PolyX50OfferPopup />
+          </React.Suspense>
+        </SilentWidgetBoundary>
       )}
       {showCookieConsent && (
-        <React.Suspense fallback={null}>
-          <CookieConsent />
-        </React.Suspense>
+        <SilentWidgetBoundary>
+          <React.Suspense fallback={null}>
+            <CookieConsent />
+          </React.Suspense>
+        </SilentWidgetBoundary>
       )}
       <BackToTop />
       </div>

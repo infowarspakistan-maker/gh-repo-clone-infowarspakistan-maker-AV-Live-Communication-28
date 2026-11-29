@@ -36,6 +36,8 @@ export function UserManager() {
   const [selectedCustomer, setSelectedCustomer] = useState<CustomerUser | null>(null);
   const [showDetailModal, setShowDetailModal] = useState(false);
   const [isUpdating, setIsUpdating] = useState<string | null>(null);
+  const [pendingDeleteUid, setPendingDeleteUid] = useState<string | null>(null);
+  const [notice, setNotice] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
 
   // Stats
   const [stats, setStats] = useState({
@@ -47,6 +49,7 @@ export function UserManager() {
 
   const fetchCustomers = useCallback(async () => {
     setLoading(true);
+    setNotice(null);
     try {
       const data = await getCustomers();
       setCustomers(data);
@@ -61,8 +64,9 @@ export function UserManager() {
         blocked: blocked.length,
         totalSpent: spent
       });
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
+      setNotice({ type: 'error', text: error?.message || 'Unable to load customer accounts.' });
     } finally {
       setLoading(false);
     }
@@ -95,26 +99,38 @@ export function UserManager() {
 
   const handleToggleBlock = async (customer: CustomerUser) => {
     setIsUpdating(customer.uid);
+    setNotice(null);
     try {
       await toggleCustomerBlock(customer.uid, !customer.isBlocked);
       await fetchCustomers();
-    } catch (error) {
+      setNotice({
+        type: 'success',
+        text: customer.isBlocked ? 'Customer account reactivated.' : 'Customer account blocked.',
+      });
+    } catch (error: any) {
       console.error(error);
-      alert('Failed to update status');
+      setNotice({ type: 'error', text: error?.message || 'Failed to update customer status.' });
     } finally {
       setIsUpdating(null);
     }
   };
 
   const handleDelete = async (uid: string) => {
-    if (!confirm('Are you sure? This will delete the user profile from Firestore and Auth.')) return;
+    if (pendingDeleteUid !== uid) {
+      setPendingDeleteUid(uid);
+      setNotice({ type: 'error', text: 'Click delete again to confirm deactivating this customer account.' });
+      return;
+    }
+    setPendingDeleteUid(null);
     setIsUpdating(uid);
+    setNotice(null);
     try {
       await deleteUserAccount(uid);
       await fetchCustomers();
-    } catch (error) {
+      setNotice({ type: 'success', text: 'Customer account deactivated and removed from active directory.' });
+    } catch (error: any) {
       console.error(error);
-      alert('Failed to delete user');
+      setNotice({ type: 'error', text: error?.message || 'Failed to remove customer account.' });
     } finally {
       setIsUpdating(null);
     }
@@ -131,6 +147,24 @@ export function UserManager() {
 
   return (
     <div className="max-w-[1600px] mx-auto space-y-8 pb-16">
+      {notice && (
+        <div
+          className={`flex items-center justify-between gap-4 rounded-2xl border px-5 py-3.5 text-sm font-semibold ${
+            notice.type === 'error'
+              ? 'bg-red-50 border-red-200 text-red-700'
+              : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+          }`}
+        >
+          <span>{notice.text}</span>
+          <button
+            type="button"
+            onClick={() => setNotice(null)}
+            className="text-xs font-bold uppercase tracking-wider opacity-75 hover:opacity-100 cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div>
           <span className="text-[#00B4D8] text-xs font-black uppercase tracking-[0.2em] mb-1 block">Directory Management</span>

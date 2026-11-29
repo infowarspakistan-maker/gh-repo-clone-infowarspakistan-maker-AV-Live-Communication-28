@@ -330,7 +330,19 @@ async function runAudit() {
     '/exhibition-management-pakistan': '/simultaneous-interpretation-exhibition-av',
     // v4.30 Zero-Cannibalization Blueprint Single-Hop 301 Aliases (17 aliases + unknown case-study fallback)
     ...BLUEPRINT_SINGLE_HOP_301_ALIASES,
-    '/case-studies/unknown-case-study-999': '/case-studies'
+    '/case-studies/unknown-case-study-999': '/case-studies',
+    // v4.31 GSC Historical MPN, Category & Legacy Blog 1-Hop 301s
+    '/product/SONY-VPL-XW5000': '/product/sony-bravia-projector-7-pakistan',
+    '/product/STUDIO-X72': '/product/poly-studio-x72-pakistan',
+    '/product/FAN-X4': '/product/fanvil-x4-ip-phone-pakistan',
+    '/product/POL-C3220': '/product/poly-blackwire-c3220-pakistan',
+    '/product/7599-838-199-1': '/product/jabra-evolve-75-pakistan',
+    '/product/842T9AA': '/product/poly-studio-x52-pakistan',
+    '/product/POL-VOY-FOCUS': '/product/poly-voyager-focus-uc-pakistan',
+    '/product/960-001563': '/product/logitech-rally-bar-mini-pakistan',
+    '/category/intercom': '/category/intercom-paging-access',
+    '/blog/3cx-vs-freepbx-vs-cisco-cucm-voip-guide-pakistan': '/blog/ip-phones-vs-softphones-pakistan',
+    '/blog/bosch-paviro-pa-system-design-guide-pakistan': '/blog/understanding-public-address-systems-pakistan'
   };
 
   let redirectPassCount = 0;

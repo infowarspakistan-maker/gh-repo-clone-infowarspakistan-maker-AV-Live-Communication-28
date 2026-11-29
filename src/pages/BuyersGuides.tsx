@@ -103,7 +103,7 @@ export function BuyersGuides() {
               </div>
               <h2 className="text-2xl font-black text-[#1A2B4C] mb-4 leading-tight">The Ultimate IP Phone Buyer's Guide (2026)</h2>
               <div className="flex flex-col gap-3 w-full mt-4">
-                 <Link to="/blog/3cx-vs-freepbx-vs-cisco-cucm-voip-guide-pakistan" className="bg-[#00B4D8] text-white py-3 px-6 min-h-[48px] rounded-lg font-bold text-sm hover:bg-[#1A2B4C] transition-colors w-full flex items-center justify-center gap-2">
+                 <Link to="/blog/ip-phones-vs-softphones-pakistan" className="bg-[#00B4D8] text-white py-3 px-6 min-h-[48px] rounded-lg font-bold text-sm hover:bg-[#1A2B4C] transition-colors w-full flex items-center justify-center gap-2">
                    <Download size={16} /> Read Full Guide
                  </Link>
                  <Link to="/compare" className="bg-white border border-[#1A2B4C] text-[#1A2B4C] py-3 px-6 min-h-[48px] rounded-lg font-bold text-sm hover:bg-gray-50 transition-colors w-full inline-flex items-center justify-center">
@@ -146,13 +146,13 @@ export function BuyersGuides() {
               <div className="w-20 h-20 bg-white shadow-sm rounded-3xl flex items-center justify-center mb-6 text-[#00B4D8]">
                 <BookOpen size={40} />
               </div>
-              <h2 className="text-2xl font-black text-[#1A2B4C] mb-4 leading-tight">The Complete Video Conferencing Buyer's Guide</h2>
+              <h2 className="text-2xl font-black text-[#1A2B4C] mb-4 leading-tight">Video Conferencing Systems Price in Pakistan (2026 Buyer's Guide)</h2>
               <div className="flex flex-col gap-3 w-full mt-4">
-                 <Link to="/blog/boardroom-av-system-price-guide-pakistan" className="bg-[#00B4D8] text-white py-3 px-6 min-h-[48px] rounded-lg font-bold text-sm hover:bg-[#1A2B4C] transition-colors w-full flex items-center justify-center gap-2">
-                   <Download size={16} /> Read Full Guide
+                 <Link to="/blog/video-conferencing-solutions-pakistan-2026-buyers-guide" className="bg-[#00B4D8] text-white py-3 px-6 min-h-[48px] rounded-lg font-bold text-sm hover:bg-[#1A2B4C] transition-colors w-full flex items-center justify-center gap-2">
+                   <Download size={16} /> Read 2026 PKR Price Guide
                  </Link>
-                 <Link to="/contact" className="bg-white border border-[#1A2B4C] text-[#1A2B4C] py-3 px-6 min-h-[48px] rounded-lg font-bold text-sm hover:bg-gray-50 transition-colors w-full inline-flex items-center justify-center">
-                   Book a Consultation
+                 <Link to="/compare/poly-vs-logitech-pakistan" className="bg-white border border-[#1A2B4C] text-[#1A2B4C] py-3 px-6 min-h-[48px] rounded-lg font-bold text-sm hover:bg-gray-50 transition-colors w-full inline-flex items-center justify-center">
+                   Compare Poly vs. Logitech
                  </Link>
               </div>
             </div>
@@ -193,7 +193,7 @@ export function BuyersGuides() {
               </div>
               <h2 className="text-2xl font-black text-[#1A2B4C] mb-4 leading-tight">The Public Address & Paging Systems Buyer's Guide</h2>
               <div className="flex flex-col gap-3 w-full mt-4">
-                 <Link to="/blog/bosch-paviro-pa-system-design-guide-pakistan" className="bg-[#00B4D8] text-white py-3 px-6 min-h-[48px] rounded-lg font-bold text-sm hover:bg-[#1A2B4C] transition-colors w-full flex items-center justify-center gap-2">
+                 <Link to="/blog/understanding-public-address-systems-pakistan" className="bg-[#00B4D8] text-white py-3 px-6 min-h-[48px] rounded-lg font-bold text-sm hover:bg-[#1A2B4C] transition-colors w-full flex items-center justify-center gap-2">
                    <Download size={16} /> Read Full Guide
                  </Link>
                  <Link to="/contact" className="bg-white border border-[#1A2B4C] text-[#1A2B4C] py-3 px-6 min-h-[48px] rounded-lg font-bold text-sm hover:bg-gray-50 transition-colors w-full inline-flex items-center justify-center">
