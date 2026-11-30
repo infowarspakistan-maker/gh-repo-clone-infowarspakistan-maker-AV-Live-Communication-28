@@ -4,6 +4,7 @@ import { ArrowRight, Phone, CheckCircle2, ShieldCheck, MapPin, Award, Clock } fr
 import { SEO } from '../components/SEO';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { RealProjectsAndClients } from '../components/RealProjectsAndClients';
+import { RoomPlatformSelector } from '../components/RoomPlatformSelector';
 import { NEW_COMMERCIAL_PAGES, buildDualOfficeLocalBusinessGraph } from '../lib/silo-expansion-catalog';
 import {
   RoomSizeSelectorWidget,
@@ -907,42 +908,57 @@ export function KeywordLandingPage() {
 
       {/* Localized Proof (Case Studies in Johar Town, DHA, Clifton & Blue Area) */}
       <section className="max-w-7xl mx-auto px-4 pb-16">
-        <div className="bg-white rounded-3xl p-8 md:p-12 border border-gray-200 shadow-sm">
-          <span className="text-[#00B4D8] text-xs font-black uppercase tracking-[0.3em] block mb-2">Localized Proof</span>
-          <h2 className="text-2xl md:text-3xl font-black text-[#1A2B4C] mb-8">
+        <div className="bg-white rounded-xl p-8 md:p-10 border border-slate-200">
+          <span className="text-[#007799] text-sm font-medium block mb-1.5">Regional Field Proof</span>
+          <h2 className="text-2xl md:text-3xl font-bold text-[#1A2B4C] mb-8">
             Recent Enterprise Installations &amp; Events in Johar Town, DHA, Clifton &amp; Blue Area
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-[#F8F9FA] border border-gray-200">
-              <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-[#00B4D8] mb-2">
-                <MapPin size={12} /> Johar Town &amp; DHA, Lahore
+            <div className="p-6 rounded-lg bg-[#F8FAFC] border border-slate-200">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#007799] mb-2">
+                <MapPin size={13} /> Johar Town &amp; DHA, Lahore
               </span>
-              <h3 className="font-black text-[#1A2B4C] text-base mb-2">30-Person Executive Boardroom &amp; Hybrid Townhall</h3>
-              <p className="text-xs text-gray-600 leading-relaxed font-medium">
+              <h3 className="font-semibold text-[#1A2B4C] text-base mb-2">30-Person Executive Boardroom &amp; Hybrid Townhall</h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
                 Deployed Polycom Group 500 &amp; Poly Studio X72 video bars, 86&quot; Horion interactive flat panel displays, and live SMD LED hybrid streaming.
               </p>
             </div>
-            <div className="p-6 rounded-2xl bg-[#F8F9FA] border border-gray-200">
-              <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-[#00B4D8] mb-2">
-                <MapPin size={12} /> Clifton &amp; Shahrah-e-Faisal, Karachi
+            <div className="p-6 rounded-lg bg-[#F8FAFC] border border-slate-200">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#007799] mb-2">
+                <MapPin size={13} /> Clifton &amp; Shahrah-e-Faisal, Karachi
               </span>
-              <h3 className="font-black text-[#1A2B4C] text-base mb-2">Cisco Room Kit Installation &amp; Multi-Camera Broadcast</h3>
-              <p className="text-xs text-gray-600 leading-relaxed font-medium">
+              <h3 className="font-semibold text-[#1A2B4C] text-base mb-2">Cisco Room Kit Installation &amp; Multi-Camera Broadcast</h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
                 Commissioned multi-floor Cisco Room Kit Plus endpoints, Grandstream UCM6308 VoIP PBX, and 4-camera SDI corporate event broadcasting.
               </p>
             </div>
-            <div className="p-6 rounded-2xl bg-[#F8F9FA] border border-gray-200">
-              <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-[#00B4D8] mb-2">
-                <MapPin size={12} /> Blue Area, Islamabad
+            <div className="p-6 rounded-lg bg-[#F8FAFC] border border-slate-200">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#007799] mb-2">
+                <MapPin size={13} /> Blue Area, Islamabad
               </span>
-              <h3 className="font-black text-[#1A2B4C] text-base mb-2">Public Sector Command Center &amp; 3D Hologram Stage</h3>
-              <p className="text-xs text-gray-600 leading-relaxed font-medium">
+              <h3 className="font-semibold text-[#1A2B4C] text-base mb-2">Public Sector Command Center &amp; 3D Hologram Stage</h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
                 Engineered Bosch digital conference microphone arrays, fine-pitch P2.5 LED walls, and 3D hologram display stages with standby engineers.
               </p>
             </div>
           </div>
         </div>
       </section>
+
+      {/* Interactive Space -> Platform -> Certified Kit Selector on Video Conference & Platform Pillars */}
+      {config.pillar !== 'Event Management' && (
+        <section className="max-w-7xl mx-auto px-4 pb-12">
+          <RoomPlatformSelector
+            defaultPlatform={
+              slug === 'zoom-rooms'
+                ? 'zoom'
+                : slug === 'microsoft-teams-rooms'
+                ? 'teams'
+                : 'all'
+            }
+          />
+        </section>
+      )}
 
       {/* Verified On-Site Project Gallery & Enterprise Client Roster */}
       <RealProjectsAndClients
@@ -951,28 +967,28 @@ export function KeywordLandingPage() {
 
       {/* Silo Rule 1 & Rule 3: Pillar-to-Cluster Hardware Ecosystem Links & 3D Room Designer CTA */}
       <section className="max-w-7xl mx-auto px-4 pb-16">
-        <div className="bg-white rounded-3xl p-8 md:p-12 border border-gray-200 shadow-sm space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-gray-100 pb-6">
+        <div className="bg-white rounded-xl p-8 md:p-10 border border-slate-200 space-y-6">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200 pb-6">
             <div>
-              <span className="text-[#00B4D8] text-xs font-black uppercase tracking-[0.3em] block mb-1">Pillar-to-Cluster Hardware Matrix</span>
-              <h2 className="text-2xl md:text-3xl font-black text-[#1A2B4C]">
+              <span className="text-[#007799] text-sm font-medium block mb-1">Enterprise Hardware Matrix</span>
+              <h2 className="text-2xl md:text-3xl font-bold text-[#1A2B4C]">
                 Verified Enterprise Hardware Clusters &amp; 3D Room Designer
               </h2>
             </div>
             <Link
               to="/room-designer"
-              className="inline-flex items-center gap-2 bg-[#00B4D8] hover:bg-[#1A2B4C] text-white font-black px-6 py-3.5 rounded-xl text-xs uppercase tracking-wider transition-all shrink-0 shadow-md"
+              className="inline-flex items-center gap-2 bg-[#1A2B4C] hover:bg-[#007799] text-white font-semibold px-5 py-3 rounded-lg text-sm transition-colors shrink-0"
             >
               <span>3D Room Designer &amp; LED Calculator</span>
               <ArrowRight size={15} />
             </Link>
           </div>
-          <p className="text-sm text-gray-600 leading-relaxed">
-            Every turnkey deployment is powered by serialized, GS1-verified OEM hardware. Select a specific product cluster below to view PKR pricing and datasheets, or model your boardroom and SMD LED video wall in our <Link to="/room-designer" className="text-[#00B4D8] font-bold underline">Interactive 3D Room Designer</Link>:
+          <p className="text-sm text-slate-600 leading-relaxed">
+            Every turnkey deployment is powered by serialized, GS1-verified OEM hardware. Select a specific product cluster below to view PKR pricing and datasheets, or model your boardroom and SMD LED video wall in our <Link to="/room-designer" className="text-[#007799] font-semibold underline">Interactive 3D Room Designer</Link>:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-            <div className="p-5 rounded-2xl bg-[#F8F9FA] border border-gray-200 space-y-2">
-              <h3 className="font-black text-[#1A2B4C] uppercase tracking-wider">1. Boardroom Codecs</h3>
+            <div className="p-5 rounded-lg bg-[#F8FAFC] border border-slate-200 space-y-2">
+              <h3 className="font-semibold text-[#1A2B4C] text-sm">1. Boardroom Codecs</h3>
               <ul className="space-y-1.5 font-bold text-[#00B4D8]">
                 <li><Link to="/product/polycom-realpresence-group-500-pakistan" className="hover:underline">Polycom RealPresence Group 500</Link></li>
                 <li><Link to="/product/poly-studio-x72-pakistan" className="hover:underline">Poly Studio X72 / X70</Link></li>

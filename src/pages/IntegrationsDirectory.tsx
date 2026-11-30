@@ -23,6 +23,8 @@ import {
   resolveProductPricing,
 } from '../lib/gmc-feed';
 import { useCurrency } from '../contexts/CurrencyContext';
+import { PLATFORM_ARCHITECTURE_MATRIX, PlatformKey } from '../lib/oem-specs-catalog';
+import { RoomPlatformSelector } from '../components/RoomPlatformSelector';
 
 function IntegrationDetailView({ integration }: { integration: IntegrationBlueprint }) {
   const { formatPrice } = useCurrency();
@@ -108,7 +110,7 @@ function IntegrationDetailView({ integration }: { integration: IntegrationBluepr
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mt-4">
             <div className="lg:col-span-8">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0088A8]">
+              <p className="text-sm font-medium text-[#007799]">
                 {integration.categoryLabel} · {integration.protocolStack}
               </p>
               <h1 className="text-3xl md:text-4xl font-bold text-[#1A2B4C] tracking-tight mt-2 leading-tight">
@@ -119,8 +121,8 @@ function IntegrationDetailView({ integration }: { integration: IntegrationBluepr
               </p>
 
               <div className="mt-5 bg-slate-50 border border-slate-200 rounded-xl p-5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  Architecture Overview · Verified by AV Live Pakistan Engineers
+                <p className="text-xs font-semibold text-slate-500">
+                  Architecture Overview · Verified by AV Live Systems Engineers
                 </p>
                 <p className="text-sm text-slate-700 mt-2 leading-relaxed">
                   {integration.answerFirstSummary}
@@ -193,7 +195,7 @@ function IntegrationDetailView({ integration }: { integration: IntegrationBluepr
                   {integration.compatibilityMatrix.headers.map((header) => (
                     <th
                       key={header}
-                      className="py-3.5 px-5 text-xs font-bold uppercase tracking-wider text-slate-600"
+                      className="py-3.5 px-5 text-xs font-semibold text-slate-600"
                     >
                       {header}
                     </th>
@@ -220,9 +222,60 @@ function IntegrationDetailView({ integration }: { integration: IntegrationBluepr
           </div>
         </section>
 
+        {/* Appliance vs. Modular vs. USB-C BYOD Architecture Decision Matrix */}
+        <section className="mt-12" aria-labelledby="architecture-matrix-heading">
+          <div className="mb-4">
+            <p className="text-xs font-semibold text-[#007799]">
+              Deployment Architecture &amp; Annual Licensing TCO
+            </p>
+            <h2 id="architecture-matrix-heading" className="text-2xl font-bold text-[#1A2B4C] mt-1">
+              Android All-in-One Appliance vs. Modular Compute vs. USB-C BYOD
+            </h2>
+          </div>
+          <div className="bg-white border border-slate-200 rounded-xl overflow-x-auto">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+                  <th className="py-3.5 px-5">Decision Criterion</th>
+                  <th className="py-3.5 px-5">Android All-in-One Appliance</th>
+                  <th className="py-3.5 px-5">Modular Codec / Windows + DSP</th>
+                  <th className="py-3.5 px-5">USB-C BYOD Video Bar</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {PLATFORM_ARCHITECTURE_MATRIX.map((row) => (
+                  <tr key={row.criterion} className="hover:bg-slate-50/70">
+                    <td className="py-3.5 px-5 font-semibold text-[#1A2B4C]">{row.criterion}</td>
+                    <td className="py-3.5 px-5 text-slate-700">{row.androidAppliance}</td>
+                    <td className="py-3.5 px-5 text-slate-700">{row.windowsModular}</td>
+                    <td className="py-3.5 px-5 text-slate-700">{row.usbByod}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Interactive Room-Size to Certified Kit Selector */}
+        <div className="mt-12">
+          <RoomPlatformSelector
+            defaultPlatform={
+              (integration.slug.includes('teams')
+                ? 'teams'
+                : integration.slug.includes('zoom')
+                ? 'zoom'
+                : integration.slug.includes('webex')
+                ? 'webex'
+                : 'all') as PlatformKey | 'all'
+            }
+            heading={`Match Your Room Geometry to Certified ${integration.platformName} Hardware`}
+            subheading="Filter verified Poly, Cisco, Logitech, and Horion systems by room size, optical framing, and realistic PKR hardware + license budgets."
+          />
+        </div>
+
         <section className="mt-12" aria-labelledby="setup-steps-heading">
           <h2 id="setup-steps-heading" className="text-2xl font-bold text-[#1A2B4C] mb-5">
-            Step-by-Step Deployment & Network Configuration
+            Step-by-Step Deployment &amp; Network Configuration
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {integration.setupSteps.map((step, idx) => (
@@ -243,8 +296,8 @@ function IntegrationDetailView({ integration }: { integration: IntegrationBluepr
           <section className="mt-12" aria-labelledby="certified-skus-heading">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  Authorized Pakistan Inventory · Instant PKR Pricing
+                <p className="text-xs font-semibold text-slate-500">
+                  Authorized Inventory · Verified PKR Pricing
                 </p>
                 <h2 id="certified-skus-heading" className="text-2xl font-bold text-[#1A2B4C] mt-1">
                   Certified {integration.platformName} Hardware in Stock

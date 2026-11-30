@@ -21,6 +21,7 @@ import { buildProductImageSeo, buildEditorialImageSeo, VIDEO_CONFERENCE_MEDIA_SE
 
 const TopBrands = React.lazy(() => import('../components/TopBrands').then(m => ({ default: m.TopBrands })));
 const RealProjectsAndClients = React.lazy(() => import('../components/RealProjectsAndClients').then(m => ({ default: m.RealProjectsAndClients })));
+const RoomPlatformSelector = React.lazy(() => import('../components/RoomPlatformSelector').then(m => ({ default: m.RoomPlatformSelector })));
 
 const DEFAULT_HERO_SLIDES = [
   {
@@ -966,21 +967,21 @@ export function Home() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 relative">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-3">
             <div>
-              <span className="text-[#0077B6] text-xs font-bold uppercase tracking-[0.18em] mb-1.5 block">Authorized Pakistan Stock &amp; Price PKR</span>
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-[#1A2B4C] tracking-tight">
-                Featured Video Conference in Pakistan &amp; Enterprise AV Hardware
+              <span className="text-[#007799] text-sm font-medium mb-1 block">Authorized Stock · Verified PKR Pricing</span>
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#1A2B4C] tracking-tight">
+                Authorized Enterprise Hardware &amp; Boardroom AV Catalog
               </h2>
             </div>
-            <Link to="/shop" className="text-xs font-black text-[#1A2B4C] uppercase tracking-[0.18em] hover:text-[#0077B6] transition-colors inline-flex items-center gap-2 min-h-[44px] py-1.5">
+            <Link to="/shop" className="text-sm font-semibold text-[#1A2B4C] hover:text-[#007799] transition-colors inline-flex items-center gap-2 min-h-[44px] py-1.5">
               View All 88 Models <ArrowRight size={16} />
             </Link>
           </div>
           
           {/* Smart Product Filter */}
-          <div className="flex overflow-x-auto gap-3 pb-4 mb-10 hide-scrollbar [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex overflow-x-auto gap-2.5 pb-4 mb-8 hide-scrollbar [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <button
               onClick={() => setActiveFilter('All')}
-              className={`px-6 py-3 min-w-[48px] min-h-[48px] rounded-[1rem] text-xs font-black uppercase tracking-widest whitespace-nowrap transition-colors border cursor-pointer ${activeFilter === 'All' ? 'bg-[#1A2B4C] text-white border-[#1A2B4C]' : 'bg-white text-slate-700 border-gray-200 hover:border-[#1A2B4C] hover:text-[#1A2B4C]'}`}
+              className={`px-4 py-2.5 min-w-[44px] min-h-[44px] rounded-lg text-sm font-semibold whitespace-nowrap transition-colors border cursor-pointer ${activeFilter === 'All' ? 'bg-[#1A2B4C] text-white border-[#1A2B4C]' : 'bg-white text-slate-700 border-slate-200 hover:border-[#1A2B4C] hover:text-[#1A2B4C]'}`}
             >
               All Models
             </button>
@@ -988,9 +989,9 @@ export function Home() {
               <button
                 key={cat.id}
                 onClick={() => setActiveFilter(cat.id)}
-                className={`px-6 py-3 min-w-[48px] min-h-[48px] rounded-[1rem] text-xs font-black uppercase tracking-widest whitespace-nowrap transition-colors flex items-center gap-2 border cursor-pointer ${activeFilter === cat.id ? 'bg-[#1A2B4C] text-white border-[#1A2B4C]' : 'bg-white text-slate-700 border-gray-200 hover:border-[#1A2B4C] hover:text-[#1A2B4C]'}`}
+                className={`px-4 py-2.5 min-w-[44px] min-h-[44px] rounded-lg text-sm font-semibold whitespace-nowrap transition-colors flex items-center gap-2 border cursor-pointer ${activeFilter === cat.id ? 'bg-[#1A2B4C] text-white border-[#1A2B4C]' : 'bg-white text-slate-700 border-slate-200 hover:border-[#1A2B4C] hover:text-[#1A2B4C]'}`}
               >
-                <cat.icon size={14} />
+                <cat.icon size={15} />
                 {cat.name}
               </button>
             ))}
@@ -1114,10 +1115,19 @@ export function Home() {
           </div>
           
           <div className="flex justify-center mt-4">
-             <Link to="/shop" className="text-xs font-black text-[#1A2B4C] uppercase tracking-[0.18em] hover:text-[#0077B6] transition-colors flex items-center gap-2 group mb-2 bg-slate-100 hover:bg-slate-200/70 px-6 py-3.5 min-w-[48px] min-h-[48px] rounded-lg">
+             <Link to="/shop" className="text-sm font-semibold text-[#1A2B4C] hover:text-[#007799] transition-colors flex items-center gap-2 group mb-2 bg-slate-100 hover:bg-slate-200/70 px-6 py-3 min-w-[48px] min-h-[48px] rounded-lg">
                 Browse Full 88-SKU Hardware Catalog <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform motion-reduce:transform-none" />
              </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Guided Enterprise Buyer Journey: Pick Your Room -> Pick Your Platform -> Certified Kit (Lazy-Loaded, 0 KB Initial Bundle Cost) */}
+      <section className="bg-[#F8FAFC] py-8 lg:py-12 border-t border-slate-200/70">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8">
+          <React.Suspense fallback={null}>
+            <RoomPlatformSelector />
+          </React.Suspense>
         </div>
       </section>
 
@@ -1125,8 +1135,8 @@ export function Home() {
       {flagshipVideoSet.length > 0 && (
         <section className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 py-8 lg:py-14 overflow-hidden">
            <div className="text-center mb-6 lg:mb-9">
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-[#1A2B4C] tracking-tight">Video Conference in Pakistan — Poly X70 &amp; Cisco Room Kit Solutions</h2>
-              <p className="text-slate-600 mt-1.5 text-xs sm:text-sm md:text-base">Empowering boardrooms with certified visual collaboration &amp; transparent price PKR across Lahore, Karachi &amp; Islamabad</p>
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#1A2B4C] tracking-tight">Flagship Boardroom Systems — HP Poly Studio X &amp; Cisco Room Kit</h2>
+              <p className="text-slate-600 mt-1.5 text-xs sm:text-sm md:text-base">Certified Microsoft Teams, Zoom Rooms, and Cisco Webex hardware stocked across Lahore, Karachi &amp; Islamabad</p>
            </div>
            
            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:h-[580px] h-auto">
@@ -1350,11 +1360,11 @@ export function Home() {
       <section className="bg-white py-14 md:py-20 border-t border-gray-100 cv-auto-mobile">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8">
           <div className="max-w-4xl mb-10 md:mb-14">
-            <span className="text-[#0077B6] text-xs font-bold uppercase tracking-[0.2em] mb-3 block">
-              Enterprise AV &amp; Event Intelligence
+            <span className="text-[#007799] text-sm font-medium mb-2 block">
+              Enterprise AV &amp; Event Engineering Guide
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#1A2B4C] tracking-tight mb-4">
-              Video Conference in Pakistan, Corporate Event Management &amp; 3D Hologram Solutions
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#1A2B4C] tracking-tight mb-4">
+              Boardroom AV Architecture, Corporate Events &amp; 3D Hologram Systems
             </h2>
             <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-4">
               AV Live Communications (Pvt) Ltd is Pakistan’s authoritative B2B distributor and systems integrator for enterprise <strong>Video conference</strong> rooms, unified SIP/VoIP telephony, and high-impact <strong>Corporate event management</strong>. From executive boardrooms in Lahore (Johar Town &amp; Gulberg), Karachi (I.I. Chundrigar Road, Clifton &amp; Shahrah-e-Faisal), and Islamabad (Blue Area &amp; Diplomatic Enclave) to nationwide hybrid townhalls and <strong>3D Hologram Display</strong> product launches, our engineering teams design, supply, and support mission-critical visual collaboration infrastructure.
@@ -1365,13 +1375,13 @@ export function Home() {
           </div>
 
           {/* Reference Comparison Table */}
-          <div className="mb-12 md:mb-16 overflow-x-auto bg-[#F8F9FA] rounded-2xl p-4 sm:p-6 md:p-8 border border-slate-200/80">
-            <h3 className="text-lg sm:text-xl font-black text-[#1A2B4C] mb-4">
-              2026 Pakistan Conference Room AV &amp; Corporate Event Production Reference Matrix
+          <div className="mb-12 md:mb-16 overflow-x-auto bg-[#F8F9FA] rounded-xl p-4 sm:p-6 md:p-8 border border-slate-200/80">
+            <h3 className="text-lg sm:text-xl font-bold text-[#1A2B4C] mb-4">
+              2026 Conference Room AV &amp; Corporate Event Production Reference Matrix
             </h3>
             <table className="w-full min-w-[560px] text-left border-collapse text-xs md:text-sm">
               <thead>
-                <tr className="border-b border-gray-200 text-[#1A2B4C] font-black uppercase tracking-wider text-xs">
+                <tr className="border-b border-gray-200 text-[#1A2B4C] font-semibold text-xs">
                   <th className="py-3 pr-4">Deployment Tier / Event Scope</th>
                   <th className="py-3 px-4">Flagship Hardware &amp; Production Stack</th>
                   <th className="py-3 px-4">Capacity &amp; Acoustic Spec</th>

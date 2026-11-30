@@ -34,6 +34,7 @@ import { useCurrency } from '../contexts/CurrencyContext';
 import { buildProductImageSeo } from '../lib/image-seo';
 import { cleanRichTextHtml } from '../lib/html-sanitize';
 import { BrandEngineeringEnrichment } from '../components/EnterpriseWidgets';
+import { RoomPlatformSelector } from '../components/RoomPlatformSelector';
 import {
   EBAY_ROOM_SIZE_FACETS,
   EBAY_FORM_FACTOR_FACETS,
@@ -1243,7 +1244,7 @@ export function Shop() {
             </div>
             <button
               type="submit"
-              className="h-10 px-4 bg-[#1A2B4C] hover:bg-[#00B4D8] text-white rounded-xl font-black text-xs uppercase tracking-wider transition-colors shrink-0 cursor-pointer"
+              className="h-10 px-4 bg-[#1A2B4C] hover:bg-[#007799] text-white rounded-lg font-semibold text-sm transition-colors shrink-0 cursor-pointer"
             >
               Search
             </button>
@@ -1253,10 +1254,10 @@ export function Shop() {
         {/* Authorized Brand Hub Executive Engineering Summary (SSR-to-CSR Parity on /brands/:brandSlug) */}
         {activeSingleBrandName && (
           <>
-            <div className="mb-4 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200">
+            <div className="mb-4 bg-white rounded-xl p-4 sm:p-5 border border-slate-200">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                <span className="text-xs font-semibold text-[#00B4D8]">
-                  Authorized {activeSingleBrandName} Enterprise Partner &amp; Systems Integrator · Pakistan
+                <span className="text-xs font-semibold text-[#007799]">
+                  Authorized {activeSingleBrandName} Enterprise Partner &amp; Systems Integrator
                 </span>
                 <span className="text-xs font-medium text-slate-500">
                   PTA Compliant · FBR GST Invoice · 1–3 Year Local Warranty
@@ -1267,6 +1268,24 @@ export function Shop() {
               </p>
             </div>
             {activeSingleBrandSlug && <BrandEngineeringEnrichment brandSlug={activeSingleBrandSlug} />}
+            {activeSingleBrandSlug &&
+              (['poly', 'polycom', 'cisco', 'logitech', 'horion'].includes(activeSingleBrandSlug)) && (
+                <div className="mb-6">
+                  <RoomPlatformSelector
+                    brandFilter={
+                      activeSingleBrandSlug === 'poly' || activeSingleBrandSlug === 'polycom'
+                        ? 'HP Poly'
+                        : activeSingleBrandSlug === 'cisco'
+                        ? 'Cisco'
+                        : activeSingleBrandSlug === 'logitech'
+                        ? 'Logitech'
+                        : 'Horion'
+                    }
+                    heading={`Select Your Room Size & Platform for ${activeSingleBrandName}`}
+                    subheading={`Filter serial-verified ${activeSingleBrandName} video conferencing and collaboration models by room dimensions, optics, and native platform support.`}
+                  />
+                </div>
+              )}
           </>
         )}
 

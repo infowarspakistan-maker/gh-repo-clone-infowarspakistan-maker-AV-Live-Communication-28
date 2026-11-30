@@ -30,6 +30,8 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { getProduct, getProducts, getCategories, Product, Category } from '../lib/firebase/firestore-helpers';
+import { getOemSpecProfile } from '../lib/oem-specs-catalog';
+import { OemProductSpecs } from '../components/OemProductSpecs';
 import {
   PRODUCT_GMC_METADATA,
   cleanMpn,
@@ -290,6 +292,7 @@ export function ProductDetails() {
   );
 
   const gmcMeta = PRODUCT_GMC_METADATA[canonicalSlug] || PRODUCT_GMC_METADATA[product.id || ''];
+  const oemProfile = getOemSpecProfile(canonicalSlug);
   const tvEntry = getTvCatalogEntry(canonicalSlug);
   const sizeVariants = getScreenSizeVariantsForSlug(canonicalSlug);
   const hasIdentifiers =
@@ -803,7 +806,7 @@ export function ProductDetails() {
                      <button 
                        key={tab.id}
                        onClick={() => setActiveTab(tab.id as any)}
-                       className={`min-h-[48px] min-w-[48px] lg:min-h-0 lg:min-w-0 inline-flex items-center justify-center text-xs sm:text-sm font-black uppercase tracking-[0.12em] pb-3 border-b-2 transition-all whitespace-nowrap cursor-pointer ${activeTab === tab.id ? 'border-[#00B4D8] text-[#00B4D8]' : 'border-transparent text-gray-500 hover:text-[#1A2B4C]'}`}
+                       className={`min-h-[48px] min-w-[48px] lg:min-h-0 lg:min-w-0 inline-flex items-center justify-center text-xs sm:text-sm font-semibold pb-3 border-b-2 transition-all whitespace-nowrap cursor-pointer ${activeTab === tab.id ? 'border-[#00B4D8] text-[#1A2B4C]' : 'border-transparent text-slate-500 hover:text-[#1A2B4C]'}`}
                      >
                        {tab.label}
                      </button>
@@ -1342,8 +1345,8 @@ export function ProductDetails() {
                            <item.icon size={18} />
                         </div>
                         <div className="flex flex-col">
-                           <span className="text-xs font-black text-[#1A2B4C]">{item.label}</span>
-                           <span className="text-[9px] font-bold uppercase tracking-widest text-gray-400">{item.desc}</span>
+                           <span className="text-xs font-semibold text-[#1A2B4C]">{item.label}</span>
+                           <span className="text-xs text-slate-500">{item.desc}</span>
                         </div>
                      </div>
                    ))}
@@ -1351,6 +1354,13 @@ export function ProductDetails() {
             </motion.div>
           </div>
         </div>
+
+        {/* OEM Engineering Specifications, Room-Fit Guide & Rear I/O Matrix (HP Poly / Cisco Parity) */}
+        {oemProfile && (
+          <div className="max-w-7xl mx-auto">
+            <OemProductSpecs profile={oemProfile} productName={product.productName} />
+          </div>
+        )}
 
         {/* Verified Customer Reviews */}
         <div className="mt-16 pt-16 border-t border-gray-100 max-w-5xl mx-auto">

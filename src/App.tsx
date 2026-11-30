@@ -218,14 +218,14 @@ const StaticPrimaryNav = React.memo(function StaticPrimaryNav({ pathname }: { pa
       onClick={handleNavClick}
       className="border-t border-gray-100 hidden lg:block h-10 bg-white"
     >
-      <div className="max-w-[1400px] mx-auto px-4 lg:px-6 xl:px-8 h-full flex items-center justify-between xl:justify-start gap-2.5 xl:gap-6 text-[11px] xl:text-[12px] font-bold text-[#1A2B4C] uppercase tracking-wider whitespace-nowrap">
+      <div className="max-w-[1400px] mx-auto px-4 lg:px-6 xl:px-8 h-full flex items-center justify-between xl:justify-start gap-3 xl:gap-6 text-[13px] font-semibold text-[#1A2B4C] tracking-tight whitespace-nowrap">
         {/* HOME with CSS HTML-First Dropdown */}
         <div className="h-10 flex items-center relative group">
           <Link
             to="/"
-            className={`h-10 flex items-center gap-1 whitespace-nowrap border-b-[2px] transition-colors focus-visible:outline-none focus-visible:border-[#00B4D8] focus-visible:text-[#00B4D8] group-hover:border-[#00B4D8] group-hover:text-[#00B4D8] ${isHomeActive ? 'border-[#00B4D8] text-[#00B4D8]' : 'border-transparent hover:text-[#00B4D8]'}`}
+            className={`h-10 flex items-center gap-1 whitespace-nowrap border-b-[2px] transition-colors focus-visible:outline-none focus-visible:border-[#00B4D8] focus-visible:text-[#007799] group-hover:border-[#00B4D8] group-hover:text-[#007799] ${isHomeActive ? 'border-[#00B4D8] text-[#007799]' : 'border-transparent hover:text-[#007799]'}`}
           >
-            HOME <ChevronDown size={12} className="transition-transform duration-150 group-hover:rotate-180 group-focus-within:rotate-180 shrink-0" />
+            Home <ChevronDown size={13} className="transition-transform duration-150 group-hover:rotate-180 group-focus-within:rotate-180 shrink-0 opacity-70" />
           </Link>
           <div className="absolute top-10 left-0 w-[265px] bg-white shadow-2xl z-50 border border-gray-100 rounded-b-2xl p-4 transition-opacity duration-150 opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto">
             <ul className="space-y-2.5 text-[12px] text-gray-700 font-semibold capitalize tracking-normal whitespace-normal">
@@ -247,9 +247,9 @@ const StaticPrimaryNav = React.memo(function StaticPrimaryNav({ pathname }: { pa
         <div className="h-10 flex items-center relative group">
           <Link
             to="/shop"
-            className={`h-10 flex items-center gap-1 whitespace-nowrap border-b-[2px] transition-colors focus-visible:outline-none focus-visible:border-[#00B4D8] focus-visible:text-[#00B4D8] group-hover:border-[#00B4D8] group-hover:text-[#00B4D8] ${isProductsActive ? 'border-[#00B4D8] text-[#00B4D8]' : 'border-transparent hover:text-[#00B4D8]'}`}
+            className={`h-10 flex items-center gap-1 whitespace-nowrap border-b-[2px] transition-colors focus-visible:outline-none focus-visible:border-[#00B4D8] focus-visible:text-[#007799] group-hover:border-[#00B4D8] group-hover:text-[#007799] ${isProductsActive ? 'border-[#00B4D8] text-[#007799]' : 'border-transparent hover:text-[#007799]'}`}
           >
-            PRODUCTS <ChevronDown size={12} className="transition-transform duration-150 group-hover:rotate-180 group-focus-within:rotate-180 shrink-0" />
+            Products <ChevronDown size={13} className="transition-transform duration-150 group-hover:rotate-180 group-focus-within:rotate-180 shrink-0 opacity-70" />
           </Link>
           <div className="absolute top-10 left-0 w-[820px] xl:w-[860px] max-w-[calc(100vw-3rem)] bg-white shadow-2xl z-50 border border-gray-100 rounded-b-2xl p-5 transition-opacity duration-150 opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto">
             <div className="grid grid-cols-4 gap-5 text-left normal-case tracking-normal whitespace-normal">
@@ -325,12 +325,12 @@ const StaticPrimaryNav = React.memo(function StaticPrimaryNav({ pathname }: { pa
                 <Link to="/solutions#education" className="text-[11px] font-bold text-[#1A2B4C] hover:text-[#00B4D8] bg-gray-50 px-2.5 py-1 rounded-lg">HEC Smart Classrooms</Link>
               </div>
               <div className="flex items-center gap-4">
-                <Link to="/room-designer" className="text-xs font-black text-[#F26522] hover:text-[#1A2B4C] flex items-center gap-1">
-                  <span>3D ROOM DESIGNER &amp; LED CALCULATOR</span>
+                <Link to="/room-designer" className="text-xs font-semibold text-[#F26522] hover:text-[#1A2B4C] flex items-center gap-1">
+                  <span>3D Room Designer &amp; LED Calculator</span>
                   <ArrowRight size={13} />
                 </Link>
-                <Link to="/shop" className="text-xs font-black text-[#00B4D8] hover:text-[#1A2B4C] flex items-center gap-1">
-                  <span>ALL 88 SKUS</span>
+                <Link to="/shop" className="text-xs font-semibold text-[#007799] hover:text-[#1A2B4C] flex items-center gap-1">
+                  <span>Browse All 88 SKUs</span>
                   <ArrowRight size={13} />
                 </Link>
               </div>
@@ -342,9 +342,9 @@ const StaticPrimaryNav = React.memo(function StaticPrimaryNav({ pathname }: { pa
         <div className="h-10 flex items-center relative group">
           <Link
             to="/services"
-            className={`h-10 flex items-center gap-1 whitespace-nowrap border-b-[2px] transition-colors focus-visible:outline-none focus-visible:border-[#00B4D8] focus-visible:text-[#00B4D8] group-hover:border-[#00B4D8] group-hover:text-[#00B4D8] ${isServicesActive ? 'border-[#00B4D8] text-[#00B4D8]' : 'border-transparent hover:text-[#00B4D8]'}`}
+            className={`h-10 flex items-center gap-1 whitespace-nowrap border-b-[2px] transition-colors focus-visible:outline-none focus-visible:border-[#00B4D8] focus-visible:text-[#007799] group-hover:border-[#00B4D8] group-hover:text-[#007799] ${isServicesActive ? 'border-[#00B4D8] text-[#007799]' : 'border-transparent hover:text-[#007799]'}`}
           >
-            SERVICES <ChevronDown size={12} className="transition-transform duration-150 group-hover:rotate-180 group-focus-within:rotate-180 shrink-0" />
+            Services <ChevronDown size={13} className="transition-transform duration-150 group-hover:rotate-180 group-focus-within:rotate-180 shrink-0 opacity-70" />
           </Link>
           <div className="absolute top-10 left-0 w-[360px] bg-white shadow-2xl z-50 border border-gray-100 rounded-b-2xl p-5 transition-opacity duration-150 opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto">
             <ul className="space-y-2 text-[12px] text-gray-700 font-bold capitalize tracking-normal whitespace-normal">
@@ -377,9 +377,9 @@ const StaticPrimaryNav = React.memo(function StaticPrimaryNav({ pathname }: { pa
         <div className="h-10 flex items-center relative group">
           <Link
             to="/video-conference-in-pakistan"
-            className={`h-10 flex items-center gap-1 whitespace-nowrap border-b-[2px] transition-colors focus-visible:outline-none focus-visible:border-[#00B4D8] focus-visible:text-[#00B4D8] group-hover:border-[#00B4D8] group-hover:text-[#00B4D8] ${isVideoConfActive ? 'border-[#00B4D8] text-[#00B4D8]' : 'border-transparent hover:text-[#00B4D8]'}`}
+            className={`h-10 flex items-center gap-1 whitespace-nowrap border-b-[2px] transition-colors focus-visible:outline-none focus-visible:border-[#00B4D8] focus-visible:text-[#007799] group-hover:border-[#00B4D8] group-hover:text-[#007799] ${isVideoConfActive ? 'border-[#00B4D8] text-[#007799]' : 'border-transparent hover:text-[#007799]'}`}
           >
-            VIDEO CONFERENCE <ChevronDown size={12} className="transition-transform duration-150 group-hover:rotate-180 group-focus-within:rotate-180 shrink-0" />
+            Video Conference <ChevronDown size={13} className="transition-transform duration-150 group-hover:rotate-180 group-focus-within:rotate-180 shrink-0 opacity-70" />
           </Link>
           <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[580px] xl:w-[620px] max-w-[calc(100vw-2rem)] bg-white shadow-2xl z-50 border border-gray-100 rounded-b-2xl p-5 transition-opacity duration-150 opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto whitespace-normal">
             <div className="mb-3.5 pb-2.5 border-b border-gray-100 bg-blue-50/60 p-3 rounded-xl space-y-1.5">
@@ -436,9 +436,9 @@ const StaticPrimaryNav = React.memo(function StaticPrimaryNav({ pathname }: { pa
         <div className="h-10 flex items-center relative group">
           <Link
             to="/services/ai-development"
-            className={`h-10 flex items-center gap-1 whitespace-nowrap border-b-[2px] transition-colors focus-visible:outline-none focus-visible:border-[#00B4D8] focus-visible:text-[#00B4D8] group-hover:border-[#00B4D8] group-hover:text-[#00B4D8] ${isAiSolutionsActive ? 'border-[#00B4D8] text-[#00B4D8]' : 'border-transparent hover:text-[#00B4D8]'}`}
+            className={`h-10 flex items-center gap-1 whitespace-nowrap border-b-[2px] transition-colors focus-visible:outline-none focus-visible:border-[#00B4D8] focus-visible:text-[#007799] group-hover:border-[#00B4D8] group-hover:text-[#007799] ${isAiSolutionsActive ? 'border-[#00B4D8] text-[#007799]' : 'border-transparent hover:text-[#007799]'}`}
           >
-            AI SOLUTIONS <ChevronDown size={12} className="transition-transform duration-150 group-hover:rotate-180 group-focus-within:rotate-180 shrink-0" />
+            AI Solutions <ChevronDown size={13} className="transition-transform duration-150 group-hover:rotate-180 group-focus-within:rotate-180 shrink-0 opacity-70" />
           </Link>
           <div className="absolute top-10 left-0 w-[260px] bg-white shadow-2xl z-50 border border-gray-100 rounded-b-2xl p-4 transition-opacity duration-150 opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto">
             <ul className="space-y-2.5 text-[12px] text-gray-700 font-semibold capitalize tracking-normal whitespace-normal">
@@ -453,9 +453,9 @@ const StaticPrimaryNav = React.memo(function StaticPrimaryNav({ pathname }: { pa
         <div className="h-10 flex items-center relative group">
           <Link
             to="/voip-service-providers"
-            className={`h-10 flex items-center gap-1 whitespace-nowrap border-b-[2px] transition-colors focus-visible:outline-none focus-visible:border-[#00B4D8] focus-visible:text-[#00B4D8] group-hover:border-[#00B4D8] group-hover:text-[#00B4D8] ${isVoipActive ? 'border-[#00B4D8] text-[#00B4D8]' : 'border-transparent hover:text-[#00B4D8]'}`}
+            className={`h-10 flex items-center gap-1 whitespace-nowrap border-b-[2px] transition-colors focus-visible:outline-none focus-visible:border-[#00B4D8] focus-visible:text-[#007799] group-hover:border-[#00B4D8] group-hover:text-[#007799] ${isVoipActive ? 'border-[#00B4D8] text-[#007799]' : 'border-transparent hover:text-[#007799]'}`}
           >
-            VOIP &amp; UC <ChevronDown size={12} className="transition-transform duration-150 group-hover:rotate-180 group-focus-within:rotate-180 shrink-0" />
+            VoIP &amp; UC <ChevronDown size={13} className="transition-transform duration-150 group-hover:rotate-180 group-focus-within:rotate-180 shrink-0 opacity-70" />
           </Link>
           <div className="absolute top-10 right-0 xl:left-0 xl:right-auto w-[280px] bg-white shadow-2xl z-50 border border-gray-100 rounded-b-2xl p-4 transition-opacity duration-150 opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto">
             <ul className="space-y-2 text-[12px] text-gray-700 font-semibold capitalize tracking-normal whitespace-normal">
@@ -472,15 +472,15 @@ const StaticPrimaryNav = React.memo(function StaticPrimaryNav({ pathname }: { pa
         {/* Direct Quick-Links */}
         <Link
           to="/event-management-in-pakistan"
-          className={`h-10 flex items-center whitespace-nowrap border-b-[2px] transition-colors focus-visible:outline-none focus-visible:border-[#00B4D8] focus-visible:text-[#00B4D8] ${isCorporateEventsActive ? 'border-[#00B4D8] text-[#00B4D8]' : 'border-transparent hover:text-[#00B4D8]'}`}
+          className={`h-10 flex items-center whitespace-nowrap border-b-[2px] transition-colors focus-visible:outline-none focus-visible:border-[#00B4D8] focus-visible:text-[#007799] ${isCorporateEventsActive ? 'border-[#00B4D8] text-[#007799]' : 'border-transparent hover:text-[#007799]'}`}
         >
-          CORPORATE EVENTS
+          Corporate Events
         </Link>
         <Link
           to="/room-designer"
-          className={`h-10 flex items-center whitespace-nowrap border-b-[2px] transition-colors focus-visible:outline-none focus-visible:border-[#00B4D8] focus-visible:text-[#00B4D8] ${isRoomDesignerActive ? 'border-[#00B4D8] text-[#00B4D8]' : 'border-transparent hover:text-[#00B4D8]'}`}
+          className={`h-10 flex items-center whitespace-nowrap border-b-[2px] transition-colors focus-visible:outline-none focus-visible:border-[#00B4D8] focus-visible:text-[#007799] ${isRoomDesignerActive ? 'border-[#00B4D8] text-[#007799]' : 'border-transparent hover:text-[#007799]'}`}
         >
-          3D ROOM DESIGNER
+          3D Room Designer
         </Link>
       </div>
     </nav>
