@@ -6,16 +6,25 @@ import {
   ROOM_ENDPOINTS,
   RoomDesignerState,
   RoomEngineeringReport,
+  RoomThemeMode,
   TableFinish,
 } from '../lib/room-designer-catalog';
+import {
+  buildCeilingMicTile3D,
+  buildOemEndpoint3D,
+  buildOemMicPod3D,
+  buildOemTouchController3D,
+} from '../lib/room-designer-hardware-3d';
 
 export type CameraPresetKey = 'iso' | 'front' | 'top' | 'seat';
 
 export interface RoomOverlayFlags {
   showCameraFov: boolean;
   showMicZones: boolean;
+  showSpeakerSpl: boolean;
   showViewingZone: boolean;
   showSeatStatus: boolean;
+  showCeiling: boolean;
 }
 
 export interface ConferenceRoom3DHandle {
@@ -27,20 +36,142 @@ interface ConferenceRoom3DCanvasProps {
   state: RoomDesignerState;
   report: RoomEngineeringReport;
   overlays: RoomOverlayFlags;
+  theme: RoomThemeMode;
   cameraPreset: CameraPresetKey;
   presetNonce: number;
   onWebglFallback?: () => void;
 }
 
 const FINISH_PALETTE: Record<TableFinish, { hex: number; grainDark: string; grainLight: string; roughness: number }> = {
-  oak: { hex: 0xc89d6c, grainDark: '#a67b4b', grainLight: '#d8b080', roughness: 0.42 },
-  walnut: { hex: 0x5d3d28, grainDark: '#3f2617', grainLight: '#734d34', roughness: 0.36 },
-  birch: { hex: 0xe3cfb2, grainDark: '#cbb38f', grainLight: '#efe1c9', roughness: 0.46 },
-  charcoal: { hex: 0x2b303a, grainDark: '#1f232b', grainLight: '#383e4a', roughness: 0.38 },
+  oak: { hex: 0xc89d6c, grainDark: '#9e7242', grainLight: '#d9b282', roughness: 0.40 },
+  walnut: { hex: 0x5d3d28, grainDark: '#3b2213', grainLight: '#734d34', roughness: 0.34 },
+  birch: { hex: 0xe3cfb2, grainDark: '#c5ab86', grainLight: '#f0e2ca', roughness: 0.44 },
+  charcoal: { hex: 0x2b303a, grainDark: '#1b1f27', grainLight: '#3a414f', roughness: 0.36 },
+};
+
+interface ThemePalette {
+  bgHex: number;
+  fogNear: number;
+  fogFar: number;
+  exposure: number;
+  hemiSky: number;
+  hemiGround: number;
+  hemiIntensity: number;
+  keyColor: number;
+  keyIntensity: number;
+  keyPos: [number, number, number];
+  fillColor: number;
+  fillIntensity: number;
+  rimColor: number;
+  rimIntensity: number;
+  carpetBase: string;
+  carpetAlt: string;
+  carpetLine: string;
+  plinthHex: number;
+  frontWallHex: number;
+  frontWallSlatBackHex: number;
+  sideWallHex: number;
+  slatWoodHex: number;
+  credenzaHex: number;
+  glassTint: number;
+  glassOpacity: number;
+  trofferGlowHex: number;
+  ceilingHex: number;
+}
+
+const THEME_PALETTES: Record<RoomThemeMode, ThemePalette> = {
+  studio: {
+    bgHex: 0xedeae4,
+    fogNear: 20,
+    fogFar: 46,
+    exposure: 1.06,
+    hemiSky: 0xfff8f0,
+    hemiGround: 0xb8b2a8,
+    hemiIntensity: 0.85,
+    keyColor: 0xfff2e0,
+    keyIntensity: 1.55,
+    keyPos: [6.5, 9.5, 7.5],
+    fillColor: 0xdbeafe,
+    fillIntensity: 0.55,
+    rimColor: 0xffedd5,
+    rimIntensity: 0.35,
+    carpetBase: '#d8dce2',
+    carpetAlt: '#cbd1da',
+    carpetLine: '#b7c0cc',
+    plinthHex: 0xc8c3ba,
+    frontWallHex: 0xded9d0,
+    frontWallSlatBackHex: 0x1e2532,
+    sideWallHex: 0xf4f1ec,
+    slatWoodHex: 0xb28658,
+    credenzaHex: 0x2f3542,
+    glassTint: 0xdbeafe,
+    glassOpacity: 0.22,
+    trofferGlowHex: 0xfff7ed,
+    ceilingHex: 0xf5f3ef,
+  },
+  daylight: {
+    bgHex: 0xeef5fc,
+    fogNear: 22,
+    fogFar: 48,
+    exposure: 1.12,
+    hemiSky: 0xf0f9ff,
+    hemiGround: 0xcbd5e1,
+    hemiIntensity: 0.95,
+    keyColor: 0xffffff,
+    keyIntensity: 1.75,
+    keyPos: [9.0, 8.8, 5.5],
+    fillColor: 0xe0f2fe,
+    fillIntensity: 0.65,
+    rimColor: 0xf8fafc,
+    rimIntensity: 0.3,
+    carpetBase: '#e4e9f0',
+    carpetAlt: '#d7dfe9',
+    carpetLine: '#c2ccd9',
+    plinthHex: 0xcbd5e1,
+    frontWallHex: 0xe2e8f0,
+    frontWallSlatBackHex: 0x243044,
+    sideWallHex: 0xf8fafc,
+    slatWoodHex: 0xc49a6c,
+    credenzaHex: 0x3b4454,
+    glassTint: 0xbae6fd,
+    glassOpacity: 0.19,
+    trofferGlowHex: 0xffffff,
+    ceilingHex: 0xf8fafc,
+  },
+  broadcast: {
+    bgHex: 0x0d1424,
+    fogNear: 18,
+    fogFar: 42,
+    exposure: 0.96,
+    hemiSky: 0x334155,
+    hemiGround: 0x0f172a,
+    hemiIntensity: 0.72,
+    keyColor: 0xe0f2fe,
+    keyIntensity: 1.35,
+    keyPos: [5.5, 8.5, 6.5],
+    fillColor: 0x38bdf8,
+    fillIntensity: 0.42,
+    rimColor: 0xf59e0b,
+    rimIntensity: 0.45,
+    carpetBase: '#1d2536',
+    carpetAlt: '#171e2d',
+    carpetLine: '#2a354b',
+    plinthHex: 0x111827,
+    frontWallHex: 0x161f32,
+    frontWallSlatBackHex: 0x0b1120,
+    sideWallHex: 0x1b2436,
+    slatWoodHex: 0x87623d,
+    credenzaHex: 0x111827,
+    glassTint: 0x38bdf8,
+    glassOpacity: 0.16,
+    trofferGlowHex: 0xe0f2fe,
+    ceilingHex: 0x161e2e,
+  },
 };
 
 const _targetPos = new THREE.Vector3();
 const _targetLook = new THREE.Vector3();
+let _targetFov = 45;
 
 function detectSoftwareWebGL(): boolean {
   try {
@@ -65,13 +196,13 @@ function createWoodTexture(lightHex: string, darkHex: string, maxAniso: number):
     ctx.fillStyle = lightHex;
     ctx.fillRect(0, 0, 512, 512);
     ctx.strokeStyle = darkHex;
-    for (let i = 0; i < 90; i++) {
-      ctx.globalAlpha = 0.08 + (i % 5) * 0.03;
+    for (let i = 0; i < 110; i++) {
+      ctx.globalAlpha = 0.07 + (i % 5) * 0.032;
       ctx.lineWidth = 1 + (i % 3);
       ctx.beginPath();
-      const y = (i / 90) * 512;
+      const y = (i / 110) * 512;
       ctx.moveTo(0, y);
-      ctx.bezierCurveTo(170, y + ((i % 7) - 3) * 4, 340, y - ((i % 5) - 2) * 4, 512, y);
+      ctx.bezierCurveTo(170, y + ((i % 7) - 3) * 4.5, 340, y - ((i % 5) - 2) * 4.5, 512, y);
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
@@ -84,27 +215,32 @@ function createWoodTexture(lightHex: string, darkHex: string, maxAniso: number):
   return tex;
 }
 
-function createCarpetFloorTexture(widthM: number, lengthM: number, maxAniso: number): THREE.CanvasTexture {
+function createCarpetFloorTexture(
+  widthM: number,
+  lengthM: number,
+  palette: ThemePalette,
+  maxAniso: number
+): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 512;
   const ctx = canvas.getContext('2d');
   if (ctx) {
-    ctx.fillStyle = '#e4e8ee';
+    ctx.fillStyle = palette.carpetBase;
     ctx.fillRect(0, 0, 512, 512);
-    // Subtle architectural carpet tile weave
-    ctx.fillStyle = '#d7dde6';
+    ctx.fillStyle = palette.carpetAlt;
     for (let x = 0; x < 512; x += 64) {
       for (let y = 0; y < 512; y += 64) {
         if (((x + y) / 64) % 2 === 0) {
-          ctx.globalAlpha = 0.35;
+          ctx.globalAlpha = 0.45;
           ctx.fillRect(x, y, 64, 64);
         }
       }
     }
-    ctx.globalAlpha = 0.25;
-    ctx.strokeStyle = '#c1cad6';
-    ctx.lineWidth = 1.5;
+    // Fine woven noise micro-grain
+    ctx.globalAlpha = 0.14;
+    ctx.strokeStyle = palette.carpetLine;
+    ctx.lineWidth = 1.2;
     for (let x = 0; x <= 512; x += 64) {
       ctx.beginPath();
       ctx.moveTo(x, 0);
@@ -122,7 +258,7 @@ function createCarpetFloorTexture(widthM: number, lengthM: number, maxAniso: num
   const tex = new THREE.CanvasTexture(canvas);
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(Math.max(2, Math.round(widthM / 2)), Math.max(2, Math.round(lengthM / 2)));
+  tex.repeat.set(Math.max(2, Math.round(widthM / 1.8)), Math.max(2, Math.round(lengthM / 1.8)));
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = maxAniso;
   return tex;
@@ -141,12 +277,12 @@ function createMeetingScreenTexture(
   const ctx = canvas.getContext('2d');
   if (ctx) {
     const grad = ctx.createLinearGradient(0, 0, 1024, 576);
-    grad.addColorStop(0, '#0f1b33');
-    grad.addColorStop(1, '#1a2b4c');
+    grad.addColorStop(0, '#0d1930');
+    grad.addColorStop(1, '#1a2d50');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 1024, 576);
 
-    // Header chrome
+    // Top UC bar chrome
     ctx.fillStyle = 'rgba(255,255,255,0.08)';
     ctx.fillRect(0, 0, 1024, 48);
     ctx.fillStyle = '#00b4d8';
@@ -156,16 +292,15 @@ function createMeetingScreenTexture(
     ctx.fillText(mode === 'smd' ? 'AV LIVE · SEAMLESS SMD LED STAGE' : `AV LIVE · ${endpointLabel}`, 58, 31);
 
     if (mode === 'content') {
-      // Presentation Slide Chart layout
       ctx.fillStyle = '#f8fafc';
       ctx.fillRect(48, 82, 928, 444);
       ctx.fillStyle = '#1a2b4c';
       ctx.font = 'bold 28px sans-serif';
-      ctx.fillText('Q3 Regional Operations & Enterprise Expansion', 86, 140);
+      ctx.fillText('Pakistan Enterprise AV Deployment · Islamabad & Lahore', 86, 138);
       ctx.fillStyle = '#00b4d8';
-      ctx.fillRect(86, 160, 180, 6);
+      ctx.fillRect(86, 156, 210, 6);
 
-      const bars = [180, 240, 210, 290, 340, 310];
+      const bars = [175, 235, 205, 290, 345, 315];
       bars.forEach((h, i) => {
         ctx.fillStyle = i % 2 === 0 ? '#1a2b4c' : '#00b4d8';
         ctx.fillRect(100 + i * 115, 480 - h, 72, h);
@@ -173,14 +308,13 @@ function createMeetingScreenTexture(
 
       ctx.fillStyle = '#64748b';
       ctx.font = '18px sans-serif';
-      ctx.fillText('Lahore HQ · Karachi Clifton · Islamabad Blue Area', 86, 510);
+      ctx.fillText('Lahore HQ · Islamabad Blue Area · Karachi Clifton', 86, 510);
     } else {
-      // Multi-participant video grid (4 tiles)
       const tiles = [
-        { x: 40, y: 76, w: 460, h: 224, name: 'Islamabad Executive Hub', bg: '#1e3a5f', accent: '#00b4d8' },
-        { x: 524, y: 76, w: 460, h: 224, name: 'Karachi Regional Office', bg: '#203654', accent: '#10b981' },
-        { x: 40, y: 318, w: 460, h: 214, name: 'Dubai Partner Desk', bg: '#243b59', accent: '#38bdf8' },
-        { x: 524, y: 318, w: 460, h: 214, name: 'Active Speaker Framing', bg: '#162944', accent: '#f59e0b' },
+        { x: 40, y: 76, w: 460, h: 224, name: 'Islamabad Blue Area Hub', bg: '#1e3a5f', accent: '#00b4d8' },
+        { x: 524, y: 76, w: 460, h: 224, name: 'Lahore Gulberg Boardroom', bg: '#203654', accent: '#10b981' },
+        { x: 40, y: 318, w: 460, h: 214, name: 'Karachi Clifton HQ', bg: '#243b59', accent: '#38bdf8' },
+        { x: 524, y: 318, w: 460, h: 214, name: 'DirectorAI Active Speaker', bg: '#162944', accent: '#f59e0b' },
       ];
       tiles.forEach((t, idx) => {
         ctx.fillStyle = t.bg;
@@ -189,7 +323,6 @@ function createMeetingScreenTexture(
         ctx.lineWidth = idx === 3 ? 4 : 2;
         ctx.strokeRect(t.x, t.y, t.w, t.h);
 
-        // Abstract participant silhouette
         ctx.fillStyle = 'rgba(255,255,255,0.16)';
         ctx.beginPath();
         ctx.arc(t.x + t.w / 2, t.y + t.h * 0.42, 34, 0, Math.PI * 2);
@@ -198,9 +331,8 @@ function createMeetingScreenTexture(
         ctx.ellipse(t.x + t.w / 2, t.y + t.h * 0.85, 62, 46, 0, Math.PI, 0);
         ctx.fill();
 
-        // Nameplate
-        ctx.fillStyle = 'rgba(0,0,0,0.55)';
-        ctx.fillRect(t.x + 12, t.y + t.h - 38, 250, 26);
+        ctx.fillStyle = 'rgba(0,0,0,0.58)';
+        ctx.fillRect(t.x + 12, t.y + t.h - 38, 260, 26);
         ctx.fillStyle = t.accent;
         ctx.fillRect(t.x + 12, t.y + t.h - 38, 5, 26);
         ctx.fillStyle = '#ffffff';
@@ -210,8 +342,7 @@ function createMeetingScreenTexture(
     }
 
     if (mode === 'smd' && smdCols && smdRows) {
-      // Subtle 500x500mm cabinet grid lines over SMD wall
-      ctx.strokeStyle = 'rgba(0, 180, 216, 0.25)';
+      ctx.strokeStyle = 'rgba(0, 180, 216, 0.28)';
       ctx.lineWidth = 1.5;
       for (let c = 1; c < smdCols; c++) {
         const x = (c / smdCols) * 1024;
@@ -262,7 +393,6 @@ function buildTableGeometry(shapeType: RoomDesignerState['tableShape'], widthM: 
     shape.lineTo(-hw, hl);
     shape.closePath();
   } else {
-    // Rounded rectangle
     const r = Math.min(0.14, hw * 0.2, hl * 0.2);
     shape.moveTo(-hw + r, -hl);
     shape.lineTo(hw - r, -hl);
@@ -276,7 +406,7 @@ function buildTableGeometry(shapeType: RoomDesignerState['tableShape'], widthM: 
   }
 
   const extrude = new THREE.ExtrudeGeometry(shape, {
-    depth: 0.045,
+    depth: 0.044,
     bevelEnabled: true,
     bevelThickness: 0.012,
     bevelSize: 0.012,
@@ -289,19 +419,21 @@ function buildTableGeometry(shapeType: RoomDesignerState['tableShape'], widthM: 
 
 function buildErgonomicChair(
   seatMat: THREE.Material,
+  meshBackMat: THREE.Material,
   frameMat: THREE.Material,
+  chromeMat: THREE.Material,
   statusColorHex?: number
 ): THREE.Group {
   const chair = new THREE.Group();
 
   // Optional status ring grounded slightly above floor
   if (statusColorHex !== undefined) {
-    const ringGeo = new THREE.RingGeometry(0.27, 0.33, 28);
+    const ringGeo = new THREE.RingGeometry(0.28, 0.34, 28);
     ringGeo.rotateX(-Math.PI / 2);
     const ringMat = new THREE.MeshBasicMaterial({
       color: statusColorHex,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.78,
       side: THREE.DoubleSide,
       depthWrite: false,
     });
@@ -310,61 +442,183 @@ function buildErgonomicChair(
     chair.add(ring);
   }
 
-  // 5-star base hub & legs
-  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.06, 12), frameMat);
-  hub.position.y = 0.06;
+  // 5-star polished aluminum base hub, legs & twin-wheel casters
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.044, 0.058, 12), chromeMat);
+  hub.position.y = 0.068;
   chair.add(hub);
 
   for (let i = 0; i < 5; i++) {
     const a = (i / 5) * Math.PI * 2;
-    const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.024, 0.25), frameMat);
-    spoke.position.set(Math.sin(a) * 0.125, 0.045, Math.cos(a) * 0.125);
+    const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.02, 0.25), chromeMat);
+    spoke.position.set(Math.sin(a) * 0.125, 0.052, Math.cos(a) * 0.125);
     spoke.rotation.y = a;
     chair.add(spoke);
+
+    const caster = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.024, 10), frameMat);
+    caster.rotation.z = Math.PI / 2;
+    caster.position.set(Math.sin(a) * 0.24, 0.024, Math.cos(a) * 0.24);
+    chair.add(caster);
   }
 
-  // Pneumatic column
-  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.028, 0.36, 12), frameMat);
+  // Pneumatic column + tilt mechanism
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.028, 0.35, 12), frameMat);
   stem.position.y = 0.26;
   chair.add(stem);
 
-  // Seat cushion
-  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.075, 0.45), seatMat);
+  // Sculpted seat cushion
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.47, 0.072, 0.45), seatMat);
   seat.position.set(0, 0.46, 0);
   seat.castShadow = true;
   seat.receiveShadow = true;
   chair.add(seat);
 
-  // Backrest spine + contoured back
-  const spine = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.48, 0.035), frameMat);
-  spine.position.set(0, 0.69, -0.22);
-  spine.rotation.x = -0.12;
+  // Ergonomic lumbar spine + contoured frame + mesh backrest
+  const spine = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.49, 0.034), chromeMat);
+  spine.position.set(0, 0.70, -0.225);
+  spine.rotation.x = -0.11;
   chair.add(spine);
 
-  const backrest = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.44, 0.055), seatMat);
-  backrest.position.set(0, 0.78, -0.2);
-  backrest.rotation.x = -0.1;
-  backrest.castShadow = true;
-  chair.add(backrest);
+  const backrestFrame = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.48, 0.042), frameMat);
+  backrestFrame.position.set(0, 0.79, -0.205);
+  backrestFrame.rotation.x = -0.1;
+  backrestFrame.castShadow = true;
+  chair.add(backrestFrame);
 
-  // Armrests
-  [-0.25, 0.25].forEach((ax) => {
-    const armPost = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.19, 0.035), frameMat);
+  const backrestMesh = new THREE.Mesh(new THREE.BoxGeometry(0.39, 0.42, 0.048), meshBackMat);
+  backrestMesh.position.set(0, 0.79, -0.203);
+  backrestMesh.rotation.x = -0.1;
+  chair.add(backrestMesh);
+
+  // Subtle executive headrest bar
+  const headrest = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.095, 0.045), seatMat);
+  headrest.position.set(0, 1.075, -0.228);
+  headrest.rotation.x = -0.06;
+  chair.add(headrest);
+
+  // T-armrests
+  [-0.255, 0.255].forEach((ax) => {
+    const armPost = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.19, 0.034), chromeMat);
     armPost.position.set(ax, 0.56, -0.04);
     chair.add(armPost);
-    const armPad = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.025, 0.26), frameMat);
-    armPad.position.set(ax, 0.65, 0.02);
+    const armPad = new THREE.Mesh(new THREE.BoxGeometry(0.056, 0.024, 0.27), frameMat);
+    armPad.position.set(ax, 0.655, 0.02);
     chair.add(armPad);
   });
 
   return chair;
 }
 
+/**
+ * Builds a true 3D volumetric camera optical frustum (4 triangular/trapezoidal optical planes + wireframe rays)
+ * originating from the exact mounted camera lens and respecting horizontal FOV, vertical FOV, and pitch tilt.
+ */
+function build3DOpticalFrustum(
+  originX: number,
+  originY: number,
+  originZ: number,
+  hfovDeg: number,
+  vfovDeg: number,
+  tiltDeg: number,
+  reachM: number,
+  roomHalfWidth: number,
+  roomHeight: number,
+  fillColorHex: number,
+  edgeColorHex: number,
+  fillOpacity: number,
+  edgeOpacity: number
+): THREE.Group {
+  const group = new THREE.Group();
+  const halfH = THREE.MathUtils.degToRad(hfovDeg / 2);
+  const halfV = THREE.MathUtils.degToRad(vfovDeg / 2);
+  const tiltRad = THREE.MathUtils.degToRad(tiltDeg);
+
+  const farZ = originZ + reachM;
+  const farHalfW = Math.min(roomHalfWidth + 0.15, Math.tan(halfH) * reachM);
+  const farCenterY = originY + Math.tan(tiltRad) * reachM;
+  const farHalfH = Math.tan(halfV) * reachM;
+
+  const topY = Math.min(roomHeight - 0.05, farCenterY + farHalfH);
+  const botY = Math.max(0.03, farCenterY - farHalfH);
+
+  const apex = new THREE.Vector3(originX, originY, originZ);
+  const tl = new THREE.Vector3(-farHalfW, topY, farZ);
+  const tr = new THREE.Vector3(farHalfW, topY, farZ);
+  const br = new THREE.Vector3(farHalfW, botY, farZ);
+  const bl = new THREE.Vector3(-farHalfW, botY, farZ);
+
+  // 4 side planes + far viewing plane
+  const positions = new Float32Array([
+    // Left plane
+    apex.x, apex.y, apex.z, bl.x, bl.y, bl.z, tl.x, tl.y, tl.z,
+    // Right plane
+    apex.x, apex.y, apex.z, tr.x, tr.y, tr.z, br.x, br.y, br.z,
+    // Top plane
+    apex.x, apex.y, apex.z, tl.x, tl.y, tl.z, tr.x, tr.y, tr.z,
+    // Bottom plane
+    apex.x, apex.y, apex.z, br.x, br.y, br.z, bl.x, bl.y, bl.z,
+  ]);
+  const frustumGeo = new THREE.BufferGeometry();
+  frustumGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  frustumGeo.computeVertexNormals();
+
+  const frustumMat = new THREE.MeshBasicMaterial({
+    color: fillColorHex,
+    transparent: true,
+    opacity: fillOpacity,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+  group.add(new THREE.Mesh(frustumGeo, frustumMat));
+
+  // Crisp optical ray wireframe edges
+  const rayPts = [
+    apex, tl,
+    apex, tr,
+    apex, br,
+    apex, bl,
+    tl, tr,
+    tr, br,
+    br, bl,
+    bl, tl,
+  ];
+  const rayGeo = new THREE.BufferGeometry().setFromPoints(rayPts);
+  const rayMat = new THREE.LineBasicMaterial({
+    color: edgeColorHex,
+    transparent: true,
+    opacity: edgeOpacity,
+  });
+  group.add(new THREE.LineSegments(rayGeo, rayMat));
+
+  // Subtle floor projection wedge so seated coverage is instantly legible from isometric & top views
+  const floorShape = new THREE.Shape();
+  floorShape.moveTo(0, 0);
+  floorShape.lineTo(-farHalfW, reachM);
+  floorShape.lineTo(farHalfW, reachM);
+  floorShape.closePath();
+  const floorGeo = new THREE.ShapeGeometry(floorShape);
+  floorGeo.rotateX(Math.PI / 2);
+  const floorMesh = new THREE.Mesh(
+    floorGeo,
+    new THREE.MeshBasicMaterial({
+      color: fillColorHex,
+      transparent: true,
+      opacity: fillOpacity * 1.15,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    })
+  );
+  floorMesh.position.set(originX, 0.022, originZ);
+  group.add(floorMesh);
+
+  return group;
+}
+
 function getCameraPresetVectors(
   preset: CameraPresetKey,
   state: RoomDesignerState,
   report: RoomEngineeringReport
-): { pos: [number, number, number]; target: [number, number, number] } {
+): { pos: [number, number, number]; target: [number, number, number]; fov: number } {
+  const endpoint = ROOM_ENDPOINTS.find((e) => e.slug === state.endpointSlug) || ROOM_ENDPOINTS[3];
   const halfLen = state.roomLengthM / 2;
   const centerZ = state.tableOffsetFromWallM + state.tableLengthM * 0.42;
 
@@ -373,18 +627,25 @@ function getCameraPresetVectors(
       return {
         pos: [0, Math.max(8.5, state.roomLengthM * 1.15), centerZ + 0.05],
         target: [0, 0.2, centerZ],
+        fov: 45,
       };
-    case 'front':
-      // Camera lens perspective looking down the conference table!
+    case 'front': {
+      // True-Lens Camera POV matched to the selected hardware's real vertical FOV & mounting height!
+      const trueVfov = Math.max(38, Math.min(72, endpoint.vfovDeg));
+      const lookZ = state.tableOffsetFromWallM + state.tableLengthM * 0.72;
+      const tiltRad = THREE.MathUtils.degToRad(report.cameraTiltDeg);
+      const lookY = Math.max(0.75, report.cameraMountY + Math.tan(tiltRad) * Math.max(1.5, lookZ - 0.22));
       return {
-        pos: [0, 1.48, 0.24],
-        target: [0, 0.92, state.tableOffsetFromWallM + state.tableLengthM * 0.78],
+        pos: [0, report.cameraMountY, 0.24],
+        target: [0, lookY, lookZ],
+        fov: trueVfov,
       };
+    }
     case 'seat':
-      // Far end executive seat sightline toward front display wall
       return {
-        pos: [0, 1.24, Math.min(state.roomLengthM - 0.35, state.tableOffsetFromWallM + state.tableLengthM + 0.45)],
+        pos: [0, 1.22, Math.min(state.roomLengthM - 0.35, state.tableOffsetFromWallM + state.tableLengthM + 0.45)],
         target: [0, report.displayCenterY, 0.1],
+        fov: 48,
       };
     case 'iso':
     default:
@@ -395,12 +656,16 @@ function getCameraPresetVectors(
           state.roomLengthM * 0.92 + 1.8,
         ],
         target: [0, 0.95, halfLen * 0.85],
+        fov: 45,
       };
   }
 }
 
 export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, ConferenceRoom3DCanvasProps>(
-  function ConferenceRoom3DCanvas({ state, report, overlays, cameraPreset, presetNonce, onWebglFallback }, ref) {
+  function ConferenceRoom3DCanvas(
+    { state, report, overlays, theme, cameraPreset, presetNonce, onWebglFallback },
+    ref
+  ) {
     const mountRef = useRef<HTMLDivElement | null>(null);
     const [webglUnavailable, setWebglUnavailable] = useState(false);
 
@@ -409,6 +674,10 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
       scene: THREE.Scene;
       camera: THREE.PerspectiveCamera;
       controls: OrbitControls;
+      hemiLight: THREE.HemisphereLight;
+      keyLight: THREE.DirectionalLight;
+      fillLight: THREE.DirectionalLight;
+      rimLight: THREE.DirectionalLight;
       dynamicRoot: THREE.Group;
       maxAniso: number;
       isSoftwareGl: boolean;
@@ -425,9 +694,10 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
       setCameraPreset: (preset: CameraPresetKey) => {
         const ctx = sceneCtxRef.current;
         if (!ctx) return;
-        const { pos, target } = getCameraPresetVectors(preset, stateRef.current, reportRef.current);
+        const { pos, target, fov } = getCameraPresetVectors(preset, stateRef.current, reportRef.current);
         _targetPos.set(pos[0], pos[1], pos[2]);
         _targetLook.set(target[0], target[1], target[2]);
+        _targetFov = fov;
         ctx.transitionActive = true;
         ctx.requestRender();
       },
@@ -462,9 +732,11 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
         return;
       }
 
+      const initTheme = THEME_PALETTES[theme];
+
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.08;
+      renderer.toneMappingExposure = initTheme.exposure;
       renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
       renderer.shadowMap.enabled = !isSoftwareGl;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -477,57 +749,66 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
       container.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0xf1f5f9);
-      scene.fog = new THREE.Fog(0xf1f5f9, 18, 42);
+      scene.background = new THREE.Color(initTheme.bgHex);
+      scene.fog = new THREE.Fog(initTheme.bgHex, initTheme.fogNear, initTheme.fogFar);
 
+      // PMREM RoomEnvironment on all devices so metals, anodized hardware, and glass read accurately
       const pmrem = new THREE.PMREMGenerator(renderer);
       const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
       scene.environment = envTex;
       pmrem.dispose();
 
+      const initVec = getCameraPresetVectors(cameraPreset, stateRef.current, reportRef.current);
       const camera = new THREE.PerspectiveCamera(
-        45,
+        initVec.fov,
         (container.clientWidth || 800) / Math.max(container.clientHeight || 560, 1),
         0.1,
         120
       );
-
-      const initVec = getCameraPresetVectors(cameraPreset, stateRef.current, reportRef.current);
       camera.position.set(...initVec.pos);
+      _targetFov = initVec.fov;
 
       const controls = new OrbitControls(camera, renderer.domElement);
       controls.target.set(...initVec.target);
       controls.enableDamping = !isSoftwareGl;
       controls.dampingFactor = 0.07;
       controls.maxPolarAngle = Math.PI / 2 - 0.02;
-      controls.minDistance = 1.4;
-      controls.maxDistance = 26;
+      controls.minDistance = 1.2;
+      controls.maxDistance = 28;
       controls.update();
 
-      // Architectural 3-point lighting rig
-      const hemi = new THREE.HemisphereLight(0xf8fafc, 0xcbd5e1, 0.85);
-      hemi.position.set(0, 12, 0);
-      scene.add(hemi);
+      // Architectural 4-light rig (Hemisphere + Shadow Key + Cool Fill + Accent Rim)
+      const hemiLight = new THREE.HemisphereLight(
+        initTheme.hemiSky,
+        initTheme.hemiGround,
+        initTheme.hemiIntensity
+      );
+      hemiLight.position.set(0, 12, 0);
+      scene.add(hemiLight);
 
-      const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.45);
-      keyLight.position.set(6.5, 9.5, 7.5);
+      const keyLight = new THREE.DirectionalLight(initTheme.keyColor, initTheme.keyIntensity);
+      keyLight.position.set(...initTheme.keyPos);
       if (!isSoftwareGl) {
         keyLight.castShadow = true;
         keyLight.shadow.mapSize.set(1024, 1024);
         keyLight.shadow.camera.near = 1;
-        keyLight.shadow.camera.far = 32;
-        keyLight.shadow.camera.left = -10;
-        keyLight.shadow.camera.right = 10;
-        keyLight.shadow.camera.top = 10;
-        keyLight.shadow.camera.bottom = -10;
+        keyLight.shadow.camera.far = 34;
+        keyLight.shadow.camera.left = -11;
+        keyLight.shadow.camera.right = 11;
+        keyLight.shadow.camera.top = 11;
+        keyLight.shadow.camera.bottom = -11;
         keyLight.shadow.bias = -0.0005;
         keyLight.shadow.normalBias = 0.02;
       }
       scene.add(keyLight);
 
-      const fillLight = new THREE.DirectionalLight(0xe0f2fe, 0.55);
-      fillLight.position.set(-6, 5, 4);
+      const fillLight = new THREE.DirectionalLight(initTheme.fillColor, initTheme.fillIntensity);
+      fillLight.position.set(-6.5, 5.2, 4.5);
       scene.add(fillLight);
+
+      const rimLight = new THREE.DirectionalLight(initTheme.rimColor, initTheme.rimIntensity);
+      rimLight.position.set(0, 4.5, -5.0);
+      scene.add(rimLight);
 
       const dynamicRoot = new THREE.Group();
       scene.add(dynamicRoot);
@@ -589,12 +870,20 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
             controls.target.y = THREE.MathUtils.damp(controls.target.y, _targetLook.y, lambda, delta);
             controls.target.z = THREE.MathUtils.damp(controls.target.z, _targetLook.z, lambda, delta);
 
+            if (Math.abs(camera.fov - _targetFov) > 0.1) {
+              camera.fov = THREE.MathUtils.damp(camera.fov, _targetFov, lambda, delta);
+              camera.updateProjectionMatrix();
+            }
+
             if (
               camera.position.distanceTo(_targetPos) < 0.02 &&
-              controls.target.distanceTo(_targetLook) < 0.02
+              controls.target.distanceTo(_targetLook) < 0.02 &&
+              Math.abs(camera.fov - _targetFov) <= 0.15
             ) {
               camera.position.copy(_targetPos);
               controls.target.copy(_targetLook);
+              camera.fov = _targetFov;
+              camera.updateProjectionMatrix();
               ctx.transitionActive = false;
             } else {
               stillAnimating = true;
@@ -650,6 +939,10 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
         scene,
         camera,
         controls,
+        hemiLight,
+        keyLight,
+        fillLight,
+        rimLight,
         dynamicRoot,
         maxAniso,
         isSoftwareGl,
@@ -673,26 +966,48 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
       };
     }, []);
 
-    // Trigger smooth camera transition on preset change
+    // Live Theme Lighting & Atmosphere Transition
     useEffect(() => {
       const ctx = sceneCtxRef.current;
       if (!ctx) return;
-      const { pos, target } = getCameraPresetVectors(cameraPreset, state, report);
+      const p = THEME_PALETTES[theme];
+      ctx.renderer.toneMappingExposure = p.exposure;
+      ctx.scene.background = new THREE.Color(p.bgHex);
+      ctx.scene.fog = new THREE.Fog(p.bgHex, p.fogNear, p.fogFar);
+      ctx.hemiLight.color.setHex(p.hemiSky);
+      ctx.hemiLight.groundColor.setHex(p.hemiGround);
+      ctx.hemiLight.intensity = p.hemiIntensity;
+      ctx.keyLight.color.setHex(p.keyColor);
+      ctx.keyLight.intensity = p.keyIntensity;
+      ctx.keyLight.position.set(...p.keyPos);
+      ctx.fillLight.color.setHex(p.fillColor);
+      ctx.fillLight.intensity = p.fillIntensity;
+      ctx.rimLight.color.setHex(p.rimColor);
+      ctx.rimLight.intensity = p.rimIntensity;
+      ctx.requestRender();
+    }, [theme]);
+
+    // Trigger smooth camera transition on preset change or endpoint change while in Camera POV
+    useEffect(() => {
+      const ctx = sceneCtxRef.current;
+      if (!ctx) return;
+      const { pos, target, fov } = getCameraPresetVectors(cameraPreset, state, report);
       _targetPos.set(pos[0], pos[1], pos[2]);
       _targetLook.set(target[0], target[1], target[2]);
+      _targetFov = fov;
       ctx.transitionActive = true;
       ctx.requestRender();
-    }, [cameraPreset, presetNonce]);
+    }, [cameraPreset, presetNonce, state.endpointSlug]);
 
-    // Rebuild procedural conference room geometry whenever configuration/overlays change
+    // Rebuild procedural conference room geometry whenever configuration, theme, camera preset, or overlays change
     useEffect(() => {
       const ctx = sceneCtxRef.current;
       if (!ctx) return;
       const { dynamicRoot, maxAniso, isSoftwareGl, requestRender } = ctx;
 
-      // Dispose previous geometries, materials & textures
+      // Strictly dispose previous geometries, materials & textures
       dynamicRoot.traverse((obj) => {
-        if ((obj as THREE.Mesh).isMesh || (obj as THREE.Line).isLine) {
+        if ((obj as THREE.Mesh).isMesh || (obj as THREE.Line).isLine || (obj as THREE.LineSegments).isLineSegments) {
           const mesh = obj as THREE.Mesh;
           mesh.geometry?.dispose();
           const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
@@ -700,21 +1015,23 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
             if (!m) return;
             const std = m as THREE.MeshStandardMaterial;
             std.map?.dispose();
+            std.bumpMap?.dispose();
+            std.roughnessMap?.dispose();
             m.dispose();
           });
         }
       });
       dynamicRoot.clear();
 
-      const endpoint =
-        ROOM_ENDPOINTS.find((e) => e.slug === state.endpointSlug) || ROOM_ENDPOINTS[3];
+      const palette = THEME_PALETTES[theme];
+      const endpoint = ROOM_ENDPOINTS.find((e) => e.slug === state.endpointSlug) || ROOM_ENDPOINTS[3];
       const W = state.roomWidthM;
       const L = state.roomLengthM;
       const H = state.ceilingHeightM;
       const hw = W / 2;
 
-      // 1. Floor Carpet & Grounding Grid
-      const carpetTex = createCarpetFloorTexture(W, L, maxAniso);
+      // 1. Floor Carpet & Architectural Plinth
+      const carpetTex = createCarpetFloorTexture(W, L, palette, maxAniso);
       const floorMat = new THREE.MeshStandardMaterial({
         map: carpetTex,
         roughness: 0.9,
@@ -725,23 +1042,28 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
       floorMesh.receiveShadow = true;
       dynamicRoot.add(floorMesh);
 
-      // Subtle architectural outer plinth
-      const plinthMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.7, metalness: 0.1 });
-      const plinth = new THREE.Mesh(new THREE.BoxGeometry(W + 0.45, 0.06, L + 0.45), plinthMat);
+      const plinthMat = new THREE.MeshStandardMaterial({ color: palette.plinthHex, roughness: 0.72, metalness: 0.1 });
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(W + 0.46, 0.06, L + 0.46), plinthMat);
       plinth.position.set(0, -0.09, L / 2);
       dynamicRoot.add(plinth);
 
-      // 2. Architectural Walls (Front Wall Z=0, Left Wall X=-hw, Right Wall X=+hw glazed cutaway)
-      const frontWallColor = state.wallStyle === 'slatted-wood' ? 0x1e293b : 0xe2e8f0;
+      // 2. Architectural Walls + Baseboard Skirting
+      const frontWallColor =
+        state.wallStyle === 'slatted-wood' ? palette.frontWallSlatBackHex : palette.frontWallHex;
       const wallMat = new THREE.MeshStandardMaterial({
         color: frontWallColor,
         roughness: 0.78,
         metalness: 0.04,
       });
       const sideWallMat = new THREE.MeshStandardMaterial({
-        color: 0xf8fafc,
+        color: palette.sideWallHex,
         roughness: 0.82,
         metalness: 0.02,
+      });
+      const skirtingMat = new THREE.MeshStandardMaterial({
+        color: theme === 'broadcast' ? 0x0b1120 : 0x334155,
+        roughness: 0.42,
+        metalness: 0.35,
       });
 
       const frontWall = new THREE.Mesh(new THREE.BoxGeometry(W + 0.24, H, 0.14), wallMat);
@@ -749,15 +1071,19 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
       frontWall.receiveShadow = true;
       dynamicRoot.add(frontWall);
 
-      // Architectural Acoustic Wood Slats on front wall when selected
+      // Architectural Acoustic Wood Slats on front wall
       if (state.wallStyle === 'slatted-wood') {
-        const slatMat = new THREE.MeshStandardMaterial({ color: 0xb0895c, roughness: 0.55, metalness: 0.05 });
-        const slatCount = Math.min(28, Math.floor(W / 0.22));
-        const slatGeo = new THREE.BoxGeometry(0.035, H - 0.12, 0.025);
+        const slatMat = new THREE.MeshStandardMaterial({
+          color: palette.slatWoodHex,
+          roughness: 0.52,
+          metalness: 0.05,
+        });
+        const slatCount = Math.min(34, Math.floor(W / 0.18));
+        const slatGeo = new THREE.BoxGeometry(0.032, H - 0.12, 0.026);
         const instSlats = new THREE.InstancedMesh(slatGeo, slatMat, slatCount);
         const dummy = new THREE.Object3D();
         for (let i = 0; i < slatCount; i++) {
-          const sx = -hw + 0.18 + (i / Math.max(slatCount - 1, 1)) * (W - 0.36);
+          const sx = -hw + 0.16 + (i / Math.max(slatCount - 1, 1)) * (W - 0.32);
           dummy.position.set(sx, H / 2, 0.014);
           dummy.updateMatrix();
           instSlats.setMatrixAt(i, dummy.matrix);
@@ -766,66 +1092,130 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
         dynamicRoot.add(instSlats);
       }
 
-      // Left structural wall (solid acoustic side)
+      // Left structural wall + baseboard skirting
       const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.12, H, L), sideWallMat);
       leftWall.position.set(-hw - 0.06, H / 2, L / 2);
       leftWall.receiveShadow = true;
       dynamicRoot.add(leftWall);
 
-      // Left acoustic panels if enabled
+      const leftSkirt = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.1, L), skirtingMat);
+      leftSkirt.position.set(-hw + 0.012, 0.05, L / 2);
+      const frontSkirt = new THREE.Mesh(new THREE.BoxGeometry(W, 0.1, 0.025), skirtingMat);
+      frontSkirt.position.set(0, 0.05, 0.012);
+      dynamicRoot.add(leftSkirt, frontSkirt);
+
+      // NRC 0.85 Acoustic Wall Panels on left wall (framed felt baffles)
       if (state.includeAcousticPanels) {
-        const acousticFeltMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.92, metalness: 0 });
-        const panelCount = Math.min(5, Math.max(2, Math.floor((L - 1.5) / 1.1)));
+        const feltMat = new THREE.MeshStandardMaterial({
+          color: theme === 'broadcast' ? 0x293548 : 0x475569,
+          roughness: 0.94,
+          metalness: 0,
+        });
+        const frameTrimMat = new THREE.MeshStandardMaterial({ color: palette.slatWoodHex, roughness: 0.5, metalness: 0.08 });
+        const panelCount = Math.min(6, Math.max(2, Math.floor((L - 1.6) / 1.05)));
         for (let i = 0; i < panelCount; i++) {
-          const pz = 1.4 + i * 1.15;
-          const panel = new THREE.Mesh(new THREE.BoxGeometry(0.04, 1.35, 0.72), acousticFeltMat);
-          panel.position.set(-hw + 0.02, 1.55, pz);
-          dynamicRoot.add(panel);
+          const pz = 1.2 + i * 1.08;
+          const backing = new THREE.Mesh(new THREE.BoxGeometry(0.036, 1.42, 0.78), frameTrimMat);
+          backing.position.set(-hw + 0.018, 1.56, pz);
+          const felt = new THREE.Mesh(new THREE.BoxGeometry(0.044, 1.32, 0.7), feltMat);
+          felt.position.set(-hw + 0.022, 1.56, pz);
+          dynamicRoot.add(backing, felt);
         }
       }
 
-      // Entrance door on back-left wall for realistic scale
-      const doorFrameMat = new THREE.MeshStandardMaterial({ color: 0x1a2b4c, roughness: 0.45, metalness: 0.3 });
-      const doorLeafMat = new THREE.MeshStandardMaterial({ color: 0xd6b88e, roughness: 0.55, metalness: 0.05 });
+      // Entrance door on back-left wall for realistic human scale
+      const doorFrameMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.45 });
+      const doorLeafMat = new THREE.MeshStandardMaterial({
+        color: theme === 'broadcast' ? 0x3b2c20 : 0xc8a477,
+        roughness: 0.5,
+        metalness: 0.05,
+      });
+      const chromeMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.2, metalness: 0.88 });
       const doorZ = Math.max(1.2, L - 0.85);
-      const doorGroup = new THREE.Group();
-      const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.18, 0.98), doorFrameMat);
-      doorFrame.position.set(-hw + 0.02, 1.09, doorZ);
-      const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.065, 2.1, 0.88), doorLeafMat);
-      doorLeaf.position.set(-hw + 0.025, 1.05, doorZ);
-      doorGroup.add(doorFrame, doorLeaf);
-      dynamicRoot.add(doorGroup);
+      const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(0.055, 2.2, 0.98), doorFrameMat);
+      doorFrame.position.set(-hw + 0.02, 1.1, doorZ);
+      const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.068, 2.12, 0.88), doorLeafMat);
+      doorLeaf.position.set(-hw + 0.026, 1.06, doorZ);
+      const doorHandle = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.02, 0.14), chromeMat);
+      doorHandle.position.set(-hw + 0.075, 1.02, doorZ - 0.32);
+      dynamicRoot.add(doorFrame, doorLeaf, doorHandle);
 
-      // Right glazed glass partition (low wall cutaway + glass mullions so isometric camera never clips)
-      const lowWall = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.42, L), sideWallMat);
-      lowWall.position.set(hw + 0.05, 0.21, L / 2);
+      // Right glazed architectural glass partition + frosted executive privacy band + top transom
+      const lowWall = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.36, L), sideWallMat);
+      lowWall.position.set(hw + 0.05, 0.18, L / 2);
       dynamicRoot.add(lowWall);
 
+      const glassH = Math.min(H - 0.36, 2.3);
       const glassMat = new THREE.MeshPhysicalMaterial({
-        color: 0xdbeafe,
-        roughness: 0.08,
+        color: palette.glassTint,
+        roughness: 0.06,
         metalness: 0.05,
         transparent: true,
-        opacity: isSoftwareGl ? 0.28 : 0.22,
+        opacity: isSoftwareGl ? palette.glassOpacity + 0.06 : palette.glassOpacity,
         depthWrite: false,
       });
-      const glassPane = new THREE.Mesh(new THREE.BoxGeometry(0.03, Math.min(H - 0.42, 2.15), L - 0.2), glassMat);
-      glassPane.position.set(hw + 0.05, 0.42 + Math.min(H - 0.42, 2.15) / 2, L / 2);
+      const glassPane = new THREE.Mesh(new THREE.BoxGeometry(0.028, glassH, L - 0.16), glassMat);
+      glassPane.position.set(hw + 0.05, 0.36 + glassH / 2, L / 2);
       dynamicRoot.add(glassPane);
+
+      // Subtle frosted privacy band across mid-height of glass partition
+      const frostMat = new THREE.MeshBasicMaterial({
+        color: theme === 'broadcast' ? 0x64748b : 0xffffff,
+        transparent: true,
+        opacity: theme === 'broadcast' ? 0.1 : 0.24,
+        depthWrite: false,
+      });
+      const frostBand = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.56, L - 0.24), frostMat);
+      frostBand.position.set(hw + 0.05, 1.24, L / 2);
+      dynamicRoot.add(frostBand);
+
+      // Mullions + top aluminum transom beam
+      const topTransom = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.06, L), doorFrameMat);
+      topTransom.position.set(hw + 0.05, 0.36 + glassH, L / 2);
+      dynamicRoot.add(topTransom);
 
       const mullionCount = Math.max(3, Math.floor(L / 1.5));
       for (let i = 0; i <= mullionCount; i++) {
         const mz = 0.08 + (i / mullionCount) * (L - 0.16);
-        const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.06, Math.min(H - 0.42, 2.15), 0.05), doorFrameMat);
-        mullion.position.set(hw + 0.05, 0.42 + Math.min(H - 0.42, 2.15) / 2, mz);
+        const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.06, glassH, 0.048), doorFrameMat);
+        mullion.position.set(hw + 0.05, 0.36 + glassH / 2, mz);
         dynamicRoot.add(mullion);
       }
 
+      // 2B. Architectural Ceiling Soffit & Recessed Linear LED Troffers
+      // Auto-rendered in immersive Eye-Level / Camera POV views or when Show Ceiling is toggled on
+      const renderCeiling = overlays.showCeiling || cameraPreset === 'front' || cameraPreset === 'seat';
+      if (renderCeiling) {
+        const ceilMat = new THREE.MeshStandardMaterial({
+          color: palette.ceilingHex,
+          roughness: 0.85,
+          metalness: 0.04,
+        });
+        const ceilSlab = new THREE.Mesh(new THREE.BoxGeometry(W + 0.26, 0.08, L + 0.26), ceilMat);
+        ceilSlab.position.set(0, H + 0.04, L / 2);
+        dynamicRoot.add(ceilSlab);
+
+        // Recessed perimeter cove & twin linear architectural LED fixtures
+        const trofferMat = new THREE.MeshBasicMaterial({ color: palette.trofferGlowHex });
+        const fixtureLen = Math.max(1.8, L - 1.6);
+        [-W * 0.26, W * 0.26].forEach((tx) => {
+          const housing = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.03, fixtureLen), doorFrameMat);
+          housing.position.set(tx, H - 0.015, L / 2);
+          const diffuser = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.012, fixtureLen - 0.06), trofferMat);
+          diffuser.position.set(tx, H - 0.03, L / 2);
+          dynamicRoot.add(housing, diffuser);
+        });
+
+        // Subtle rear wall when viewing from Camera POV so the room feels enclosed
+        if (cameraPreset === 'front') {
+          const backWall = new THREE.Mesh(new THREE.BoxGeometry(W + 0.24, H, 0.12), sideWallMat);
+          backWall.position.set(0, H / 2, L + 0.06);
+          dynamicRoot.add(backWall);
+        }
+      }
+
       // 3. Display Wall (Single / Dual 4K Commercial Display OR 500x500mm SMD LED Video Wall)
-      const bezelMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.32, metalness: 0.65 });
-      const chromeMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.22, metalness: 0.88 });
-      const camLensMat = new THREE.MeshStandardMaterial({ color: 0x020617, roughness: 0.08, metalness: 0.9 });
-      const statusCyanMat = new THREE.MeshBasicMaterial({ color: 0x00b4d8 });
+      const bezelMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.28, metalness: 0.68 });
 
       if (state.displayMode === 'smd-wall') {
         const smdTex = createMeetingScreenTexture(
@@ -836,7 +1226,7 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
           maxAniso
         );
         const smdFrame = new THREE.Mesh(
-          new THREE.BoxGeometry(report.displayWidthM + 0.08, report.displayHeightM + 0.08, 0.09),
+          new THREE.BoxGeometry(report.displayWidthM + 0.09, report.displayHeightM + 0.09, 0.09),
           bezelMat
         );
         smdFrame.position.set(0, report.displayCenterY, 0.055);
@@ -856,20 +1246,20 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
 
         [-1, 1].forEach((side, idx) => {
           const sx = side * (singleW / 2 + 0.03);
-          const casing = new THREE.Mesh(new THREE.BoxGeometry(singleW + 0.04, screenH + 0.04, 0.055), bezelMat);
+          const casing = new THREE.Mesh(new THREE.BoxGeometry(singleW + 0.04, screenH + 0.04, 0.052), bezelMat);
           casing.position.set(sx, report.displayCenterY, 0.05);
           casing.castShadow = true;
           const panel = new THREE.Mesh(
             new THREE.PlaneGeometry(singleW, screenH),
             new THREE.MeshBasicMaterial({ map: idx === 0 ? vidTex : slideTex })
           );
-          panel.position.set(sx, report.displayCenterY, 0.08);
+          panel.position.set(sx, report.displayCenterY, 0.079);
           dynamicRoot.add(casing, panel);
         });
       } else {
         const vidTex = createMeetingScreenTexture('video', endpoint.name, undefined, undefined, maxAniso);
         const casing = new THREE.Mesh(
-          new THREE.BoxGeometry(report.displayWidthM + 0.04, report.displayHeightM + 0.04, 0.055),
+          new THREE.BoxGeometry(report.displayWidthM + 0.045, report.displayHeightM + 0.045, 0.052),
           bezelMat
         );
         casing.position.set(0, report.displayCenterY, 0.05);
@@ -878,54 +1268,67 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
           new THREE.PlaneGeometry(report.displayWidthM, report.displayHeightM),
           new THREE.MeshBasicMaterial({ map: vidTex })
         );
-        panel.position.set(0, report.displayCenterY, 0.08);
+        panel.position.set(0, report.displayCenterY, 0.079);
         dynamicRoot.add(casing, panel);
+
+        // Horion K6A magnetic bottom dual-stylus pen tray
+        if (endpoint.hardwareProfile === 'horion-k6a') {
+          const penTray = new THREE.Mesh(
+            new THREE.BoxGeometry(report.displayWidthM * 0.72, 0.028, 0.065),
+            chromeMat
+          );
+          penTray.position.set(0, report.displayCenterY - report.displayHeightM / 2 - 0.03, 0.088);
+          dynamicRoot.add(penTray);
+          [-0.22, 0.22].forEach((px) => {
+            const stylus = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.14, 10), bezelMat);
+            stylus.rotation.z = Math.PI / 2;
+            stylus.position.set(px, report.displayCenterY - report.displayHeightM / 2 - 0.015, 0.105);
+            dynamicRoot.add(stylus);
+          });
+        }
       }
 
-      // 4. Composite Conferencing Video Bar / Camera System (3-6 part THREE.Group)
-      const camBarGroup = new THREE.Group();
-      const barY = Math.max(0.92, report.displayCenterY - report.displayHeightM / 2 - 0.095);
-      const barWidth = endpoint.formFactor === 'quad-cam-kit' ? 0.96 : endpoint.formFactor === 'dual-lens-bar' ? 0.84 : 0.72;
-      const barBody = new THREE.Mesh(new THREE.BoxGeometry(barWidth, 0.11, 0.1), bezelMat);
-      const barGrille = new THREE.Mesh(
-        new THREE.BoxGeometry(barWidth - 0.06, 0.085, 0.012),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85, metalness: 0.15 })
-      );
-      barGrille.position.z = 0.052;
-      const statusLed = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.008, 0.014), statusCyanMat);
-      statusLed.position.set(0, -0.036, 0.054);
+      // 4. Brand-Accurate Procedural 3D OEM Conferencing Hardware Assembly
+      const { mainAssembly, credenzaCodec } = buildOemEndpoint3D(endpoint, maxAniso);
+      mainAssembly.position.set(0, report.cameraMountY, 0.11);
+      dynamicRoot.add(mainAssembly);
 
-      const lensRing = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.025, 20), chromeMat);
-      lensRing.rotation.x = Math.PI / 2;
-      lensRing.position.set(0, 0.008, 0.056);
-      const lensGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.028, 20), camLensMat);
-      lensGlass.rotation.x = Math.PI / 2;
-      lensGlass.position.set(0, 0.008, 0.057);
+      // Executive Credenza / AV Equipment Cabinet beneath display wall
+      const credenzaMat = new THREE.MeshStandardMaterial({
+        color: palette.credenzaHex,
+        roughness: 0.46,
+        metalness: 0.18,
+      });
+      const credenzaTopMat = new THREE.MeshStandardMaterial({
+        color: theme === 'broadcast' ? 0x1e293b : 0x475569,
+        roughness: 0.34,
+        metalness: 0.25,
+      });
+      const credenzaW = Math.min(W - 0.75, Math.max(1.7, report.displayWidthM * 0.76));
+      const credenzaBody = new THREE.Mesh(new THREE.BoxGeometry(credenzaW, 0.44, 0.36), credenzaMat);
+      credenzaBody.position.set(0, 0.32, 0.2);
+      credenzaBody.castShadow = true;
+      credenzaBody.receiveShadow = true;
+      const credenzaTop = new THREE.Mesh(new THREE.BoxGeometry(credenzaW + 0.03, 0.025, 0.38), credenzaTopMat);
+      credenzaTop.position.set(0, 0.552, 0.2);
+      dynamicRoot.add(credenzaBody, credenzaTop);
 
-      camBarGroup.add(barBody, barGrille, statusLed, lensRing, lensGlass);
-
-      if (endpoint.formFactor === 'dual-lens-bar' || endpoint.formFactor === 'quad-cam-kit') {
-        [-0.085, 0.085].forEach((lx) => {
-          const secLens = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.025, 16), camLensMat);
-          secLens.rotation.x = Math.PI / 2;
-          secLens.position.set(lx, 0.008, 0.056);
-          camBarGroup.add(secLens);
+      // Credenza steel legs + cabinet seam lines
+      [-credenzaW / 2 + 0.12, credenzaW / 2 - 0.12].forEach((lx) => {
+        [0.08, 0.32].forEach((lz) => {
+          const cLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.1, 10), chromeMat);
+          cLeg.position.set(lx, 0.05, lz);
+          dynamicRoot.add(cLeg);
         });
+      });
+
+      // Place separate modular Codec EQ / Codec Plus / Poly G7500 / Group 500 unit neatly on credenza top
+      if (credenzaCodec) {
+        credenzaCodec.position.set(0, 0.59, 0.22);
+        dynamicRoot.add(credenzaCodec);
       }
 
-      camBarGroup.position.set(0, barY, 0.11);
-      dynamicRoot.add(camBarGroup);
-
-      // Credenza / equipment cabinet neatly under the display wall
-      const credenzaMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5, metalness: 0.2 });
-      const credenzaW = Math.min(W - 0.8, Math.max(1.6, report.displayWidthM * 0.72));
-      const credenza = new THREE.Mesh(new THREE.BoxGeometry(credenzaW, 0.56, 0.36), credenzaMat);
-      credenza.position.set(0, 0.28, 0.2);
-      credenza.castShadow = true;
-      credenza.receiveShadow = true;
-      dynamicRoot.add(credenza);
-
-      // 5. Conference Table(s) + Bases + Accessories
+      // 5. Conference Table(s) + Bases + Subtle Executive Boardroom Props
       const finish = FINISH_PALETTE[state.tableFinish];
       const woodTex = createWoodTexture(finish.grainLight, finish.grainDark, maxAniso);
       const tableMat = new THREE.MeshStandardMaterial({
@@ -933,7 +1336,7 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
         roughness: finish.roughness,
         metalness: 0.06,
       });
-      const legSteelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.32, metalness: 0.82 });
+      const legSteelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.3, metalness: 0.84 });
 
       const tStart = state.tableOffsetFromWallM;
       const tMidZ = tStart + state.tableLengthM / 2;
@@ -964,7 +1367,6 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
         tableTop.receiveShadow = true;
         dynamicRoot.add(tableTop);
 
-        // Table pedestals grounded at y=0
         const pedestalPositions: [number, number][] =
           state.tableShape === 'u-shape'
             ? [
@@ -982,61 +1384,68 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
             : [[0, tMidZ]];
 
         pedestalPositions.forEach(([px, pz]) => {
-          const col = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 0.71, 16), legSteelMat);
+          const col = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.125, 0.71, 18), legSteelMat);
           col.position.set(px, 0.355, pz);
           col.castShadow = true;
-          const baseFoot = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.31, 0.03, 20), legSteelMat);
-          baseFoot.position.set(px, 0.015, pz);
+          const baseFoot = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.032, 22), legSteelMat);
+          baseFoot.position.set(px, 0.016, pz);
           dynamicRoot.add(col, baseFoot);
         });
 
-        // Recessed brushed aluminum power/cable grommet
+        // Brushed aluminum power/HDMI tabletop cubby + subtle executive laptop & notepad props
         if (state.tableShape !== 'u-shape') {
-          const grommet = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.012, 0.45), chromeMat);
-          grommet.position.set(0, 0.77, tMidZ);
-          dynamicRoot.add(grommet);
+          const cubby = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.012, 0.44), chromeMat);
+          cubby.position.set(0, 0.768, tMidZ);
+          dynamicRoot.add(cubby);
+
+          if (state.tableLengthM >= 2.0 && state.tableWidthM >= 1.1) {
+            const laptopMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.25, metalness: 0.85 });
+            const padMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.75, metalness: 0.08 });
+            const laptop = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.012, 0.31), laptopMat);
+            laptop.position.set(-state.tableWidthM * 0.3, 0.774, tStart + state.tableLengthM * 0.34);
+            laptop.rotation.y = 0.08;
+            const notepad = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.008, 0.25), padMat);
+            notepad.position.set(state.tableWidthM * 0.3, 0.772, tStart + state.tableLengthM * 0.66);
+            notepad.rotation.y = -0.1;
+            dynamicRoot.add(laptop, notepad);
+          }
         }
       }
 
-      // Touch Controller Console (Poly TC10 / Cisco Navigator / Tap)
+      // Brand-Accurate Tabletop Touch Controller (Poly TC10 / Cisco Room Navigator / Logitech Tap IP)
       if (state.includeTouchController || endpoint.includesTouchController) {
-        const tcGroup = new THREE.Group();
-        const tcBase = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.025, 0.16), bezelMat);
-        const tcScreen = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.012, 0.13), bezelMat);
-        tcScreen.position.set(0, 0.04, 0);
-        tcScreen.rotation.x = 0.45;
-        const tcGlow = new THREE.Mesh(new THREE.PlaneGeometry(0.19, 0.11), statusCyanMat);
-        tcGlow.position.set(0, 0.047, 0.002);
-        tcGlow.rotation.x = -Math.PI / 2 + 0.45;
-        tcGroup.add(tcBase, tcScreen, tcGlow);
-        const tcZ = state.tableShape === 'u-shape' ? tStart + state.tableLengthM - 0.45 : tStart + 0.55;
-        tcGroup.position.set(0.18, 0.77, tcZ);
+        const ctrlProfile = endpoint.controllerProfile === 'none' ? 'poly-tc10' : endpoint.controllerProfile;
+        const tcGroup = buildOemTouchController3D(ctrlProfile, maxAniso);
+        const tcZ = state.tableShape === 'u-shape' ? tStart + state.tableLengthM - 0.45 : tStart + 0.52;
+        tcGroup.position.set(0.22, 0.765, tcZ);
         dynamicRoot.add(tcGroup);
       }
 
-      // Placed Expansion Table Mics & Ceiling Mic Array
+      // Brand-Accurate Expansion Table Mics & Dante Ceiling Beamforming Tile
       report.micNodes.forEach((mn) => {
         if (mn.type === 'table-pod') {
-          const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.075, 0.026, 20), bezelMat);
-          pod.position.set(mn.x, 0.785, mn.z);
-          const podRing = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.004, 8, 24), statusCyanMat);
-          podRing.rotation.x = Math.PI / 2;
-          podRing.position.set(mn.x, 0.799, mn.z);
-          dynamicRoot.add(pod, podRing);
+          const pod = buildOemMicPod3D(endpoint.micPodProfile);
+          pod.position.set(mn.x, 0.765, mn.z);
+          dynamicRoot.add(pod);
         } else if (mn.type === 'ceiling-array') {
-          const tile = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.04, 0.58), sideWallMat);
-          tile.position.set(mn.x, Math.min(H - 0.12, 2.75), mn.z);
-          const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, H - tile.position.y, 8), chromeMat);
-          rod.position.set(mn.x, (H + tile.position.y) / 2, mn.z);
-          const ledRim = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.012, 0.6), statusCyanMat);
-          ledRim.position.set(mn.x, tile.position.y - 0.022, mn.z);
-          dynamicRoot.add(tile, rod, ledRim);
+          const tile = buildCeilingMicTile3D(H, mn.mountHeightM);
+          tile.position.set(mn.x, mn.mountHeightM, mn.z);
+          dynamicRoot.add(tile);
         }
       });
 
-      // 6. Ergonomic Conference Chairs + Per-Seat Status Markers
-      const seatFabMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.72, metalness: 0.05 });
-      const chairFrameMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.75 });
+      // 6. Contoured Executive Conference Chairs + Per-Seat Optical/Acoustic Status Markers
+      const seatFabMat = new THREE.MeshStandardMaterial({
+        color: theme === 'broadcast' ? 0x263142 : 0x334155,
+        roughness: 0.74,
+        metalness: 0.05,
+      });
+      const meshBackMat = new THREE.MeshStandardMaterial({
+        color: theme === 'broadcast' ? 0x1a2230 : 0x1e293b,
+        roughness: 0.88,
+        metalness: 0.08,
+      });
+      const chairFrameMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.76 });
 
       report.seatPoints.forEach((seat) => {
         const ringHex = overlays.showSeatStatus
@@ -1047,88 +1456,193 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
             : 0xef4444
           : undefined;
 
-        const chair = buildErgonomicChair(seatFabMat, chairFrameMat, ringHex);
+        const chair = buildErgonomicChair(seatFabMat, meshBackMat, chairFrameMat, chromeMat, ringHex);
         chair.position.set(seat.x, 0, seat.z);
         chair.rotation.y = seat.angleRad;
         dynamicRoot.add(chair);
       });
 
-      // 7. Webex Designer Spatial Engineering Overlays
-      // 7A. Camera Horizontal Field of View (FOV) Wedge
-      if (overlays.showCameraFov) {
-        const fovRad = THREE.MathUtils.degToRad(endpoint.fovDeg / 2);
-        const reach = Math.min(L - 0.1, endpoint.maxOpticalDistanceM);
-        const halfSpread = Math.tan(fovRad) * reach;
+      // 7. Engineering Spatial Overlays
+      // 7A. True 3D Volumetric Camera FOV Frustum (HFOV × VFOV + Dual-Lens Telephoto Frustum)
+      if (overlays.showCameraFov && cameraPreset !== 'front') {
+        const wideReach = Math.min(L - 0.12, endpoint.maxOpticalDistanceM);
+        const wideFrustum = build3DOpticalFrustum(
+          0,
+          report.cameraMountY,
+          report.cameraMountZ,
+          endpoint.hfovDeg,
+          endpoint.vfovDeg,
+          report.cameraTiltDeg,
+          wideReach,
+          hw,
+          H,
+          0x00b4d8,
+          theme === 'broadcast' ? 0x38bdf8 : 0x0284c7,
+          theme === 'broadcast' ? 0.11 : 0.08,
+          0.78
+        );
+        dynamicRoot.add(wideFrustum);
 
-        const fovShape = new THREE.Shape();
-        fovShape.moveTo(0, 0);
-        fovShape.lineTo(-halfSpread, reach);
-        fovShape.lineTo(halfSpread, reach);
-        fovShape.closePath();
-
-        const fovGeo = new THREE.ShapeGeometry(fovShape);
-        fovGeo.rotateX(Math.PI / 2);
-        const fovMat = new THREE.MeshBasicMaterial({
-          color: 0x00b4d8,
-          transparent: true,
-          opacity: 0.12,
-          side: THREE.DoubleSide,
-          depthWrite: false,
-        });
-        const fovMesh = new THREE.Mesh(fovGeo, fovMat);
-        fovMesh.position.set(0, 0.022, 0.16);
-        dynamicRoot.add(fovMesh);
-
-        // Crisp cyan FOV boundary edges
-        const lineGeo = new THREE.BufferGeometry().setFromPoints([
-          new THREE.Vector3(-halfSpread, 0.026, 0.16 + reach),
-          new THREE.Vector3(0, 0.026, 0.16),
-          new THREE.Vector3(halfSpread, 0.026, 0.16 + reach),
-          new THREE.Vector3(-halfSpread, 0.026, 0.16 + reach),
-        ]);
-        const lineMat = new THREE.LineBasicMaterial({ color: 0x0284c7, transparent: true, opacity: 0.75 });
-        dynamicRoot.add(new THREE.Line(lineGeo, lineMat));
+        // Dual-lens / Quad-camera nested Telephoto High-Detail Frustum
+        if (endpoint.dualLens && endpoint.teleHfovDeg && endpoint.teleVfovDeg) {
+          const teleFrustum = build3DOpticalFrustum(
+            0,
+            report.cameraMountY,
+            report.cameraMountZ,
+            endpoint.teleHfovDeg,
+            endpoint.teleVfovDeg,
+            report.cameraTiltDeg,
+            wideReach,
+            hw,
+            H,
+            0x6366f1,
+            theme === 'broadcast' ? 0x818cf8 : 0x4f46e5,
+            theme === 'broadcast' ? 0.1 : 0.075,
+            0.72
+          );
+          dynamicRoot.add(teleFrustum);
+        }
       }
 
-      // 7B. Microphone Acoustic Pickup Zones
+      // 7B. Calibrated Multi-Zone dB Microphone Gain Contours (Optimal >= 18dB + Usable 12-18dB)
       if (overlays.showMicZones) {
         report.micNodes.forEach((mn) => {
           const isBar = mn.type === 'bar';
-          const discGeo = isBar
-            ? new THREE.CircleGeometry(mn.radiusM, 40, -Math.PI * 0.55, Math.PI * 1.1)
-            : new THREE.CircleGeometry(mn.radiusM, 36);
-          discGeo.rotateX(-Math.PI / 2);
-          if (isBar) {
-            discGeo.rotateY(-Math.PI / 2);
-          }
+          const isCeiling = mn.type === 'ceiling-array';
+          const sectorRad = THREE.MathUtils.degToRad(Math.min(360, mn.beamSectorDeg));
+          const startAng = isBar && mn.beamSectorDeg < 350 ? -sectorRad / 2 : 0;
+          const thetaLen = isBar && mn.beamSectorDeg < 350 ? sectorRad : Math.PI * 2;
 
-          const discMat = new THREE.MeshBasicMaterial({
+          // Extended AGC Usable Contour (12-18 dB SNR — Amber-Teal)
+          const extGeo = new THREE.CircleGeometry(mn.extendedRadiusM, 44, startAng, thetaLen);
+          extGeo.rotateX(-Math.PI / 2);
+          if (isBar && mn.beamSectorDeg < 350) extGeo.rotateY(-Math.PI / 2);
+          const extMat = new THREE.MeshBasicMaterial({
+            color: 0xf59e0b,
+            transparent: true,
+            opacity: theme === 'broadcast' ? 0.11 : 0.08,
+            side: THREE.DoubleSide,
+            depthWrite: false,
+          });
+          const extDisc = new THREE.Mesh(extGeo, extMat);
+          extDisc.position.set(mn.x, 0.802, mn.z);
+          dynamicRoot.add(extDisc);
+
+          // Extended outer arc line
+          const extRingGeo = new THREE.RingGeometry(
+            Math.max(0.1, mn.extendedRadiusM - 0.03),
+            mn.extendedRadiusM,
+            48,
+            1,
+            startAng,
+            thetaLen
+          );
+          extRingGeo.rotateX(-Math.PI / 2);
+          if (isBar && mn.beamSectorDeg < 350) extRingGeo.rotateY(-Math.PI / 2);
+          const extRing = new THREE.Mesh(
+            extRingGeo,
+            new THREE.MeshBasicMaterial({
+              color: 0xd97706,
+              transparent: true,
+              opacity: 0.55,
+              side: THREE.DoubleSide,
+              depthWrite: false,
+            })
+          );
+          extRing.position.set(mn.x, 0.805, mn.z);
+          dynamicRoot.add(extRing);
+
+          // Optimal Direct-Voice Contour (>= 18 dB SNR — Emerald Green)
+          const optGeo = new THREE.CircleGeometry(mn.optimalRadiusM, 44, startAng, thetaLen);
+          optGeo.rotateX(-Math.PI / 2);
+          if (isBar && mn.beamSectorDeg < 350) optGeo.rotateY(-Math.PI / 2);
+          const optMat = new THREE.MeshBasicMaterial({
             color: 0x10b981,
             transparent: true,
-            opacity: isBar ? 0.09 : 0.11,
+            opacity: theme === 'broadcast' ? 0.16 : 0.11,
             side: THREE.DoubleSide,
             depthWrite: false,
           });
-          const disc = new THREE.Mesh(discGeo, discMat);
-          disc.position.set(mn.x, 0.805, mn.z);
-          dynamicRoot.add(disc);
+          const optDisc = new THREE.Mesh(optGeo, optMat);
+          optDisc.position.set(mn.x, 0.808, mn.z);
+          dynamicRoot.add(optDisc);
 
-          const ringGeo = new THREE.RingGeometry(mn.radiusM - 0.03, mn.radiusM, 44);
-          ringGeo.rotateX(-Math.PI / 2);
-          const ringMat = new THREE.MeshBasicMaterial({
-            color: 0x059669,
-            transparent: true,
-            opacity: 0.55,
-            side: THREE.DoubleSide,
-            depthWrite: false,
-          });
-          const ring = new THREE.Mesh(ringGeo, ringMat);
-          ring.position.set(mn.x, 0.808, mn.z);
-          dynamicRoot.add(ring);
+          const optRingGeo = new THREE.RingGeometry(
+            Math.max(0.1, mn.optimalRadiusM - 0.032),
+            mn.optimalRadiusM,
+            48,
+            1,
+            startAng,
+            thetaLen
+          );
+          optRingGeo.rotateX(-Math.PI / 2);
+          if (isBar && mn.beamSectorDeg < 350) optRingGeo.rotateY(-Math.PI / 2);
+          const optRing = new THREE.Mesh(
+            optRingGeo,
+            new THREE.MeshBasicMaterial({
+              color: 0x059669,
+              transparent: true,
+              opacity: 0.72,
+              side: THREE.DoubleSide,
+              depthWrite: false,
+            })
+          );
+          optRing.position.set(mn.x, 0.812, mn.z);
+          dynamicRoot.add(optRing);
+
+          // Downward conical beamforming rays from ceiling array down to seated head height
+          if (isCeiling) {
+            const coneGeo = new THREE.ConeGeometry(mn.optimalRadiusM * 0.72, mn.mountHeightM - 0.82, 24, 1, true);
+            const coneMat = new THREE.MeshBasicMaterial({
+              color: 0x10b981,
+              transparent: true,
+              opacity: 0.075,
+              side: THREE.DoubleSide,
+              depthWrite: false,
+            });
+            const cone = new THREE.Mesh(coneGeo, coneMat);
+            cone.position.set(mn.x, (mn.mountHeightM + 0.82) / 2, mn.z);
+            dynamicRoot.add(cone);
+          }
         });
       }
 
-      // 7C. AVIXA Display Viewing Zone (4/6/8 Rule Corridor)
+      // 7C. Loudspeaker SPL Dispersion Wave Isobars (78 dB / 72 dB / 68 dB SPL contours)
+      if (overlays.showSpeakerSpl) {
+        const spkSectorRad = THREE.MathUtils.degToRad(endpoint.speakerDispersionDeg);
+        const splTargets = [
+          { db: 78, color: 0xa855f7, opacity: 0.65 },
+          { db: 72, color: 0x8b5cf6, opacity: 0.5 },
+          { db: 68, color: 0x6366f1, opacity: 0.35 },
+        ];
+        splTargets.forEach(({ db, color, opacity }) => {
+          const distM = Math.pow(10, (endpoint.speakerSplAt1mDb - db) / 20);
+          if (distM > 0.7 && distM <= L - 0.1) {
+            const waveGeo = new THREE.RingGeometry(
+              distM - 0.04,
+              distM,
+              44,
+              1,
+              -spkSectorRad / 2,
+              spkSectorRad
+            );
+            waveGeo.rotateX(-Math.PI / 2);
+            waveGeo.rotateY(-Math.PI / 2);
+            const waveMat = new THREE.MeshBasicMaterial({
+              color,
+              transparent: true,
+              opacity,
+              side: THREE.DoubleSide,
+              depthWrite: false,
+            });
+            const wave = new THREE.Mesh(waveGeo, waveMat);
+            wave.position.set(0, 1.15, report.cameraMountZ);
+            dynamicRoot.add(wave);
+          }
+        });
+      }
+
+      // 7D. AVIXA Display Viewing Zone (4/6/8 Rule Corridor)
       if (overlays.showViewingZone) {
         const minD = report.minViewingDistM;
         const maxD = Math.min(L - 0.15, report.maxViewingDistM);
@@ -1139,25 +1653,25 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
           const arcMat = new THREE.MeshBasicMaterial({
             color: 0x6366f1,
             transparent: true,
-            opacity: 0.09,
+            opacity: theme === 'broadcast' ? 0.12 : 0.08,
             side: THREE.DoubleSide,
             depthWrite: false,
           });
           const arcMesh = new THREE.Mesh(arcGeo, arcMat);
-          arcMesh.position.set(0, 0.015, 0.1);
+          arcMesh.position.set(0, 0.014, 0.1);
           dynamicRoot.add(arcMesh);
         }
       }
 
       requestRender();
-    }, [state, report, overlays]);
+    }, [state, report, overlays, theme, cameraPreset]);
 
     if (webglUnavailable) {
       return (
         <div className="w-full h-full flex flex-col items-center justify-center bg-slate-100 text-[#1A2B4C] p-6 text-center">
           <p className="font-bold text-base mb-1">3D WebGL Context Unavailable</p>
           <p className="text-xs text-slate-600 max-w-md">
-            Switch to the 2D CAD Floorplan mode above to inspect exact dimensions, camera FOV angles, and acoustic coverage zones.
+            Switch to the 2D CAD Floorplan mode above to inspect exact dimensions, camera FOV frustums, RT60 acoustics, and dB microphone contours.
           </p>
         </div>
       );

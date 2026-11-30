@@ -41,6 +41,7 @@ export interface NewCommercialPageSpec {
   heroHeading: string;
   heroSubheading: string;
   pillar: 'Event Management' | 'Video Conferencing';
+  city?: string;
   primaryCtaText: string;
   primaryCtaLink: string;
   locationCta: string;
@@ -485,6 +486,207 @@ export const NEW_COMMERCIAL_PAGES: Record<string, NewCommercialPageSpec> = {
     ],
     image: '/images/projects/psg-gastroenterology-congress.webp',
     imageAlt: 'Live medical conference and clinical broadcast auditorium setup by AV Live in Pakistan'
+  },
+  'video-conference-in-islamabad': {
+    slug: 'video-conference-in-islamabad',
+    title: 'Video Conference in Islamabad | Boardroom AV & EPADS | AV Live',
+    description: 'Enterprise video conference systems in Islamabad & Rawalpindi. HP Poly, Cisco Webex, Logitech Rally Bar & EPADS/PPRA boardrooms with Blue Area site surveys.',
+    keywords: 'video conference in islamabad, video conferencing system in islamabad, video conferencing solutions islamabad, boardroom setup islamabad, video conferencing equipment rental islamabad, EPADS PPRA video conferencing tender, Cisco Webex Islamabad, Poly Studio X72 Islamabad, Logitech Rally Bar Islamabad, Rawalpindi boardroom AV',
+    heroHeading: 'Video Conference in Islamabad & Rawalpindi: EPADS/PPRA Boardrooms & Diplomatic AV',
+    heroSubheading: 'Engineered from our Blue Area, Jinnah Avenue hub for federal ministries, Diplomatic Enclave missions, multilateral agencies, defense institutions, and corporate headquarters across Islamabad and Rawalpindi—with serialized HP Poly, Cisco Webex, Logitech, and Yealink stock, OEM Manufacturer Authorization Letters (MAL), and complimentary on-site RT60 acoustic surveys.',
+    pillar: 'Video Conferencing',
+    city: 'Islamabad & Rawalpindi',
+    primaryCtaText: 'Book Free Blue Area Site Survey',
+    primaryCtaLink: '/programs/quote',
+    locationCta: 'Islamabad Office: Blue Area, Jinnah Avenue (15-Min SLA across G-5, F-6, F-7, I-8 & Rawalpindi)',
+    answerFirstVerdict: 'In Islamabad and Rawalpindi, turnkey enterprise video conferencing systems cost Rs. 185,000 for compact USB huddle bars (Poly Studio R30 / Logitech MeetUp), Rs. 640,000 to Rs. 1,250,000 for medium Zoom/Teams boardrooms (Poly Studio X52 / Logitech Rally Bar / Cisco Room Bar), and Rs. 1,450,000 to Rs. 3,900,000+ for Red Zone federal ministry codecs (Cisco Room Kit EQ/Pro, Poly G7500 + Studio E70, VISSONIC/Bosch delegate mics) with full EPADS/PPRA Single Stage–Two Envelope bid support.',
+    schemaType: 'Service',
+    priceLowPkr: 185000,
+    priceHighPkr: 3900000,
+    comparisonTable: {
+      caption: '2026 Islamabad & Rawalpindi Video Conferencing Price & Sector Matrix (PKR)',
+      headers: ['Islamabad / Rawalpindi Sector', 'Recommended Video Conference Stack', 'Procurement & Compliance Spec', 'Reference Budget (PKR)'],
+      rows: [
+        ['Blue Area, F-6, F-7 & G-8 Corporate Offices', 'Poly Studio R30 / X52 + TC10 or Logitech Rally Bar (6–14 Pax)', 'Native Microsoft Teams Rooms & Zoom Rooms • Same-Day Demo', 'Rs. 185,000 – Rs. 960,000'],
+        ['Red Zone & Federal Ministries (EPADS/PPRA)', 'Cisco Room Kit Plus/EQ, Polycom Group 500 or Poly G7500 + E70', 'Encrypted SIP/H.323, FBR Active NTN/GST, OEM MAL & Warranty', 'Rs. 950,000 – Rs. 3,450,000'],
+        ['Diplomatic Enclave, UN & Multilateral Agencies', 'Dual-Lens Poly Studio X72 + Bosch/VISSONIC Delegate Mics', 'AES-256 Encryption, ISO 4043 Interpretation & Security-Cleared Crew', 'Rs. 1,350,000 – Rs. 3,900,000'],
+        ['Rawalpindi, Chaklala & Defense Command Rooms', 'Cisco Codec Pro + Dual 12x Optical PTZ + Ceiling Mic Array', 'Air-Gapped On-Premises SIP/H.323, 24/7 Hot-Swap SLA & AMC', 'Rs. 1,650,000 – Rs. 4,500,000+'],
+        ['Serena, Marriott & Jinnah Convention Rentals', 'Poly Studio X70 / Logitech Rally Bar Flypack + Standby Engineer', 'Daily Diplomatic Summit & Policy Forum Hybrid Bridge Rental', 'Rs. 45,000 – Rs. 145,000 / Day']
+      ]
+    },
+    features: [
+      'Blue Area Technical Hub with Free On-Site Boardroom Camera-Throw & RT60 Acoustic Surveys',
+      'Complete EPADS & PPRA Single Stage–Two Envelope Tender Documentation (FBR NTN, GST, OEM MAL)',
+      'Security-Cleared Engineers Experienced Across Red Zone, Diplomatic Enclave, World Bank & USAID',
+      'Authorized HP Poly, Cisco Webex, Logitech, Yealink, Horion IFP & Bosch/VISSONIC Delegate Audio',
+      'Encrypted On-Premises SIP/H.323 Codecs Plus Certified Microsoft Teams Rooms & Zoom Rooms',
+      '4-Hour Twin Cities On-Site Hardware Swap & Annual Maintenance Contracts (AMC)'
+    ],
+    faqs: [
+      {
+        question: 'How much does a boardroom video conferencing system cost in Islamabad in 2026?',
+        answer: 'Small 2–6 person huddle rooms in Blue Area or F-sectors start at Rs. 185,000 to Rs. 495,000 (Poly Studio R30, Logitech MeetUp, Poly Studio X32). Medium 8–14 seat rooms range from Rs. 640,000 to Rs. 1,250,000 (Poly Studio X52, Logitech Rally Bar, Cisco Room Bar), while 16–30 seat ministerial and diplomatic boardrooms with dual cameras and delegate mics range from Rs. 1,350,000 to Rs. 3,900,000+.'
+      },
+      {
+        question: 'Does AV Live support EPADS and PPRA federal government tenders in Islamabad?',
+        answer: 'Yes. AV Live Communications is an FBR active taxpayer (NTN/STRN) supplying complete EPADS and PPRA Single Stage–Two Envelope technical proposals, compliant BoQs, Manufacturer Authorization Letters (MAL) for HP Poly, Cisco, Logitech, and Bosch, plus serialized official warranties.'
+      },
+      {
+        question: 'Can you schedule a free on-site boardroom survey in Blue Area, G-5, or Rawalpindi?',
+        answer: 'Yes. Call 0321 425 6263 or 0339 0000 921 for a 15-minute engineering response and complimentary room measurement covering display viewing distances, glass-wall acoustic reverberation, network VLAN QoS, and table/ceiling microphone placement.'
+      },
+      {
+        question: 'Do you also rent video conferencing kits for short-term summits at Serena or Marriott Islamabad?',
+        answer: 'Yes. Our Islamabad hub deploys daily and weekly Poly X70, Logitech Rally Bar, and multi-camera hybrid Zoom/Teams bridging kits starting at Rs. 45,000/day with a dedicated on-site AV engineer.'
+      }
+    ],
+    ssrLinks: [
+      { href: '/video-conference-in-pakistan', label: 'Video Conference in Pakistan (National Pillar)' },
+      { href: '/video-conference-in-lahore', label: 'Video Conference in Lahore (Johar Town HQ)' },
+      { href: '/video-conference-in-punjab', label: 'Video Conference Across Punjab Cities' },
+      { href: '/islamabad', label: 'AV Live Islamabad Event & AV Rental Hub' },
+      { href: '/programs/government-education-pricing', label: 'EPADS, PPRA & Diplomatic Tender Desk' },
+      { href: '/product/cisco-room-kit-eq-pakistan', label: 'Cisco Room Kit EQ (Federal & Diplomatic Spec)' },
+      { href: '/product/poly-studio-x72-pakistan', label: 'HP Poly Studio X72 Dual-4K Boardroom Bar' },
+      { href: '/video-conference-equipment-rental', label: 'Daily Video Conference Kit Rental Islamabad' },
+      { href: '/room-designer', label: '3D Boardroom & Display Layout Designer' }
+    ],
+    image: '/images/projects/vissonic-delegate-boardroom.webp',
+    imageAlt: 'Executive diplomatic and ministry video conferencing boardroom with VISSONIC delegate microphones deployed by AV Live in Islamabad'
+  },
+  'video-conference-in-lahore': {
+    slug: 'video-conference-in-lahore',
+    title: 'Video Conference in Lahore | Poly, Cisco & Logitech | AV Live',
+    description: 'Video conferencing systems in Lahore with Johar Town Experience Center demos. Official HP Poly, Logitech Rally Bar, Cisco & Horion IFPs with same-day setup.',
+    keywords: 'video conference in lahore, video conferencing system in lahore, video conferencing equipment lahore, boardroom setup lahore, video conferencing system price in lahore, video conferencing equipment rental lahore, Poly Studio X52 Lahore, Logitech Rally Bar price Lahore, Horion interactive panel Lahore, Johar Town Gulberg DHA AV',
+    heroHeading: 'Video Conference in Lahore: Johar Town Experience Center & Turnkey Boardroom AV',
+    heroSubheading: 'Test live HP Poly, Logitech Rally Bar, Cisco Webex, and Horion 4K Interactive Flat Panels side-by-side at our Johar Town Block N Experience Center before buying—backed by same-day hardware dispatch across Gulberg, DHA, Model Town, Arfa Software Technology Park, and Sundar Industrial Estate.',
+    pillar: 'Video Conferencing',
+    city: 'Lahore',
+    primaryCtaText: 'Book Live Demo in Johar Town Lahore',
+    primaryCtaLink: '/contact',
+    locationCta: 'Lahore Head Office & Experience Center: Johar Town Block N (Same-Day Gulberg & DHA Dispatch)',
+    answerFirstVerdict: 'In Lahore, genuine enterprise video conferencing systems from AV Live’s Johar Town Block N warehouse start at Rs. 185,000 for USB huddle bars (Poly Studio R30 / Logitech MeetUp), Rs. 399,000 for the promotional Poly Studio X50 + TC8 bundle, Rs. 640,000 to Rs. 960,000 for medium boardrooms (Poly Studio X52 / Logitech Rally Bar), and Rs. 1,150,000 to Rs. 2,850,000 for executive C-suite boardrooms (Poly Studio X72, Cisco Room Kit Plus, 75"–86" Horion/Samsung displays) with same-day installation.',
+    schemaType: 'Service',
+    priceLowPkr: 185000,
+    priceHighPkr: 2850000,
+    comparisonTable: {
+      caption: '2026 Lahore Video Conferencing Hardware & District Deployment Matrix (Direct Warehouse PKR)',
+      headers: ['Lahore Commercial Zone', 'Primary Room & Platform Requirement', 'Ready-Stock Hardware Stack (Johar Town)', 'Direct Lahore Price (PKR)'],
+      rows: [
+        ['Gulberg, Main Blvd & Mall Road HQs', '8–16 Seat Microsoft Teams Rooms & Zoom Rooms Boardrooms', 'Poly Studio X52 + TC10 or Logitech Rally Bar + Tap IP', 'Rs. 640,000 – Rs. 1,250,000'],
+        ['Arfa STP, Johar Town & IT Parks', '4–10 Seat Agile Standup & Client Demo Rooms (BYOD + MTR)', 'Poly Studio R30, Poly Studio X50 + TC8 Deal or Rally Bar Mini', 'Rs. 185,000 – Rs. 680,000'],
+        ['DHA, Model Town & C-Suite Offices', '16–28 Seat Dual-Display Executive Boardrooms & Smart Boards', 'Poly Studio X72, Cisco Room Kit Plus + Horion 75"–86" 4K IFP', 'Rs. 1,150,000 – Rs. 2,850,000'],
+        ['HEC Universities (LUMS, UET, PU, UMT)', 'Hybrid Smart Classrooms & Multi-Campus Lecture Capture', '12x–20x Auto-Tracking 4K PTZ, Ceiling Mics & Horion K6A', 'Rs. 590,000 – Rs. 1,850,000'],
+        ['Sundar, Kot Lakhpat & Quaid-e-Azam Estates', 'Factory-to-Head-Office Boardrooms & Daily VC Kit Rentals', 'Logitech Rally Plus / Polycom Group 500 or Daily Rental Kit', 'Rs. 35,000/Day Rent or Rs. 685,000+']
+      ]
+    },
+    features: [
+      'Live Hands-On Comparison Demo at Our Johar Town Block N Head Office & Experience Center',
+      'Local Lahore Buffer Stock for Same-Day Delivery, Installation & Instant Swap Warranty',
+      'Turnkey Acoustic Calibration (RT60 Testing), Concealed Floor-Box Cabling & VLAN QoS Setup',
+      'Authorized Direct Pricing on HP Poly, Logitech, Cisco, Yealink, Samsung UHD & Horion 4K Panels',
+      'Dedicated Lahore Repair Bench & 4-Hour On-Site SLA for Polycom, Cisco & Logitech Codecs',
+      'Verified Lahore Deployments Across LUMS, Nestlé, AkzoNobel, Berger Paints, Jazz & Allied Bank'
+    ],
+    faqs: [
+      {
+        question: 'Can we test Poly Studio X52, Poly X72, and Logitech Rally Bar live in Lahore before purchasing?',
+        answer: 'Yes. Visit AV Live’s Experience Center in Johar Town Block N, Lahore to compare 4K AI camera framing, acoustic noise-blocking, Horion 4K interactive panels, and one-touch Zoom/Teams room controllers side-by-side before finalizing your Bill of Quantities.'
+      },
+      {
+        question: 'How fast can AV Live install a conference room video system in Gulberg, DHA, or Johar Town?',
+        answer: 'Because we hold serialized buffer inventory directly in Lahore, standard USB and all-in-one video bar installations (Poly Studio X50/X52/X72, Logitech Rally Bar) are delivered and commissioned within 24 to 48 hours of PO confirmation.'
+      },
+      {
+        question: 'Do you integrate video conferencing with 75-inch or 86-inch interactive smart boards in Lahore?',
+        answer: 'Yes. We supply and mount commercial Samsung Crystal UHD (65"–85") and Horion 4K Interactive Flat Panels alongside Poly, Logitech, and Cisco video bars with concealed HDMI/USB-C table cubbies and wireless BYOD sharing.'
+      },
+      {
+        question: 'Do you repair existing Polycom Group 500, Logitech Rally, or Cisco boardroom units in Lahore?',
+        answer: 'Yes. Our Johar Town repair and SLA lab performs camera PTZ diagnostics, firmware recovery, power/codec replacements, and annual maintenance contracts (AMC) with loaner hot-swap units.'
+      }
+    ],
+    ssrLinks: [
+      { href: '/video-conference-in-pakistan', label: 'Video Conference in Pakistan (National Pillar)' },
+      { href: '/video-conference-in-islamabad', label: 'Video Conference in Islamabad & Rawalpindi' },
+      { href: '/video-conference-in-punjab', label: 'Video Conference Across Punjab Industrial Corridor' },
+      { href: '/lahore', label: 'AV Live Lahore Corporate Event & AV Hub' },
+      { href: '/product/poly-studio-x50-tc8-special-offer-pakistan', label: 'Poly Studio X50 + TC8 Lahore Deal (Rs. 399k)' },
+      { href: '/product/logitech-rally-bar-pakistan', label: 'Logitech Rally Bar Price in Lahore' },
+      { href: '/product/horion-k6a-bundle-special-offer', label: 'Horion 4K Interactive Flat Panel Bundle' },
+      { href: '/video-conference-repair-sla', label: 'Lahore Boardroom Repair & 4-Hour SLA Center' },
+      { href: '/room-designer', label: '3D Conference Room Designer & BoM Calculator' }
+    ],
+    image: '/images/projects/multicity-teams-boardrooms.webp',
+    imageAlt: 'Multi-room Microsoft Teams and Zoom video conferencing boardroom deployment engineered by AV Live in Lahore'
+  },
+  'video-conference-in-punjab': {
+    slug: 'video-conference-in-punjab',
+    title: 'Video Conference in Punjab | Faisalabad & Multan | AV Live',
+    description: 'Turnkey video conferencing across Punjab: Rawalpindi, Faisalabad, Sialkot, Multan & Gujranwala. PPRA Punjab, PSHD telemedicine, HEC campuses & factory HQs.',
+    keywords: 'video conference system punjab, video conferencing faisalabad, video conferencing sialkot, video conferencing multan, video conferencing rawalpindi, video conferencing gujranwala, PPRA Punjab video conferencing tender, Punjab telemedicine AV, PSHD HISDU boardroom, district commissioner video link punjab',
+    heroHeading: 'Video Conference in Punjab: Faisalabad, Sialkot, Multan, Rawalpindi & Provincial Rollouts',
+    heroSubheading: 'Dispatched directly from our Lahore HQ and Islamabad regional hub to serve Punjab’s export manufacturing hubs, PPRA Punjab government departments, PSHD/HISDU healthcare networks, e-courts, and multi-campus HEC universities with uniform hardware standards, on-site commissioning, and next-day swap SLAs.',
+    pillar: 'Video Conferencing',
+    city: 'Punjab',
+    primaryCtaText: 'Request Punjab Multi-Site Rollout BoQ',
+    primaryCtaLink: '/programs/quote',
+    locationCta: 'Rapid Engineering Dispatch Across Faisalabad, Sialkot, Multan, Rawalpindi, Gujranwala & Bahawalpur',
+    answerFirstVerdict: 'Across Punjab’s commercial and public-sector corridor—covering Rawalpindi, Faisalabad, Sialkot, Multan, Gujranwala, Sahiwal, and Bahawalpur—AV Live Communications deploys standardized HP Poly, Logitech, Cisco, and Yealink video conferencing systems from Rs. 195,000 per huddle room to Rs. 2,850,000+ for provincial command centers, backed by Lahore HQ stock, PPRA Punjab compliance, and proven PSHD/HISDU, Punjab Food Authority, and WAPDA execution.',
+    schemaType: 'Service',
+    priceLowPkr: 195000,
+    priceHighPkr: 3500000,
+    comparisonTable: {
+      caption: '2026 Punjab Regional Video Conferencing Deployment & SLA Matrix (PKR)',
+      headers: ['Punjab City / Corridor', 'Key Verticals & Buyer Demand', 'Recommended Turnkey Hardware', 'Turnkey Budget & Dispatch SLA'],
+      rows: [
+        ['Faisalabad & Sheikhupura Corridor', 'Textile Export Mills, Apparel Merchandising & Factory-to-Buyer Calls', 'Logitech Rally Bar / Poly Studio X52 + 75" 4K Color-Accurate Display', 'Rs. 640,000 – Rs. 1,450,000 (24h Dispatch)'],
+        ['Sialkot, Gujranwala & Gujrat', 'Surgical, Sports Goods & Industrial Exporters (EU/US Buyer Demos)', 'Poly Studio X50/X52 + High-CRI Lighting & Optical 4K PTZ Zoom', 'Rs. 399,000 – Rs. 1,280,000 (24h Dispatch)'],
+        ['Multan, Sahiwal & Bahawalpur', 'Agri-Business, Pharma Regional HQs, Teaching Hospitals & Universities', 'Poly Studio X72, Horion 75"–86" IFP & Multi-Campus Zoom/Teams Bridge', 'Rs. 685,000 – Rs. 1,950,000 (48h On-Site)'],
+        ['Rawalpindi, Taxila & Wah', 'Defense Contractors, Engineering Universities & Corporate Branches', 'Cisco Room Bar / Room Kit Plus + Encrypted SIP/H.323 Codecs', 'Rs. 895,000 – Rs. 2,850,000 (Same-Day ISB)'],
+        ['Punjab Provincial Agencies & Districts', 'DC Office Video-Link Rooms, PSHD/HISDU Telemedicine & E-Courts', 'Polycom Group 500 / Poly G7500 + Bosch/VISSONIC Delegate Mics', 'Rs. 950,000 – Rs. 3,500,000+ (PPRA Punjab)']
+      ]
+    },
+    features: [
+      'Direct M-2 / M-3 / GT-Road Engineering Dispatch From Lahore HQ & Blue Area Islamabad',
+      'Standardized Multi-Branch Rollouts Linking Factory Floors to Lahore/Karachi Head Offices',
+      'PPRA Punjab, PRA PST & FBR GST/NTN Compliant Bidding with OEM Authorization Letters',
+      'Proven Public-Sector Track Record with PSHD/HISDU, Punjab Food Authority & WAPDA',
+      '4K Optical PTZ Close-Up Cameras Ideal for Textile Swatch & Surgical Instrument Buyer Reviews',
+      'Centralized Cloud Management (Poly Lens, Logitech Sync, Cisco Control Hub) & Next-Day RMA Swap'
+    ],
+    faqs: [
+      {
+        question: 'Does AV Live send certified engineers on-site to Faisalabad, Sialkot, Multan, and Gujranwala?',
+        answer: 'Yes. Rather than shipping unconfigured boxes via courier, our Lahore HQ and Islamabad engineering teams travel on-site across all Punjab districts to complete acoustic setup, concealed cabling, display mounting, network QoS testing, and staff training.'
+      },
+      {
+        question: 'Which video conferencing camera is best for Faisalabad textile or Sialkot surgical exporters showing product samples?',
+        answer: 'We pair dual-lens 4K bars (Poly Studio X72 or Logitech Rally Bar with 15x optical/HD zoom) with an optional secondary USB/SDI macro document camera so overseas buyers in Europe and the US can inspect fabric weave or surgical steel finishes in true 4K detail.'
+      },
+      {
+        question: 'Can AV Live execute multi-district PPRA Punjab tenders for telemedicine or DC video-link rooms?',
+        answer: 'Yes. AV Live has delivered provincial health (PSHD/HISDU), Punjab Food Authority, and WAPDA auditorium projects and supplies full PPRA Punjab documentation, OEM Manufacturer Authorization Letters (MAL), and multi-city SLA maintenance.'
+      },
+      {
+        question: 'How do multi-branch Punjab organizations manage 10 to 50 conference rooms from one Lahore IT desk?',
+        answer: 'We provision every room into centralized cloud dashboards—Poly Lens, Logitech Sync, or Cisco Control Hub—allowing your head-office IT team to monitor camera health, push firmware updates, and verify call quality across every Punjab city remotely.'
+      }
+    ],
+    ssrLinks: [
+      { href: '/video-conference-in-pakistan', label: 'Video Conference in Pakistan (National Pillar)' },
+      { href: '/video-conference-in-lahore', label: 'Video Conference in Lahore (Johar Town HQ)' },
+      { href: '/video-conference-in-islamabad', label: 'Video Conference in Islamabad & Rawalpindi' },
+      { href: '/programs/government-education-pricing', label: 'PPRA Punjab, PSHD & HEC Procurement Desk' },
+      { href: '/product/polycom-realpresence-group-500-pakistan', label: 'Polycom Group 500 (District & Ministry Standard)' },
+      { href: '/product/logitech-rally-bar-pakistan', label: 'Logitech Rally Bar (Factory & Corporate Standard)' },
+      { href: '/video-conference-repair-sla', label: 'Punjab Multi-Site Annual SLA & Hot-Swap Support' },
+      { href: '/calculators', label: 'PKR Boardroom Budget & Fiber Bandwidth Calculator' },
+      { href: '/room-designer', label: '3D Multi-City Boardroom Designer' }
+    ],
+    image: '/images/projects/usaid-wapda-auditorium.webp',
+    imageAlt: 'Provincial WAPDA and USAID enterprise auditorium video conferencing deployment engineered by AV Live in Punjab'
   }
 };
 
@@ -548,7 +750,18 @@ export const BLUEPRINT_SINGLE_HOP_301_ALIASES: Record<string, string> = {
   '/locations/event-management-av-rental-karachi': '/karachi',
   '/locations/event-management-av-rental-islamabad': '/islamabad',
   '/guides/video-conferencing-systems-price-pakistan': '/blog/video-conferencing-solutions-pakistan-2026-buyers-guide',
-  '/guides/poly-studio-x52-vs-logitech-rally-bar': '/compare/poly-vs-logitech-pakistan'
+  '/guides/poly-studio-x52-vs-logitech-rally-bar': '/compare/poly-vs-logitech-pakistan',
+  // v5.1 Regional Islamabad, Lahore & Punjab Video Conferencing Single-Hop 301 Aliases
+  '/video-conferencing-islamabad': '/video-conference-in-islamabad',
+  '/islamabad-video-conferencing': '/video-conference-in-islamabad',
+  '/video-conferencing-in-islamabad': '/video-conference-in-islamabad',
+  '/video-conferencing-lahore': '/video-conference-in-lahore',
+  '/lahore-video-conferencing': '/video-conference-in-lahore',
+  '/video-conferencing-in-lahore': '/video-conference-in-lahore',
+  '/video-conferencing-punjab': '/video-conference-in-punjab',
+  '/punjab-video-conferencing': '/video-conference-in-punjab',
+  '/video-conferencing-in-punjab': '/video-conference-in-punjab',
+  '/punjab': '/video-conference-in-punjab'
 };
 
 export function buildDualOfficeLocalBusinessGraph() {

@@ -783,6 +783,9 @@ export const STATIC_CORE_ROUTES: string[] = [
   '/3d-hologram',
   '/projection-mapping',
   '/video-conference-in-pakistan',
+  '/video-conference-in-islamabad',
+  '/video-conference-in-lahore',
+  '/video-conference-in-punjab',
   '/event-management-in-pakistan',
   '/video-conference',
   '/live-streaming-services',
@@ -862,6 +865,9 @@ export const PRIMARY_PILLAR_ROUTES: string[] = [
   '/events-services',
   '/solutions',
   '/video-conference-in-pakistan',
+  '/video-conference-in-islamabad',
+  '/video-conference-in-lahore',
+  '/video-conference-in-punjab',
   '/event-management-in-pakistan',
   '/video-conference',
   '/live-streaming-services',
@@ -1079,6 +1085,9 @@ export function buildDynamicSitemapXml(input: DynamicSitemapInput = {}): Dynamic
       route === '' ||
       route === '/shop' ||
       route === '/video-conference-in-pakistan' ||
+      route === '/video-conference-in-islamabad' ||
+      route === '/video-conference-in-lahore' ||
+      route === '/video-conference-in-punjab' ||
       route === '/event-management-in-pakistan' ||
       route === '/video-conference' ||
       route === '/video-conference-equipment-rental' ||
@@ -1272,6 +1281,9 @@ export function buildLlmsTxt(): string {
     '',
     '## Pillar 1: Video Conferencing in Pakistan & Enterprise Hardware Categories',
     '- [Video Conference in Pakistan Pillar](https://avlive.com.pk/video-conference-in-pakistan): Complete boardroom AV design, acoustic calibration, PKR pricing, and multi-camera tracking systems.',
+    '- [Video Conference in Islamabad & Rawalpindi](https://avlive.com.pk/video-conference-in-islamabad): EPADS/PPRA federal ministry, Diplomatic Enclave, and Blue Area boardroom video conferencing with Cisco Webex, HP Poly, Logitech, and Bosch/VISSONIC audio.',
+    '- [Video Conference in Lahore (Johar Town HQ)](https://avlive.com.pk/video-conference-in-lahore): Live Johar Town Experience Center demos, same-day Gulberg/DHA/Arfa STP dispatch, and turnkey HP Poly, Logitech, Cisco, and Horion IFP boardrooms.',
+    '- [Video Conference in Punjab (Faisalabad, Sialkot & Multan)](https://avlive.com.pk/video-conference-in-punjab): Multi-city Punjab industrial corridor, PPRA Punjab, PSHD/HISDU telemedicine, district e-courts, and HEC campus video conferencing rollouts.',
     '- [Interactive Boardroom Configurator & SIP Architecture](https://avlive.com.pk/video-conference): Interactive room sizing calculator and H.323/SIP deployment topology tool.',
     '- [Video Conferencing Hardware Category](https://avlive.com.pk/category/video-conferencing): Genuine Polycom Group 500 codecs, Poly Studio X70/X72 dual-4K AI video bars, Poly Studio X52/X50, Logitech Rally Bar, and Cisco Room Kits.',
     '- [Boardroom Codecs](https://avlive.com.pk/category/boardroom-codecs): Standards-based H.323/SIP and native Teams/Zoom room codecs.',
@@ -1380,8 +1392,9 @@ export function buildLlmsFullTxt(): string {
     '- **Authorized Hardware Partner Ecosystem**: Cisco, HP Poly (Polycom), Yealink, Logitech, Samsung, TCL, Horion (Interactive Flat Panels), Grandstream, Bosch, Jabra',
     '- **Lahore Head Office & Experience Center**: Johar Town Block N, Lahore, Punjab 54782, Pakistan | Hotlines: 0321 425 6263 / 0339 0000 921 | URL: https://avlive.com.pk/lahore',
     '- **Karachi Office**: CTC Building, Clifton, Karachi, Sindh 75600, Pakistan | Hotlines: 0321 425 6263 / 0339 0000 921 | URL: https://avlive.com.pk/karachi',
-    '- **Islamabad Regional Office**: Blue Area, Jinnah Avenue, Islamabad, ICT 44000, Pakistan | Hotlines: 0321 425 6263 / 0339 0000 921 | URL: https://avlive.com.pk/islamabad',
-    '- **Procurement & Tender Desk**: info@avlive.com.pk | sales@avlive.com.pk | Official FBR GST/NTN Invoicing & PPRA Tender Compliance',
+    '- **Islamabad Regional Office**: Blue Area, Jinnah Avenue, Islamabad, ICT 44000, Pakistan | Hotlines: 0321 425 6263 / 0339 0000 921 | URL: https://avlive.com.pk/islamabad | VC Hub: https://avlive.com.pk/video-conference-in-islamabad',
+    '- **Regional Video Conferencing Pillars**: Islamabad & Rawalpindi (https://avlive.com.pk/video-conference-in-islamabad) | Lahore HQ & Experience Center (https://avlive.com.pk/video-conference-in-lahore) | Punjab Corridor — Faisalabad, Sialkot, Multan, Gujranwala & Bahawalpur (https://avlive.com.pk/video-conference-in-punjab)',
+    '- **Procurement & Tender Desk**: info@avlive.com.pk | sales@avlive.com.pk | Official FBR GST/NTN Invoicing & PPRA/EPADS Tender Compliance',
     '- **High-Intent Local Specialties**: Polycom video conferencing distributors Lahore, Cisco Room Kit installation Karachi, Enterprise VoIP PBX setup Pakistan, Boardroom AV integration services Islamabad, Interactive flat panel displays for business Lahore, Corporate hybrid event live streaming Lahore, SMD LED screen rental for corporate events, 3D hologram display stages Pakistan, Multi-camera event broadcasting Karachi.',
     '',
     '## 2. Conference Room Size & Turnkey BoM Price Matrix (Pakistan 2026)',

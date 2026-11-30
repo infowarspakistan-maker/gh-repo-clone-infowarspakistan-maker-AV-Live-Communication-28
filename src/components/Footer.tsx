@@ -136,7 +136,7 @@ export function Footer() {
               <li><Link to="/rma" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">RMA Service Form</Link></li>
               <li><Link to="/shipping" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">Nationwide Shipping Methods</Link></li>
               <li><Link to="/reviews" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">Verified Customer Reviews</Link></li>
-              <li><Link to="/sitemap" className="hover:text-[#00B4D8] transition-colors font-bold text-[#00B4D8] inline-flex items-center py-0.5">Complete HTML Sitemap (232 Pages)</Link></li>
+              <li><Link to="/sitemap" className="hover:text-[#00B4D8] transition-colors font-bold text-[#00B4D8] inline-flex items-center py-0.5">Complete HTML Sitemap (235 Pages)</Link></li>
             </ul>
           </div>
 
@@ -153,6 +153,9 @@ export function Footer() {
               <li><Link to="/event-quote" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">24-Hour Custom Event Quote</Link></li>
               <li><Link to="/programs/reseller-program" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">B2B Reseller Program</Link></li>
               <li><Link to="/voip-service-providers" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">VoIP Service Providers</Link></li>
+              <li><Link to="/video-conference-in-islamabad" className="hover:text-[#00B4D8] transition-colors font-semibold text-white inline-flex items-center py-0.5">Video Conference in Islamabad</Link></li>
+              <li><Link to="/video-conference-in-lahore" className="hover:text-[#00B4D8] transition-colors font-semibold text-white inline-flex items-center py-0.5">Video Conference in Lahore</Link></li>
+              <li><Link to="/video-conference-in-punjab" className="hover:text-[#00B4D8] transition-colors font-semibold text-white inline-flex items-center py-0.5">Video Conference in Punjab</Link></li>
               <li><Link to="/lahore" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">AV Live Lahore (Integration Hub)</Link></li>
               <li><Link to="/karachi" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">AV Live Karachi Regional Hub</Link></li>
               <li><Link to="/islamabad" className="hover:text-[#00B4D8] transition-colors inline-flex items-center py-0.5">AV Live Islamabad Regional Hub</Link></li>

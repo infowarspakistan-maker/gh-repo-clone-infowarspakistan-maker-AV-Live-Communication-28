@@ -158,7 +158,8 @@ async function runAudit() {
   const navbarMegaMenuLinks = [
     '/', '/shop', '/brands', '/services', '/solutions', '/sitemap', '/about', '/contact', '/blog', '/guides',
     '/templates', '/integrations', '/calculators', '/compare',
-    '/video-conference', '/video-conference-in-pakistan', '/event-management-in-pakistan',
+    '/video-conference', '/video-conference-in-pakistan', '/video-conference-in-islamabad',
+    '/video-conference-in-lahore', '/video-conference-in-punjab', '/event-management-in-pakistan',
     '/smd-led-screen-wall-rental-pakistan', '/line-array-sound-stage-lighting-rental',
     '/agm-shareholder-meeting-live-streaming', '/live-surgery-medical-conference-broadcast',
     '/guides/smd-led-wall-rental-cost-pakistan', '/case-studies',

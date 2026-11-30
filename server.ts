@@ -82,6 +82,11 @@ import {
   buildDualOfficeLocalBusinessGraph,
   getCaseStudyBySlug,
 } from './src/lib/silo-expansion-catalog';
+import {
+  REGIONAL_HUB_PROFILES,
+  REGIONAL_MARKET_INSIGHTS,
+  buildRegionalHubJsonLd,
+} from './src/lib/regional-hub-catalog';
 
 // Silence noisy Node.js @firebase/firestore GrpcConnection idle 'Listen' stream disconnect messages
 setClientFirestoreLogLevel('silent');
@@ -3457,6 +3462,50 @@ async function startServer() {
           ]
         }
       },
+      '/video-conference-in-islamabad': {
+        title: REGIONAL_HUB_PROFILES.islamabad.title,
+        description: REGIONAL_HUB_PROFILES.islamabad.description,
+        image: `https://avlive.com.pk${REGIONAL_HUB_PROFILES.islamabad.heroImage}`,
+        imageAlt: REGIONAL_HUB_PROFILES.islamabad.heroImageAlt,
+        schema: buildRegionalHubJsonLd('islamabad')
+      },
+      '/video-conference-in-lahore': {
+        title: REGIONAL_HUB_PROFILES.lahore.title,
+        description: REGIONAL_HUB_PROFILES.lahore.description,
+        image: `https://avlive.com.pk${REGIONAL_HUB_PROFILES.lahore.heroImage}`,
+        imageAlt: REGIONAL_HUB_PROFILES.lahore.heroImageAlt,
+        schema: buildRegionalHubJsonLd('lahore')
+      },
+      '/video-conference-in-punjab': {
+        title: NEW_COMMERCIAL_PAGES['video-conference-in-punjab'].title,
+        description: NEW_COMMERCIAL_PAGES['video-conference-in-punjab'].description,
+        image: `https://avlive.com.pk${NEW_COMMERCIAL_PAGES['video-conference-in-punjab'].image}`,
+        imageAlt: NEW_COMMERCIAL_PAGES['video-conference-in-punjab'].imageAlt,
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            ...buildDualOfficeLocalBusinessGraph(),
+            {
+              '@type': 'Service',
+              '@id': 'https://avlive.com.pk/video-conference-in-punjab#service',
+              name: NEW_COMMERCIAL_PAGES['video-conference-in-punjab'].heroHeading,
+              serviceType: 'Provincial & Industrial Video Conferencing Rollout Across Punjab',
+              description: NEW_COMMERCIAL_PAGES['video-conference-in-punjab'].answerFirstVerdict,
+              provider: { '@id': 'https://avlive.com.pk/#organization' },
+              areaServed: ['Punjab', 'Lahore', 'Rawalpindi', 'Faisalabad', 'Sialkot', 'Multan', 'Gujranwala', 'Bahawalpur']
+            },
+            {
+              '@type': 'FAQPage',
+              '@id': 'https://avlive.com.pk/video-conference-in-punjab#faq',
+              mainEntity: NEW_COMMERCIAL_PAGES['video-conference-in-punjab'].faqs.map(f => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: { '@type': 'Answer', text: f.answer }
+              }))
+            }
+          ]
+        }
+      },
       '/guides/smd-led-wall-rental-cost-pakistan': {
         title: SMD_COST_GUIDE_SPEC.title,
         description: SMD_COST_GUIDE_SPEC.description,
@@ -5650,6 +5699,9 @@ async function startServer() {
             { href: '/product/logitech-rally-bar-pakistan', label: 'Logitech Rally Bar Price in Pakistan' },
             { href: '/product/cisco-room-kit-plus-pakistan', label: 'Cisco Room Kit Plus Price in Pakistan' },
             { href: '/services/boardroom-integration', label: 'Boardroom AV Integration & Acoustic Engineering' },
+            { href: '/video-conference-in-islamabad', label: 'Video Conference in Islamabad & Rawalpindi (Blue Area / EPADS)' },
+            { href: '/video-conference-in-lahore', label: 'Video Conference in Lahore (Johar Town Experience Center)' },
+            { href: '/video-conference-in-punjab', label: 'Video Conference Across Punjab (Faisalabad, Sialkot & Multan)' },
             { href: '/video-conference', label: 'Interactive Boardroom Configurator & SIP Architecture' },
             { href: '/event-management-in-pakistan', label: 'Event Management in Pakistan Pillar' },
             { href: '/room-designer', label: '3D Conference Room Designer & BoM Calculator' }
@@ -5781,6 +5833,8 @@ async function startServer() {
             ['Johar Town Experience Center', 'Live Hardware Demo, VC Camera Repair & Emergency Rental', 'Polycom Group 500, Cisco Room Kits, Fold-Flat Teleprompter', 'Free Demo / Rs. 35,000+ Daily Rent']
           ],
           links: [
+            { href: '/video-conference-in-lahore', label: 'Video Conference Systems in Lahore (Johar Town Stock & PKR Guide)' },
+            { href: '/video-conference-in-punjab', label: 'Punjab Industrial Corridor Video Conferencing (Faisalabad, Sialkot, Multan)' },
             { href: '/video-conference-in-pakistan', label: 'Video Conference in Pakistan Pillar' },
             { href: '/event-management-in-pakistan', label: 'Event Management in Pakistan Pillar' },
             { href: '/video-conference-equipment-rental', label: 'Daily Video Conference Rental in Lahore' },
@@ -5821,6 +5875,8 @@ async function startServer() {
             ['Islamabad / Rawalpindi Short-Term Events', 'Daily Video Conference Kit Rental & Live Press Webcasting', 'Poly X70 / Rally Bar Flypack + Bonded Fiber/4G Streaming', 'Rs. 45,000 – Rs. 220,000 / Day']
           ],
           links: [
+            { href: '/video-conference-in-islamabad', label: 'Video Conference Systems in Islamabad & Rawalpindi (EPADS / Blue Area)' },
+            { href: '/video-conference-in-punjab', label: 'Punjab & Northern Corridor Video Conferencing Rollouts' },
             { href: '/video-conference-in-pakistan', label: 'Video Conference in Pakistan Pillar' },
             { href: '/event-management-in-pakistan', label: 'Event Management in Pakistan Pillar' },
             { href: '/simultaneous-interpretation-exhibition-av', label: 'Simultaneous Interpretation Booths Islamabad' },
@@ -5839,6 +5895,25 @@ async function startServer() {
               headers: cfg.comparisonTable.headers,
               rows: cfg.comparisonTable.rows,
               links: cfg.ssrLinks
+            }
+          ])
+        ),
+        ...Object.fromEntries(
+          Object.values(REGIONAL_HUB_PROFILES).map((hub) => [
+            `/${hub.slug}`,
+            {
+              lead: hub.answerFirstVerdict,
+              detail: `${hub.heroSubheading} Regional Office: ${hub.office.streetAddress}, ${hub.office.addressLocality} (${hub.office.postalCode}), ${hub.office.openingHoursDisplay}. ${hub.office.dispatchSla}. Market Demand Benchmark (${REGIONAL_MARKET_INSIGHTS.periodLabel}): Islamabad peak index 96/100, Lahore peak index 100/100, +38% YoY enterprise boardroom demand. Ready-stock systems include ${hub.hardwareAvailability.slice(0, 4).map((h) => `${h.name} (Rs. ${h.pricePkr.toLocaleString('en-US')} — ${h.availabilityLabel})`).join('; ')}. Local Case Studies: ${hub.localCaseStudies.map((cs) => `${cs.title} (${cs.headlineMetric})`).join(' | ')}.`,
+              tableCaption: hub.districtPricingTable.caption,
+              headers: hub.districtPricingTable.headers,
+              rows: hub.districtPricingTable.rows,
+              links: [
+                ...hub.relatedLinks,
+                ...hub.hardwareAvailability.slice(0, 4).map((sku) => ({
+                  href: `/product/${sku.slug}`,
+                  label: `${sku.name} — ${sku.availabilityLabel}`
+                }))
+              ]
             }
           ])
         ),

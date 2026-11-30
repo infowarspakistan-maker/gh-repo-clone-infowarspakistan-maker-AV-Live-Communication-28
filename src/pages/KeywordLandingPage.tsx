@@ -5,6 +5,7 @@ import { SEO } from '../components/SEO';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { RealProjectsAndClients } from '../components/RealProjectsAndClients';
 import { RoomPlatformSelector } from '../components/RoomPlatformSelector';
+import { DeferredMarketInsights } from '../components/DeferredMarketInsights';
 import { NEW_COMMERCIAL_PAGES, buildDualOfficeLocalBusinessGraph } from '../lib/silo-expansion-catalog';
 import {
   RoomSizeSelectorWidget,
@@ -809,15 +810,29 @@ export function KeywordLandingPage() {
       </section>
 
       {/* Route-Specific Interactive Enterprise Module */}
-      {slug === 'video-conference-in-pakistan' && <RoomSizeSelectorWidget />}
+      {(slug === 'video-conference-in-pakistan' ||
+        slug === 'video-conference-in-islamabad' ||
+        slug === 'video-conference-in-lahore' ||
+        slug === 'video-conference-in-punjab') && <RoomSizeSelectorWidget />}
       {slug === 'smd-led-screen-wall-rental-pakistan' && <SmdLedPixelPitchCalculator />}
       {slug === 'av-equipment-rental' && <AvRentalConfiguratorWidget />}
       {slug === 'agm-shareholder-meeting-live-streaming' && <SecpAgmChecklistWidget />}
       {slug === 'live-surgery-medical-conference-broadcast' && <TechnicalSignalDiagram variant="live-surgery" />}
       {slug === 'event-management-in-pakistan' && <EnterpriseClientProofBar />}
-      {(slug === 'lahore' || slug === 'karachi' || slug === 'islamabad') && (
+      {(slug === 'lahore' ||
+        slug === 'karachi' ||
+        slug === 'islamabad' ||
+        slug === 'video-conference-in-islamabad' ||
+        slug === 'video-conference-in-lahore' ||
+        slug === 'video-conference-in-punjab') && (
         <CityLocalProofBlock
-          city={slug === 'lahore' ? 'Lahore' : slug === 'karachi' ? 'Karachi' : 'Islamabad'}
+          city={
+            slug === 'karachi'
+              ? 'Karachi'
+              : slug === 'islamabad' || slug === 'video-conference-in-islamabad'
+              ? 'Islamabad'
+              : 'Lahore'
+          }
         />
       )}
 
@@ -960,6 +975,18 @@ export function KeywordLandingPage() {
         </section>
       )}
 
+      {/* Islamabad & Lahore Regional Demand Intelligence on National & Punjab VC Pillars */}
+      {(slug === 'video-conference-in-pakistan' || slug === 'video-conference-in-punjab') && (
+        <section className="max-w-7xl mx-auto px-4 pb-12">
+          <DeferredMarketInsights
+            defaultCityFocus="both"
+            defaultView="trend"
+            showHubLinks={true}
+            headingLevel="h2"
+          />
+        </section>
+      )}
+
       {/* Verified On-Site Project Gallery & Enterprise Client Roster */}
       <RealProjectsAndClients
         defaultTab={config.pillar === 'Event Management' ? 'events' : 'video-conference'}
@@ -1071,6 +1098,9 @@ export function KeywordLandingPage() {
             <div className="p-5 rounded-2xl bg-[#F8F9FA] border border-gray-200 space-y-2">
               <h3 className="font-black text-[#1A2B4C] uppercase tracking-wider">Locations &amp; SLA Guarantees</h3>
               <ul className="space-y-1.5 font-bold text-[#00B4D8]">
+                <li><Link to="/video-conference-in-islamabad" className="hover:underline">Video Conference in Islamabad &amp; Rawalpindi</Link></li>
+                <li><Link to="/video-conference-in-lahore" className="hover:underline">Video Conference in Lahore (Johar Town HQ)</Link></li>
+                <li><Link to="/video-conference-in-punjab" className="hover:underline">Video Conference Across Punjab Cities</Link></li>
                 <li><Link to="/lahore" className="hover:underline">AV Live Lahore (AV Integration Services Lahore)</Link></li>
                 <li><Link to="/karachi" className="hover:underline">AV Live Karachi Regional Hub</Link></li>
                 <li><Link to="/islamabad" className="hover:underline">AV Live Islamabad Regional Hub</Link></li>

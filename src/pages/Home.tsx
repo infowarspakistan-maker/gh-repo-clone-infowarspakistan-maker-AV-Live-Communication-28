@@ -22,6 +22,7 @@ import { buildProductImageSeo, buildEditorialImageSeo, VIDEO_CONFERENCE_MEDIA_SE
 const TopBrands = React.lazy(() => import('../components/TopBrands').then(m => ({ default: m.TopBrands })));
 const RealProjectsAndClients = React.lazy(() => import('../components/RealProjectsAndClients').then(m => ({ default: m.RealProjectsAndClients })));
 const RoomPlatformSelector = React.lazy(() => import('../components/RoomPlatformSelector').then(m => ({ default: m.RoomPlatformSelector })));
+import { DeferredMarketInsights } from '../components/DeferredMarketInsights';
 
 const DEFAULT_HERO_SLIDES = [
   {
@@ -1128,6 +1129,18 @@ export function Home() {
           <React.Suspense fallback={null}>
             <RoomPlatformSelector />
           </React.Suspense>
+        </div>
+      </section>
+
+      {/* Regional Market Insights (Islamabad & Lahore Video Conferencing Demand — Viewport-Deferred Recharts Chunk, 0 KB Entry Bundle Cost) */}
+      <section className="bg-[#F8FAFC] pb-10 lg:pb-14">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8">
+          <DeferredMarketInsights
+            defaultCityFocus="both"
+            defaultView="trend"
+            showHubLinks={true}
+            headingLevel="h2"
+          />
         </div>
       </section>
 

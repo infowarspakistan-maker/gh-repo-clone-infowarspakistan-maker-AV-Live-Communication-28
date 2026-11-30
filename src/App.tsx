@@ -23,6 +23,7 @@ const Category = React.lazy(() => import('./pages/Category').then(m => ({ defaul
 const ServicesLanding = React.lazy(() => import('./pages/services/ServicesLanding').then(m => ({ default: m.ServicesLanding })));
 const ServiceDetail = React.lazy(() => import('./pages/services/ServiceDetail').then(m => ({ default: m.ServiceDetail })));
 const KeywordLandingPage = React.lazy(() => import('./pages/KeywordLandingPage').then(m => ({ default: m.KeywordLandingPage })));
+const RegionalPerformanceHub = React.lazy(() => import('./pages/RegionalPerformanceHub').then(m => ({ default: m.RegionalPerformanceHub })));
 const Blog = React.lazy(() => import('./pages/Blog').then(m => ({ default: m.Blog })));
 
 // Secondary & utility public routes code-split to minimize Mobile TBT & initial JS parse time
@@ -393,6 +394,12 @@ const StaticPrimaryNav = React.memo(function StaticPrimaryNav({ pathname }: { pa
               <Link to="/services/boardroom-integration" className="font-semibold text-[11px] text-gray-600 hover:text-[#00B4D8] hover:underline block normal-case">
                 Explore Turnkey Boardroom AV Integration &amp; Acoustic Calibration →
               </Link>
+              <div className="pt-1.5 mt-1.5 border-t border-blue-100/80 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-bold normal-case">
+                <span className="text-slate-500">Regional Hubs:</span>
+                <Link to="/video-conference-in-islamabad" className="text-[#1A2B4C] hover:text-[#00B4D8] hover:underline">Islamabad &amp; Rawalpindi</Link>
+                <Link to="/video-conference-in-lahore" className="text-[#1A2B4C] hover:text-[#00B4D8] hover:underline">Lahore HQ</Link>
+                <Link to="/video-conference-in-punjab" className="text-[#1A2B4C] hover:text-[#00B4D8] hover:underline">Punjab Cities</Link>
+              </div>
             </div>
             <div className="grid grid-cols-3 gap-5">
               <div>
@@ -1154,6 +1161,9 @@ function Navbar() {
               </div>
               <div className="divide-y divide-gray-50">
                 {[
+                  { label: 'Video Conference in Islamabad', path: '/video-conference-in-islamabad', badge: 'VI' },
+                  { label: 'Video Conference in Lahore', path: '/video-conference-in-lahore', badge: 'VL' },
+                  { label: 'Video Conference in Punjab', path: '/video-conference-in-punjab', badge: 'VP' },
                   { label: 'AV Live Lahore Head Office', path: '/lahore', badge: 'LH' },
                   { label: 'AV Live Karachi Regional Hub', path: '/karachi', badge: 'KH' },
                   { label: 'AV Live Islamabad Regional Hub', path: '/islamabad', badge: 'IS' },
@@ -1447,6 +1457,19 @@ export default function App() {
             <Route path="/video-conferencing" element={<Navigate to="/video-conference-in-pakistan" replace />} />
             <Route path="/video-conferencing-solutions" element={<Navigate to="/video-conference-in-pakistan" replace />} />
             <Route path="/video-conference-in-pakistan" element={<KeywordLandingPage />} />
+            <Route path="/video-conference-in-islamabad" element={<RegionalPerformanceHub hubKey="islamabad" />} />
+            <Route path="/video-conference-in-lahore" element={<RegionalPerformanceHub hubKey="lahore" />} />
+            <Route path="/video-conference-in-punjab" element={<KeywordLandingPage />} />
+            <Route path="/video-conferencing-islamabad" element={<Navigate to="/video-conference-in-islamabad" replace />} />
+            <Route path="/islamabad-video-conferencing" element={<Navigate to="/video-conference-in-islamabad" replace />} />
+            <Route path="/video-conferencing-in-islamabad" element={<Navigate to="/video-conference-in-islamabad" replace />} />
+            <Route path="/video-conferencing-lahore" element={<Navigate to="/video-conference-in-lahore" replace />} />
+            <Route path="/lahore-video-conferencing" element={<Navigate to="/video-conference-in-lahore" replace />} />
+            <Route path="/video-conferencing-in-lahore" element={<Navigate to="/video-conference-in-lahore" replace />} />
+            <Route path="/video-conferencing-punjab" element={<Navigate to="/video-conference-in-punjab" replace />} />
+            <Route path="/punjab-video-conferencing" element={<Navigate to="/video-conference-in-punjab" replace />} />
+            <Route path="/video-conferencing-in-punjab" element={<Navigate to="/video-conference-in-punjab" replace />} />
+            <Route path="/punjab" element={<Navigate to="/video-conference-in-punjab" replace />} />
             <Route path="/event-management-in-pakistan" element={<KeywordLandingPage />} />
             <Route path="/corporate-event-management" element={<Navigate to="/event-management-in-pakistan" replace />} />
             <Route path="/live-streaming-services" element={<KeywordLandingPage />} />

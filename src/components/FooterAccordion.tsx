@@ -113,6 +113,9 @@ const BRAND_PORTAL_SEO_LINKS: SeoFooterLinkItem[] = [
 ];
 
 const B2B_REGIONAL_AND_POLICY_SEO_LINKS: SeoFooterLinkItem[] = [
+  { path: '/video-conference-in-islamabad', label: 'Video Conference in Islamabad & Rawalpindi' },
+  { path: '/video-conference-in-lahore', label: 'Video Conference in Lahore (Johar Town HQ)' },
+  { path: '/video-conference-in-punjab', label: 'Video Conference Across Punjab Cities' },
   { path: '/lahore', label: 'AV Live Lahore Head Office Hub' },
   { path: '/karachi', label: 'AV Live Karachi Regional Hub' },
   { path: '/islamabad', label: 'AV Live Islamabad Regional Hub' },

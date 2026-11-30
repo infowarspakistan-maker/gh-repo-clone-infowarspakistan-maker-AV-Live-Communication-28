@@ -22,10 +22,30 @@ export type WallAcousticStyle =
   | 'matte-plaster'
   | 'glass-partition';
 
+export type RoomThemeMode = 'studio' | 'daylight' | 'broadcast';
+
 export type DisplayMode = 'single' | 'dual' | 'smd-wall';
 export type DisplaySizeInches = 55 | 65 | 75 | 86 | 98;
 export type SmdPitch = 'P2.5' | 'P2.9' | 'P3.9';
 export type MeasurementUnit = 'm' | 'ft';
+
+export type OemHardwareProfile =
+  | 'poly-usb'
+  | 'poly-x32'
+  | 'poly-x52'
+  | 'poly-x72'
+  | 'poly-g7500'
+  | 'poly-group500'
+  | 'cisco-room-bar'
+  | 'cisco-room-kit'
+  | 'cisco-quad-plus'
+  | 'cisco-quad-eq'
+  | 'logitech-rally-mini'
+  | 'logitech-rally-bar'
+  | 'horion-k6a';
+
+export type OemControllerProfile = 'poly-tc10' | 'cisco-navigator' | 'logitech-tap' | 'none';
+export type OemMicPodProfile = 'poly-ip-mic' | 'cisco-table-mic' | 'logitech-rally-pod' | 'poly-tri-mic';
 
 export interface RoomEndpointDevice {
   slug: string;
@@ -34,9 +54,44 @@ export interface RoomEndpointDevice {
   mpn: string;
   tier: 'Huddle' | 'Medium' | 'Large' | 'Auditorium';
   formFactor: 'video-bar' | 'dual-lens-bar' | 'quad-cam-kit' | 'modular-ptz' | 'smart-board';
+  /** Horizontal FOV in degrees (backward-compatible alias for hfovDeg) */
   fovDeg: number;
+  /** True horizontal optical FOV (degrees) from OEM datasheet */
+  hfovDeg: number;
+  /** True vertical optical FOV (degrees) from OEM datasheet */
+  vfovDeg: number;
+  /** Diagonal optical FOV (degrees) from OEM datasheet */
+  dfovDeg: number;
+  /** Dual-lens or multi-sensor telephoto crossover support */
+  dualLens: boolean;
+  /** Narrow telephoto horizontal FOV (degrees) when dualLens is true */
+  teleHfovDeg?: number;
+  /** Narrow telephoto vertical FOV (degrees) when dualLens is true */
+  teleVfovDeg?: number;
+  opticalZoomLabel: string;
+  mountType: 'below' | 'above' | 'integrated-top' | 'shelf-ptz';
+  minFocusDistM: number;
   maxOpticalDistanceM: number;
+  /** Extended usable mic pickup reach (m) — backward-compatible alias */
   micPickupM: number;
+  /** High-SNR optimal direct voice pickup radius (m, >= 18 dB SNR) */
+  micOptimalRangeM: number;
+  /** Extended AGC usable pickup radius (m, 12-18 dB SNR) */
+  micExtendedRangeM: number;
+  /** Forward beamforming pickup sector (degrees; 360 for tabletop-primary systems) */
+  micBeamSectorDeg: number;
+  /** Integrated or paired speaker acoustic output at 1m (dB SPL) */
+  speakerSplAt1mDb: number;
+  /** Horizontal speaker dispersion angle (degrees) */
+  speakerDispersionDeg: number;
+  noiseSuppressionTech: string;
+  /** Real physical OEM chassis dimensions in meters */
+  chassisWidthM: number;
+  chassisHeightM: number;
+  chassisDepthM: number;
+  hardwareProfile: OemHardwareProfile;
+  controllerProfile: OemControllerProfile;
+  micPodProfile: OemMicPodProfile;
   maxExpansionMics: number;
   supportsDualDisplay: boolean;
   supportsCeilingMic: boolean;
@@ -106,9 +161,19 @@ export interface SeatPoint {
   angleRad: number; // chair facing direction
   distanceFromCamM: number;
   angleFromCamDeg: number;
+  verticalAngleDeg: number;
+  inHorizontalFov: boolean;
+  inVerticalFov: boolean;
   inCameraFov: boolean;
+  inTelephotoZone: boolean;
+  nearWallBlindSpot: boolean;
   inOptimalRange: boolean;
   inMicPickup: boolean;
+  snrMarginDb: number;
+  micGainTier: 'optimal' | 'usable' | 'weak';
+  capturedBy: 'bar' | 'table-pod' | 'ceiling-array';
+  nearestMicDistM: number;
+  playbackSplDb: number;
   status: 'optimal' | 'edge' | 'out';
 }
 
@@ -118,7 +183,15 @@ export interface MicNode {
   type: 'bar' | 'table-pod' | 'ceiling-array';
   x: number;
   z: number;
+  mountHeightM: number;
+  /** Extended usable radius (backward-compatible alias) */
   radiusM: number;
+  /** High-SNR optimal direct voice contour radius (>= 18 dB SNR) */
+  optimalRadiusM: number;
+  /** Extended AGC contour radius (12-18 dB SNR) */
+  extendedRadiusM: number;
+  /** Pickup pattern sector in degrees (e.g. 120° bar beamforming vs 360° omni pod) */
+  beamSectorDeg: number;
 }
 
 export interface BomLineItem {
@@ -137,9 +210,13 @@ export interface BomLineItem {
 export interface RoomEngineeringReport {
   areaSqM: number;
   areaSqFt: number;
+  roomVolumeM3: number;
   displayWidthM: number;
   displayHeightM: number;
   displayCenterY: number;
+  cameraMountY: number;
+  cameraMountZ: number;
+  cameraTiltDeg: number;
   minViewingDistM: number;
   maxViewingDistM: number;
   furthestSeatDistM: number;
@@ -153,8 +230,21 @@ export interface RoomEngineeringReport {
   displaySizingStatus: 'pass' | 'oversized' | 'undersized';
   seatsInFovCount: number;
   seatsInMicCount: number;
+  optimalMicSeatsCount: number;
+  usableMicSeatsCount: number;
+  weakMicSeatsCount: number;
+  nearWallBlindCount: number;
+  telephotoSeatsCount: number;
   fovCoveragePct: number;
   micCoveragePct: number;
+  rt60Seconds: number;
+  rt60Status: 'optimal' | 'acceptable' | 'reverberant';
+  avgAbsorptionAlpha: number;
+  minSeatSnrDb: number;
+  avgSeatSnrDb: number;
+  furthestSeatSplDb: number;
+  splStatus: 'pass' | 'marginal' | 'low';
+  acousticRecommendation: string;
   readinessScore: number;
   recommendedExpansionMics: number;
   seatPoints: SeatPoint[];
@@ -193,14 +283,33 @@ export const ROOM_ENDPOINTS: RoomEndpointDevice[] = [
     mpn: '7200-85830-012',
     tier: 'Huddle',
     formFactor: 'video-bar',
-    fovDeg: 120,
+    fovDeg: 110,
+    hfovDeg: 110,
+    vfovDeg: 68,
+    dfovDeg: 120,
+    dualLens: false,
+    opticalZoomLabel: '5× EPTZ Digital · DirectorAI',
+    mountType: 'below',
+    minFocusDistM: 0.7,
     maxOpticalDistanceM: 4.8,
-    micPickupM: 4.5,
+    micPickupM: 4.57,
+    micOptimalRangeM: 3.3,
+    micExtendedRangeM: 4.57,
+    micBeamSectorDeg: 120,
+    speakerSplAt1mDb: 90,
+    speakerDispersionDeg: 115,
+    noiseSuppressionTech: 'Poly NoiseBlockAI + Acoustic Fence',
+    chassisWidthM: 0.70,
+    chassisHeightM: 0.105,
+    chassisDepthM: 0.07,
+    hardwareProfile: 'poly-usb',
+    controllerProfile: 'none',
+    micPodProfile: 'poly-ip-mic',
     maxExpansionMics: 1,
     supportsDualDisplay: false,
     supportsCeilingMic: false,
     includesTouchController: false,
-    summary: '4K 120° FOV DirectorAI speaker-tracking USB bar with Acoustic Fence.',
+    summary: '4K 110° HFOV (120° DFOV) USB bar with 6-mic Acoustic Fence & 90 dB stereo speakers.',
     platforms: 'USB BYOD · Teams · Zoom · Meet',
     unitPricePkr: getMetaPrice('poly-studio-usb-video-bar-pakistan', 248000),
     image: getMetaImage('poly-studio-usb-video-bar-pakistan', '/images/video-conference/huddle-space.webp'),
@@ -213,13 +322,32 @@ export const ROOM_ENDPOINTS: RoomEndpointDevice[] = [
     tier: 'Huddle',
     formFactor: 'video-bar',
     fovDeg: 120,
+    hfovDeg: 120,
+    vfovDeg: 74,
+    dfovDeg: 132,
+    dualLens: false,
+    opticalZoomLabel: '5× Digital · 20MP 4K Gen-2',
+    mountType: 'below',
+    minFocusDistM: 0.65,
     maxOpticalDistanceM: 5.0,
     micPickupM: 4.6,
+    micOptimalRangeM: 3.4,
+    micExtendedRangeM: 4.6,
+    micBeamSectorDeg: 125,
+    speakerSplAt1mDb: 86,
+    speakerDispersionDeg: 115,
+    noiseSuppressionTech: 'Poly NoiseBlockAI + Acoustic Fence',
+    chassisWidthM: 0.577,
+    chassisHeightM: 0.081,
+    chassisDepthM: 0.077,
+    hardwareProfile: 'poly-x32',
+    controllerProfile: 'poly-tc10',
+    micPodProfile: 'poly-ip-mic',
     maxExpansionMics: 1,
     supportsDualDisplay: true,
     supportsCeilingMic: false,
     includesTouchController: false,
-    summary: 'Standalone Poly VideoOS 4K appliance bar for huddle & focus rooms.',
+    summary: 'Gen-2 20MP 120° HFOV all-in-one VideoOS bar engineered for tight focus & huddle spaces.',
     platforms: 'Native Teams · Zoom · SIP/H.323',
     unitPricePkr: getMetaPrice('poly-studio-x32-pakistan', 495000),
     image: getMetaImage('poly-studio-x32-pakistan', '/images/video-conference/huddle-space.webp'),
@@ -231,14 +359,33 @@ export const ROOM_ENDPOINTS: RoomEndpointDevice[] = [
     mpn: '960-001336',
     tier: 'Huddle',
     formFactor: 'video-bar',
-    fovDeg: 120,
+    fovDeg: 113,
+    hfovDeg: 113,
+    vfovDeg: 80.7,
+    dfovDeg: 120,
+    dualLens: false,
+    opticalZoomLabel: '4× HD Digital Motorized PTZ + AI Viewfinder',
+    mountType: 'below',
+    minFocusDistM: 0.7,
     maxOpticalDistanceM: 5.2,
-    micPickupM: 4.8,
+    micPickupM: 4.5,
+    micOptimalRangeM: 3.3,
+    micExtendedRangeM: 4.5,
+    micBeamSectorDeg: 120,
+    speakerSplAt1mDb: 85,
+    speakerDispersionDeg: 115,
+    noiseSuppressionTech: 'Logitech RightSound AI Voice Leveling',
+    chassisWidthM: 0.719,
+    chassisHeightM: 0.091,
+    chassisDepthM: 0.101,
+    hardwareProfile: 'logitech-rally-mini',
+    controllerProfile: 'logitech-tap',
+    micPodProfile: 'logitech-rally-pod',
     maxExpansionMics: 2,
     supportsDualDisplay: true,
     supportsCeilingMic: false,
     includesTouchController: false,
-    summary: 'Motorized pan/tilt 120° 4K bar with RightSight 2 AI Viewfinder.',
+    summary: 'Motorized PTZ 113° HFOV 4K bar with secondary AI Viewfinder & 6× MEMS beamforming mics.',
     platforms: 'CollabOS · Teams · Zoom · USB',
     unitPricePkr: getMetaPrice('logitech-rally-bar-mini-pakistan', 635000),
     image: getMetaImage('logitech-rally-bar-mini-pakistan', '/images/video-conference/huddle-space.webp'),
@@ -251,13 +398,32 @@ export const ROOM_ENDPOINTS: RoomEndpointDevice[] = [
     tier: 'Medium',
     formFactor: 'video-bar',
     fovDeg: 95,
+    hfovDeg: 95,
+    vfovDeg: 61,
+    dfovDeg: 110,
+    dualLens: false,
+    opticalZoomLabel: '5× Digital · 20MP Low-Distortion 4K',
+    mountType: 'below',
+    minFocusDistM: 0.85,
     maxOpticalDistanceM: 7.2,
-    micPickupM: 6.1,
+    micPickupM: 6.09,
+    micOptimalRangeM: 4.4,
+    micExtendedRangeM: 6.09,
+    micBeamSectorDeg: 120,
+    speakerSplAt1mDb: 88,
+    speakerDispersionDeg: 115,
+    noiseSuppressionTech: 'Poly NoiseBlockAI + Acoustic Fence',
+    chassisWidthM: 0.769,
+    chassisHeightM: 0.115,
+    chassisDepthM: 0.103,
+    hardwareProfile: 'poly-x52',
+    controllerProfile: 'poly-tc10',
+    micPodProfile: 'poly-ip-mic',
     maxExpansionMics: 2,
     supportsDualDisplay: true,
     supportsCeilingMic: false,
     includesTouchController: false,
-    summary: '20MP 4K UltraHD bar with 95° low-distortion optics & DirectorAI.',
+    summary: '20MP 4K UltraHD Gen-2 bar with 95° HFOV low-distortion lens & 2×20W chamber speakers.',
     platforms: 'Native Teams · Zoom · Webex · SIP',
     unitPricePkr: getMetaPrice('poly-studio-x52-pakistan', 765000),
     image: getMetaImage('poly-studio-x52-pakistan', '/images/video-conference/boardroom-hero.webp'),
@@ -270,13 +436,32 @@ export const ROOM_ENDPOINTS: RoomEndpointDevice[] = [
     tier: 'Medium',
     formFactor: 'video-bar',
     fovDeg: 120,
+    hfovDeg: 120,
+    vfovDeg: 74,
+    dfovDeg: 132,
+    dualLens: false,
+    opticalZoomLabel: '5× Digital · 12MP Cisco Frames AI',
+    mountType: 'below',
+    minFocusDistM: 0.7,
     maxOpticalDistanceM: 6.5,
-    micPickupM: 5.5,
+    micPickupM: 5.0,
+    micOptimalRangeM: 3.6,
+    micExtendedRangeM: 5.0,
+    micBeamSectorDeg: 120,
+    speakerSplAt1mDb: 86,
+    speakerDispersionDeg: 115,
+    noiseSuppressionTech: 'Cisco BabbleLabs AI Noise Removal',
+    chassisWidthM: 0.538,
+    chassisHeightM: 0.082,
+    chassisDepthM: 0.072,
+    hardwareProfile: 'cisco-room-bar',
+    controllerProfile: 'cisco-navigator',
+    micPodProfile: 'cisco-table-mic',
     maxExpansionMics: 2,
     supportsDualDisplay: true,
     supportsCeilingMic: false,
     includesTouchController: true,
-    summary: 'All-in-one Webex & Teams bar including 10.1" Room Navigator panel.',
+    summary: '120° HFOV dual-OS RoomOS / native MTR bar bundled with 10.1" Cisco Room Navigator.',
     platforms: 'Cisco Webex · Teams · Zoom · USB-C',
     unitPricePkr: getMetaPrice('cisco-room-bar-pakistan', 895000),
     image: getMetaImage('cisco-room-bar-pakistan', '/images/products/cisco-room-kit-studio.jpg'),
@@ -288,14 +473,35 @@ export const ROOM_ENDPOINTS: RoomEndpointDevice[] = [
     mpn: '960-001308',
     tier: 'Medium',
     formFactor: 'video-bar',
-    fovDeg: 90,
-    maxOpticalDistanceM: 8.5,
+    fovDeg: 82.1,
+    hfovDeg: 82.1,
+    vfovDeg: 52.2,
+    dfovDeg: 90,
+    dualLens: true,
+    teleHfovDeg: 42,
+    teleVfovDeg: 26,
+    opticalZoomLabel: '5× True Optical PTZ (15× Total) + AI Viewfinder',
+    mountType: 'below',
+    minFocusDistM: 0.9,
+    maxOpticalDistanceM: 8.8,
     micPickupM: 7.0,
+    micOptimalRangeM: 4.8,
+    micExtendedRangeM: 7.0,
+    micBeamSectorDeg: 120,
+    speakerSplAt1mDb: 90,
+    speakerDispersionDeg: 120,
+    noiseSuppressionTech: 'Logitech RightSound AI + Anti-Vibration Enclosure',
+    chassisWidthM: 0.910,
+    chassisHeightM: 0.164,
+    chassisDepthM: 0.130,
+    hardwareProfile: 'logitech-rally-bar',
+    controllerProfile: 'logitech-tap',
+    micPodProfile: 'logitech-rally-pod',
     maxExpansionMics: 4,
     supportsDualDisplay: true,
     supportsCeilingMic: true,
     includesTouchController: false,
-    summary: '5x optical / 15x total PTZ zoom with up to 4 daisy-chained mic pods.',
+    summary: '82.1° HFOV motorized 5× optical PTZ bar with dual 70mm drivers & up to 4 Rally Mic Pods.',
     platforms: 'CollabOS · Teams · Zoom · BYOD',
     unitPricePkr: getMetaPrice('logitech-rally-bar-pakistan', 865000),
     image: getMetaImage('logitech-rally-bar-pakistan', '/images/video-conference/boardroom-hero.webp'),
@@ -308,13 +514,32 @@ export const ROOM_ENDPOINTS: RoomEndpointDevice[] = [
     tier: 'Medium',
     formFactor: 'video-bar',
     fovDeg: 83,
+    hfovDeg: 83,
+    vfovDeg: 51.5,
+    dfovDeg: 92,
+    dualLens: false,
+    opticalZoomLabel: '3× Digital · 15.1MP 5K Sensor',
+    mountType: 'below',
+    minFocusDistM: 0.9,
     maxOpticalDistanceM: 8.0,
-    micPickupM: 6.0,
+    micPickupM: 5.5,
+    micOptimalRangeM: 4.0,
+    micExtendedRangeM: 5.5,
+    micBeamSectorDeg: 115,
+    speakerSplAt1mDb: 87,
+    speakerDispersionDeg: 115,
+    noiseSuppressionTech: 'Cisco BabbleLabs + Best Overview',
+    chassisWidthM: 0.700,
+    chassisHeightM: 0.106,
+    chassisDepthM: 0.088,
+    hardwareProfile: 'cisco-room-kit',
+    controllerProfile: 'cisco-navigator',
+    micPodProfile: 'cisco-table-mic',
     maxExpansionMics: 2,
     supportsDualDisplay: true,
     supportsCeilingMic: false,
     includesTouchController: true,
-    summary: '5K UltraHD integrated bar with 6-element beamforming mic array.',
+    summary: '5K UltraHD 83° HFOV × 51.5° VFOV integrated bar with 6-driver directional speaker array.',
     platforms: 'Webex · Teams · SIP · H.323',
     unitPricePkr: getMetaPrice('cisco-room-kit-pakistan', 1190000),
     image: getMetaImage('cisco-room-kit-pakistan', '/images/products/cisco-room-kit-studio.jpg'),
@@ -326,14 +551,33 @@ export const ROOM_ENDPOINTS: RoomEndpointDevice[] = [
     mpn: 'HRN-K6A-65-BUNDLE',
     tier: 'Medium',
     formFactor: 'smart-board',
-    fovDeg: 120,
+    fovDeg: 104,
+    hfovDeg: 104,
+    vfovDeg: 64,
+    dfovDeg: 116,
+    dualLens: false,
+    opticalZoomLabel: '48MP Top AI Auto-Framing Camera',
+    mountType: 'integrated-top',
+    minFocusDistM: 0.9,
     maxOpticalDistanceM: 7.5,
     micPickupM: 8.0,
+    micOptimalRangeM: 5.2,
+    micExtendedRangeM: 8.0,
+    micBeamSectorDeg: 120,
+    speakerSplAt1mDb: 86,
+    speakerDispersionDeg: 115,
+    noiseSuppressionTech: '8-Mic Far-Field AEC / AGC / ANS',
+    chassisWidthM: 1.488,
+    chassisHeightM: 0.897,
+    chassisDepthM: 0.088,
+    hardwareProfile: 'horion-k6a',
+    controllerProfile: 'none',
+    micPodProfile: 'poly-ip-mic',
     maxExpansionMics: 1,
     supportsDualDisplay: false,
     supportsCeilingMic: false,
     includesTouchController: true,
-    summary: '65" 4K interactive display with integrated 48MP AI camera & 8-mic array.',
+    summary: '65" 4K touch panel with integrated top 48MP 104° AI camera, 8-mic array & 45W 2.1 audio.',
     platforms: 'Android 13 + Windows OPS · Zoom · Teams',
     unitPricePkr: getMetaPrice('horion-k6a-bundle-special-offer', 645000),
     image: getMetaImage('horion-k6a-bundle-special-offer', '/images/video-conference/boardroom-hero.webp'),
@@ -346,13 +590,34 @@ export const ROOM_ENDPOINTS: RoomEndpointDevice[] = [
     tier: 'Large',
     formFactor: 'dual-lens-bar',
     fovDeg: 120,
+    hfovDeg: 120,
+    vfovDeg: 74,
+    dfovDeg: 132,
+    dualLens: true,
+    teleHfovDeg: 70,
+    teleVfovDeg: 43,
+    opticalZoomLabel: 'Dual 20MP (120° Wide + 70° Tele · 7.3×)',
+    mountType: 'below',
+    minFocusDistM: 0.75,
     maxOpticalDistanceM: 10.5,
-    micPickupM: 7.6,
+    micPickupM: 7.62,
+    micOptimalRangeM: 5.4,
+    micExtendedRangeM: 7.62,
+    micBeamSectorDeg: 125,
+    speakerSplAt1mDb: 90,
+    speakerDispersionDeg: 120,
+    noiseSuppressionTech: 'Poly DirectorAI Dual-Lens + Acoustic Fence',
+    chassisWidthM: 0.840,
+    chassisHeightM: 0.135,
+    chassisDepthM: 0.117,
+    hardwareProfile: 'poly-x72',
+    controllerProfile: 'poly-tc10',
+    micPodProfile: 'poly-ip-mic',
     maxExpansionMics: 3,
     supportsDualDisplay: true,
     supportsCeilingMic: true,
     includesTouchController: false,
-    summary: 'Dual 20MP wide + telephoto 4K lenses for deep executive boardrooms.',
+    summary: 'Dual 20MP 120° wide + 70° telephoto lenses with two-way stereo drivers for 12–24 seats.',
     platforms: 'Native Teams · Zoom · SIP · H.323',
     unitPricePkr: getMetaPrice('poly-studio-x72-pakistan', 1165000),
     image: getMetaImage('poly-studio-x72-pakistan', '/images/products/poly-x70-studio.jpg'),
@@ -364,14 +629,35 @@ export const ROOM_ENDPOINTS: RoomEndpointDevice[] = [
     mpn: '7200-64550-001',
     tier: 'Large',
     formFactor: 'modular-ptz',
-    fovDeg: 78,
-    maxOpticalDistanceM: 12.0,
-    micPickupM: 7.5,
+    fovDeg: 72,
+    hfovDeg: 72,
+    vfovDeg: 44.5,
+    dfovDeg: 80,
+    dualLens: true,
+    teleHfovDeg: 28,
+    teleVfovDeg: 16,
+    opticalZoomLabel: 'EagleEye IV 12× True Optical PTZ',
+    mountType: 'shelf-ptz',
+    minFocusDistM: 1.0,
+    maxOpticalDistanceM: 12.5,
+    micPickupM: 6.0,
+    micOptimalRangeM: 4.2,
+    micExtendedRangeM: 6.0,
+    micBeamSectorDeg: 360,
+    speakerSplAt1mDb: 86,
+    speakerDispersionDeg: 110,
+    noiseSuppressionTech: 'Polycom Acoustic Clarity + NoiseBlock + LPR',
+    chassisWidthM: 0.288,
+    chassisHeightM: 0.030,
+    chassisDepthM: 0.122,
+    hardwareProfile: 'poly-group500',
+    controllerProfile: 'poly-tc10',
+    micPodProfile: 'poly-tri-mic',
     maxExpansionMics: 4,
     supportsDualDisplay: true,
     supportsCeilingMic: true,
     includesTouchController: false,
-    summary: 'EagleEye IV 12x optical PTZ codec for sovereign SIP/H.323 boardrooms.',
+    summary: 'Sovereign SIP/H.323 hardware codec + EagleEye IV 12× optical PTZ & 360° mic arrays.',
     platforms: 'On-Premises SIP / H.323 · AES-256',
     unitPricePkr: getMetaPrice('polycom-realpresence-group-500-pakistan', 745000),
     image: getMetaImage('polycom-realpresence-group-500-pakistan', '/images/products/polycom-group-500-eagleeye-iv.jpg'),
@@ -384,13 +670,34 @@ export const ROOM_ENDPOINTS: RoomEndpointDevice[] = [
     tier: 'Large',
     formFactor: 'quad-cam-kit',
     fovDeg: 83,
+    hfovDeg: 83,
+    vfovDeg: 51.5,
+    dfovDeg: 92,
+    dualLens: true,
+    teleHfovDeg: 50,
+    teleVfovDeg: 30,
+    opticalZoomLabel: 'Quad Camera (4× 20MP Wide + 3× Tele · 5×)',
+    mountType: 'below',
+    minFocusDistM: 0.9,
     maxOpticalDistanceM: 12.5,
-    micPickupM: 8.5,
+    micPickupM: 7.5,
+    micOptimalRangeM: 5.2,
+    micExtendedRangeM: 7.5,
+    micBeamSectorDeg: 120,
+    speakerSplAt1mDb: 91,
+    speakerDispersionDeg: 120,
+    noiseSuppressionTech: 'Cisco SpeakerTrack + BabbleLabs AI',
+    chassisWidthM: 0.950,
+    chassisHeightM: 0.120,
+    chassisDepthM: 0.103,
+    hardwareProfile: 'cisco-quad-plus',
+    controllerProfile: 'cisco-navigator',
+    micPodProfile: 'cisco-table-mic',
     maxExpansionMics: 4,
     supportsDualDisplay: true,
     supportsCeilingMic: true,
     includesTouchController: true,
-    summary: '5K Quad Camera speaker-tracking bar + Codec Plus + Navigator.',
+    summary: '950mm Quad Camera 83° wide + 50° telephoto array, 6-driver audio bar & Codec Plus.',
     platforms: 'Webex · Teams Interop · SIP/H.323',
     unitPricePkr: getMetaPrice('cisco-room-kit-plus-pakistan', 1780000),
     image: getMetaImage('cisco-room-kit-plus-pakistan', '/images/products/cisco-room-kit-eq.webp'),
@@ -402,14 +709,35 @@ export const ROOM_ENDPOINTS: RoomEndpointDevice[] = [
     mpn: '7200-87310-001',
     tier: 'Auditorium',
     formFactor: 'modular-ptz',
-    fovDeg: 85,
+    fovDeg: 120,
+    hfovDeg: 120,
+    vfovDeg: 74,
+    dfovDeg: 132,
+    dualLens: true,
+    teleHfovDeg: 70,
+    teleVfovDeg: 43,
+    opticalZoomLabel: 'Modular Studio E70 Dual-20MP / 12× PTZ',
+    mountType: 'shelf-ptz',
+    minFocusDistM: 0.85,
     maxOpticalDistanceM: 16.0,
-    micPickupM: 9.0,
+    micPickupM: 8.5,
+    micOptimalRangeM: 6.0,
+    micExtendedRangeM: 8.5,
+    micBeamSectorDeg: 125,
+    speakerSplAt1mDb: 92,
+    speakerDispersionDeg: 125,
+    noiseSuppressionTech: 'Poly DirectorAI Multi-Cam + Dante/Biamp DSP',
+    chassisWidthM: 0.349,
+    chassisHeightM: 0.038,
+    chassisDepthM: 0.140,
+    hardwareProfile: 'poly-g7500',
+    controllerProfile: 'poly-tc10',
+    micPodProfile: 'poly-ip-mic',
     maxExpansionMics: 4,
     supportsDualDisplay: true,
     supportsCeilingMic: true,
     includesTouchController: false,
-    summary: 'Modular dual-4K codec with PoE+ IP table/ceiling mics & multi-PTZ.',
+    summary: 'Rack-ready modular 4K codec with PoE+ IP mics, dual-lens E70 optics & Dante ceiling DSP.',
     platforms: 'Teams · Zoom · Native H.323 / SIP',
     unitPricePkr: getMetaPrice('poly-g7500-pakistan', 1420000),
     image: getMetaImage('poly-g7500-pakistan', '/images/products/poly-x70-boardroom.jpg'),
@@ -422,13 +750,34 @@ export const ROOM_ENDPOINTS: RoomEndpointDevice[] = [
     tier: 'Auditorium',
     formFactor: 'quad-cam-kit',
     fovDeg: 83,
+    hfovDeg: 83,
+    vfovDeg: 51.5,
+    dfovDeg: 92,
+    dualLens: true,
+    teleHfovDeg: 50,
+    teleVfovDeg: 30,
+    opticalZoomLabel: 'NVIDIA AI Quad Camera (4× 20MP · 5× Tele)',
+    mountType: 'below',
+    minFocusDistM: 0.9,
     maxOpticalDistanceM: 18.0,
-    micPickupM: 10.0,
+    micPickupM: 9.0,
+    micOptimalRangeM: 6.2,
+    micExtendedRangeM: 9.0,
+    micBeamSectorDeg: 125,
+    speakerSplAt1mDb: 93,
+    speakerDispersionDeg: 125,
+    noiseSuppressionTech: 'Cisco Cross-View AI + AES67 / BabbleLabs',
+    chassisWidthM: 0.950,
+    chassisHeightM: 0.120,
+    chassisDepthM: 0.103,
+    hardwareProfile: 'cisco-quad-eq',
+    controllerProfile: 'cisco-navigator',
+    micPodProfile: 'cisco-table-mic',
     maxExpansionMics: 4,
     supportsDualDisplay: true,
     supportsCeilingMic: true,
     includesTouchController: true,
-    summary: 'NVIDIA AI Codec EQ + Quad Camera supporting triple 4K & SMD walls.',
+    summary: 'Flagship NVIDIA Codec EQ + 4×20MP Quad Camera supporting triple 4K, SMD walls & AES67.',
     platforms: 'Webex · Native Teams · SIP/H.323',
     unitPricePkr: getMetaPrice('cisco-room-kit-eq-pakistan', 2620000),
     image: getMetaImage('cisco-room-kit-eq-pakistan', '/images/products/cisco-room-kit-eq.webp'),
@@ -460,7 +809,7 @@ export const ROOM_PRESETS: RoomPresetTemplate[] = [
     includeTouchController: false,
     tableFinish: 'birch',
     wallStyle: 'glass-partition',
-    description: 'Compact booth or 4-person huddle pod with 120° wide-angle camera optics.',
+    description: 'Compact booth or 4-person huddle pod with 110° HFOV wide-angle camera optics.',
   },
   {
     id: 'small',
@@ -696,7 +1045,6 @@ function generateSeatCoordinates(state: RoomDesignerState): { x: number; z: numb
   }
 
   if (tableShape === 'u-shape') {
-    // Back bridge (facing -Z toward display) + Left arm (facing +X) + Right arm (facing -X)
     const backSeats = Math.max(2, Math.round(seats * 0.28));
     const rem = Math.max(0, seats - backSeats);
     const leftSeats = Math.ceil(rem / 2);
@@ -721,13 +1069,11 @@ function generateSeatCoordinates(state: RoomDesignerState): { x: number; z: numb
   }
 
   if (tableShape === 'oval' && seats <= 6 && tableLengthM <= 2.2) {
-    // Round / compact oval radial seating, keeping front clear for camera sightlines
     const rx = tableWidthM / 2 + 0.36;
     const rz = tableLengthM / 2 + 0.36;
     for (let i = 0; i < seats; i++) {
-      // Spread from 38 deg to 322 deg around Z+ so no chair completely blocks display center
       const frac = seats === 1 ? 0.5 : i / (seats - 1);
-      const theta = (0.22 + frac * 1.56) * Math.PI; // avoids theta=0 (front display axis)
+      const theta = (0.22 + frac * 1.56) * Math.PI;
       const x = Math.sin(theta) * rx;
       const z = zMid - Math.cos(theta) * rz;
       const angleRad = Math.atan2(-x, zMid - z);
@@ -736,7 +1082,6 @@ function generateSeatCoordinates(state: RoomDesignerState): { x: number; z: numb
     return coords;
   }
 
-  // Standard Rectangle / Boat / Oval Boardroom: Head seat at far end + symmetric flanks
   const hasFarHeadSeat = seats >= 5;
   const sideTotal = hasFarHeadSeat ? seats - 1 : seats;
   const leftCount = Math.ceil(sideTotal / 2);
@@ -746,7 +1091,6 @@ function generateSeatCoordinates(state: RoomDesignerState): { x: number; z: numb
   const getFlankX = (zPos: number) => {
     if (tableShape === 'boat') {
       const norm = (zPos - zMid) / Math.max(tableLengthM / 2, 0.5);
-      // Taper slightly narrower at ends, fuller in center
       return (tableWidthM / 2) * (1 - 0.14 * norm * norm) + 0.36;
     }
     if (tableShape === 'oval') {
@@ -771,6 +1115,72 @@ function generateSeatCoordinates(state: RoomDesignerState): { x: number; z: numb
   return coords;
 }
 
+/**
+ * Sabine Reverberation Time (RT60 = 0.161 * V / A) calibrated to architectural surface absorption
+ */
+function computeSabineRt60(state: RoomDesignerState): {
+  roomVolumeM3: number;
+  rt60Seconds: number;
+  rt60Status: 'optimal' | 'acceptable' | 'reverberant';
+  avgAbsorptionAlpha: number;
+} {
+  const W = state.roomWidthM;
+  const L = state.roomLengthM;
+  const H = state.ceilingHeightM;
+  const V = W * L * H;
+
+  const sFloor = W * L;
+  const sCeil = W * L;
+  const sFront = W * H;
+  const sBack = W * H;
+  const sLeft = L * H;
+  const sRight = L * H;
+
+  const alphaFloor = 0.28; // commercial loop-pile carpet tiles
+  const alphaCeil = 0.48; // acoustic drop ceiling tile / soffit
+
+  const alphaFront =
+    state.wallStyle === 'slatted-wood' ? 0.46 : state.wallStyle === 'matte-plaster' ? 0.08 : 0.05;
+  const alphaBack =
+    state.wallStyle === 'slatted-wood' ? 0.16 : state.wallStyle === 'matte-plaster' ? 0.07 : 0.05;
+  const alphaLeftBase =
+    state.wallStyle === 'slatted-wood' ? 0.24 : state.wallStyle === 'matte-plaster' ? 0.08 : 0.05;
+  const alphaRight = 0.04; // full glazed glass partition
+
+  // Optional NRC 0.85 acoustic wall panels applied across 38% of left + rear wall area
+  const panelArea = state.includeAcousticPanels ? (sLeft + sBack) * 0.38 : 0;
+  const panelAddedSabins = panelArea * (0.85 - alphaLeftBase);
+
+  // Furniture + seated occupant absorption (Sabins in m^2)
+  const occupantSabins = state.seats * 0.38;
+  const tableSabins = state.tableLengthM * state.tableWidthM * 0.12;
+
+  const totalSurfaceArea = sFloor + sCeil + sFront + sBack + sLeft + sRight;
+  const totalSabins =
+    sFloor * alphaFloor +
+    sCeil * alphaCeil +
+    sFront * alphaFront +
+    sBack * alphaBack +
+    sLeft * alphaLeftBase +
+    sRight * alphaRight +
+    panelAddedSabins +
+    occupantSabins +
+    tableSabins;
+
+  const avgAbsorptionAlpha = Math.min(0.85, totalSabins / Math.max(1, totalSurfaceArea));
+  const rawRt60 = (0.161 * V) / Math.max(2.5, totalSabins);
+  const rt60Seconds = Number(Math.max(0.22, Math.min(1.45, rawRt60)).toFixed(2));
+  const rt60Status: 'optimal' | 'acceptable' | 'reverberant' =
+    rt60Seconds <= 0.52 ? 'optimal' : rt60Seconds <= 0.7 ? 'acceptable' : 'reverberant';
+
+  return {
+    roomVolumeM3: Number(V.toFixed(1)),
+    rt60Seconds,
+    rt60Status,
+    avgAbsorptionAlpha: Number(avgAbsorptionAlpha.toFixed(2)),
+  };
+}
+
 export function computeRoomEngineering(state: RoomDesignerState): RoomEngineeringReport {
   const endpoint =
     ROOM_ENDPOINTS.find((e) => e.slug === state.endpointSlug) || ROOM_ENDPOINTS[3];
@@ -786,18 +1196,38 @@ export function computeRoomEngineering(state: RoomDesignerState): RoomEngineerin
       ? Math.max(0.9 + displayHeightM / 2, Math.min(state.ceilingHeightM - displayHeightM / 2 - 0.15, 2.0))
       : 1.48;
 
-  // Camera sits immediately below display (or at top of smart board) on front wall z ≈ 0.16m
-  const camZ = 0.16;
+  // True physical camera lens position & gentle pitch angle toward seated head height (1.15m)
+  const cameraMountZ = 0.16;
+  const cameraMountY =
+    endpoint.mountType === 'integrated-top'
+      ? Number((displayCenterY + displayHeightM / 2 + 0.045).toFixed(2))
+      : endpoint.mountType === 'above'
+      ? Number((displayCenterY + displayHeightM / 2 + 0.08).toFixed(2))
+      : Number(Math.max(0.88, displayCenterY - displayHeightM / 2 - 0.095).toFixed(2));
 
-  // Mic nodes (main bar + optional expansion pods along table spine + optional ceiling tile)
+  const midTableZ = Math.max(1.4, state.tableOffsetFromWallM + state.tableLengthM * 0.5);
+  const seatedHeadY = 1.15;
+  const naturalTiltDeg =
+    (Math.atan2(seatedHeadY - cameraMountY, Math.max(1.2, midTableZ - cameraMountZ)) * 180) / Math.PI;
+  const cameraTiltDeg = Number(Math.max(-14, Math.min(8, naturalTiltDeg)).toFixed(1));
+
+  // Sabine RT60 room acoustics
+  const { roomVolumeM3, rt60Seconds, rt60Status, avgAbsorptionAlpha } = computeSabineRt60(state);
+  const reverbSnrPenaltyDb = Math.max(0, (rt60Seconds - 0.5) * 14);
+
+  // Mic nodes (main bar + optional expansion table pods + optional ceiling beamforming tile)
   const micNodes: MicNode[] = [
     {
       id: 'bar-main',
       label: `${endpoint.name} Built-in Array`,
       type: 'bar',
       x: 0,
-      z: camZ,
-      radiusM: endpoint.micPickupM,
+      z: cameraMountZ,
+      mountHeightM: cameraMountY,
+      radiusM: endpoint.micExtendedRangeM,
+      optimalRadiusM: endpoint.micOptimalRangeM,
+      extendedRadiusM: endpoint.micExtendedRangeM,
+      beamSectorDeg: endpoint.micBeamSectorDeg,
     },
   ];
 
@@ -814,45 +1244,127 @@ export function computeRoomEngineering(state: RoomDesignerState): RoomEngineerin
         type: 'table-pod',
         x: 0,
         z: podZ,
-        radiusM: 2.5,
+        mountHeightM: 0.78,
+        radiusM: 3.1,
+        optimalRadiusM: 2.15,
+        extendedRadiusM: 3.1,
+        beamSectorDeg: 360,
       });
     }
   }
 
   if (state.includeCeilingMic && endpoint.supportsCeilingMic) {
     const centerZ = state.tableOffsetFromWallM + state.tableLengthM * 0.55;
+    const tileY = Math.min(state.ceilingHeightM - 0.14, 3.05);
+    // Higher ceiling slightly reduces horizontal pickup radius due to vertical distance
+    const heightDrop = Math.max(0, tileY - 2.6) * 0.55;
+    const ceilOpt = Math.max(2.6, Number((3.9 - heightDrop).toFixed(2)));
+    const ceilExt = Math.max(3.6, Number((5.2 - heightDrop).toFixed(2)));
     micNodes.push({
       id: 'ceiling-array-1',
       label: 'Ceiling Beamforming Mic Tile',
       type: 'ceiling-array',
       x: 0,
       z: centerZ,
-      radiusM: 4.5,
+      mountHeightM: tileY,
+      radiusM: ceilExt,
+      optimalRadiusM: ceilOpt,
+      extendedRadiusM: ceilExt,
+      beamSectorDeg: 360,
     });
   }
 
-  // Evaluate each seat against camera FOV + mic coverage
-  const halfFovDeg = endpoint.fovDeg / 2;
+  // Evaluate each seat against true 3D camera frustum + inverse-square dB mic SNR + speaker SPL
+  const halfHfovDeg = endpoint.hfovDeg / 2;
+  const halfVfovDeg = endpoint.vfovDeg / 2;
   const rawSeats = generateSeatCoordinates(state);
   let nearestSeatDistM = Infinity;
   let furthestSeatDistM = 0;
+  let minSeatSnrDb = Infinity;
+  let snrSum = 0;
+  let furthestSeatSplDb = 95;
 
   const seatPoints: SeatPoint[] = rawSeats.map((pt, idx) => {
-    const dz = Math.max(0.2, pt.z - camZ);
+    const dz = Math.max(0.2, pt.z - cameraMountZ);
     const dx = Math.abs(pt.x);
+    const dy = seatedHeadY - cameraMountY;
     const dist = Math.hypot(dx, dz);
-    const angleDeg = (Math.atan2(dx, dz) * 180) / Math.PI;
-    const inCameraFov = angleDeg <= halfFovDeg;
-    const inOptimalRange = dist <= endpoint.maxOpticalDistanceM;
-    const inMicPickup = micNodes.some((m) => Math.hypot(pt.x - m.x, pt.z - m.z) <= m.radiusM);
+    const hAngleDeg = (Math.atan2(dx, dz) * 180) / Math.PI;
+    const rawVertDeg = (Math.atan2(dy, dz) * 180) / Math.PI;
+    const relVertDeg = rawVertDeg - cameraTiltDeg;
+
+    const inHorizontalFov = hAngleDeg <= halfHfovDeg;
+    const inVerticalFov = Math.abs(relVertDeg) <= halfVfovDeg;
+    const nearWallBlindSpot = !inVerticalFov && dz < 1.85;
+    const inCameraFov = inHorizontalFov && inVerticalFov;
+    const inOptimalRange = dist >= endpoint.minFocusDistM && dist <= endpoint.maxOpticalDistanceM;
+    const inTelephotoZone =
+      Boolean(endpoint.dualLens && endpoint.teleHfovDeg) &&
+      hAngleDeg <= (endpoint.teleHfovDeg || 50) / 2 &&
+      dz >= 2.4 &&
+      dist <= endpoint.maxOpticalDistanceM;
+
+    // Evaluate SNR across all active microphone nodes (pick strongest capture source)
+    let bestSnrDb = -10;
+    let bestSource: 'bar' | 'table-pod' | 'ceiling-array' = 'bar';
+    let bestMicDist = dist;
+
+    micNodes.forEach((mn) => {
+      const mDx = pt.x - mn.x;
+      const mDz = pt.z - mn.z;
+      const mDy = seatedHeadY - mn.mountHeightM;
+      const horizDist = Math.hypot(mDx, mDz);
+      const dist3d = Math.hypot(mDx, mDy, mDz);
+
+      // Calibrated acoustic SNR model anchored to each mic's optimal (18 dB) & extended (12 dB) radius
+      let dirPenaltyDb = 0;
+      if (mn.type === 'bar' && mn.beamSectorDeg < 350) {
+        const barOffAxis = (Math.atan2(Math.abs(mDx), Math.max(0.15, mDz)) * 180) / Math.PI;
+        const halfSector = mn.beamSectorDeg / 2;
+        if (barOffAxis > halfSector) {
+          dirPenaltyDb = Math.min(12, (barOffAxis - halfSector) * 0.45);
+        }
+      }
+
+      // Speech SPL falls 6 dB per doubling of distance; normalize so dist = optimalRadiusM gives ~18 dB SNR in optimal room
+      const effectiveRefRadius = Math.max(1.2, mn.optimalRadiusM);
+      const effectiveDist = mn.type === 'ceiling-array' ? Math.max(1.0, dist3d * 0.88) : Math.max(0.65, horizDist);
+      const snrDb = 18.4 - 20 * Math.log10(effectiveDist / effectiveRefRadius) - dirPenaltyDb - reverbSnrPenaltyDb;
+
+      if (snrDb > bestSnrDb) {
+        bestSnrDb = snrDb;
+        bestSource = mn.type;
+        bestMicDist = dist3d;
+      }
+    });
+
+    const snrMarginDb = Number(Math.max(0, Math.min(34, bestSnrDb)).toFixed(1));
+    const micGainTier: 'optimal' | 'usable' | 'weak' =
+      snrMarginDb >= 17.5 ? 'optimal' : snrMarginDb >= 12.0 ? 'usable' : 'weak';
+    const inMicPickup = micGainTier !== 'weak';
+
+    // Loudspeaker SPL at seat (direct inverse-square + subtle room reverberant field)
+    const offAxisSpkPenalty =
+      hAngleDeg > endpoint.speakerDispersionDeg / 2
+        ? Math.min(7, (hAngleDeg - endpoint.speakerDispersionDeg / 2) * 0.25)
+        : 0;
+    const directSpl = endpoint.speakerSplAt1mDb - 20 * Math.log10(Math.max(1, dist)) - offAxisSpkPenalty;
+    const reverbSupportSpl = endpoint.speakerSplAt1mDb - 17.5 + (rt60Seconds - 0.45) * 4;
+    const combinedSpl = 10 * Math.log10(Math.pow(10, directSpl / 10) + Math.pow(10, reverbSupportSpl / 10));
+    const playbackSplDb = Number(Math.max(58, Math.min(92, combinedSpl)).toFixed(1));
 
     nearestSeatDistM = Math.min(nearestSeatDistM, dist);
-    furthestSeatDistM = Math.max(furthestSeatDistM, dist);
+    if (dist > furthestSeatDistM) {
+      furthestSeatDistM = dist;
+      furthestSeatSplDb = playbackSplDb;
+    }
+    minSeatSnrDb = Math.min(minSeatSnrDb, snrMarginDb);
+    snrSum += snrMarginDb;
 
     let status: 'optimal' | 'edge' | 'out' = 'optimal';
-    if (!inCameraFov) {
-      status = 'out';
-    } else if (!inMicPickup || !inOptimalRange) {
+    if (!inCameraFov || micGainTier === 'weak') {
+      status = !inCameraFov ? 'out' : 'edge';
+    } else if (micGainTier === 'usable' || !inOptimalRange) {
       status = 'edge';
     }
 
@@ -861,21 +1373,39 @@ export function computeRoomEngineering(state: RoomDesignerState): RoomEngineerin
       x: pt.x,
       z: pt.z,
       angleRad: pt.angleRad,
-      distanceFromCamM: dist,
-      angleFromCamDeg: angleDeg,
+      distanceFromCamM: Number(dist.toFixed(2)),
+      angleFromCamDeg: Number(hAngleDeg.toFixed(1)),
+      verticalAngleDeg: Number(relVertDeg.toFixed(1)),
+      inHorizontalFov,
+      inVerticalFov,
       inCameraFov,
+      inTelephotoZone,
+      nearWallBlindSpot,
       inOptimalRange,
       inMicPickup,
+      snrMarginDb,
+      micGainTier,
+      capturedBy: bestSource,
+      nearestMicDistM: Number(bestMicDist.toFixed(2)),
+      playbackSplDb,
       status,
     };
   });
 
   if (!Number.isFinite(nearestSeatDistM)) nearestSeatDistM = 1.5;
+  if (!Number.isFinite(minSeatSnrDb)) minSeatSnrDb = 18;
 
   const seatsInFovCount = seatPoints.filter((s) => s.inCameraFov).length;
   const seatsInMicCount = seatPoints.filter((s) => s.inMicPickup).length;
+  const optimalMicSeatsCount = seatPoints.filter((s) => s.micGainTier === 'optimal').length;
+  const usableMicSeatsCount = seatPoints.filter((s) => s.micGainTier === 'usable').length;
+  const weakMicSeatsCount = seatPoints.filter((s) => s.micGainTier === 'weak').length;
+  const nearWallBlindCount = seatPoints.filter((s) => s.nearWallBlindSpot).length;
+  const telephotoSeatsCount = seatPoints.filter((s) => s.inTelephotoZone).length;
+
   const fovCoveragePct = seatPoints.length ? Math.round((seatsInFovCount / seatPoints.length) * 100) : 100;
   const micCoveragePct = seatPoints.length ? Math.round((seatsInMicCount / seatPoints.length) * 100) : 100;
+  const avgSeatSnrDb = seatPoints.length ? Number((snrSum / seatPoints.length).toFixed(1)) : 20;
 
   // AVIXA DISCAS / 4-6-8 Rule
   const minViewingDistM = Math.max(1.2, Number((displayHeightM * 1.5).toFixed(2)));
@@ -892,9 +1422,7 @@ export function computeRoomEngineering(state: RoomDesignerState): RoomEngineerin
   const rearClearanceM = Number(
     (state.roomLengthM - (state.tableOffsetFromWallM + state.tableLengthM + 0.55)).toFixed(2)
   );
-  const sideClearanceM = Number(
-    ((state.roomWidthM - (state.tableWidthM + 1.1)) / 2).toFixed(2)
-  );
+  const sideClearanceM = Number(((state.roomWidthM - (state.tableWidthM + 1.1)) / 2).toFixed(2));
   const walkwayStatus: 'pass' | 'tight' =
     frontClearanceM >= 0.9 && rearClearanceM >= 0.7 && sideClearanceM >= 0.6 ? 'pass' : 'tight';
 
@@ -906,22 +1434,53 @@ export function computeRoomEngineering(state: RoomDesignerState): RoomEngineerin
       : 'warning';
 
   const micCoverageStatus: RoomEngineeringReport['micCoverageStatus'] =
-    micCoveragePct === 100 ? 'pass' : micCoveragePct >= 75 ? 'partial' : 'warning';
+    weakMicSeatsCount === 0 && minSeatSnrDb >= 15
+      ? 'pass'
+      : micCoveragePct >= 75
+      ? 'partial'
+      : 'warning';
+
+  const splStatus: RoomEngineeringReport['splStatus'] =
+    furthestSeatSplDb >= 71.5 ? 'pass' : furthestSeatSplDb >= 67 ? 'marginal' : 'low';
 
   // Recommended expansion pods based on furthest seat vs bar mic pickup
   const recommendedExpansionMics =
-    furthestSeatDistM <= endpoint.micPickupM
+    weakMicSeatsCount === 0 && furthestSeatDistM <= endpoint.micOptimalRangeM + 0.9
       ? 0
-      : Math.min(endpoint.maxExpansionMics, Math.ceil((furthestSeatDistM - endpoint.micPickupM) / 2.2));
+      : Math.min(
+          endpoint.maxExpansionMics,
+          Math.max(
+            weakMicSeatsCount > 0 ? Math.min(endpoint.maxExpansionMics, activePods + 1) : 0,
+            Math.ceil((furthestSeatDistM - endpoint.micOptimalRangeM) / 2.1)
+          )
+        );
 
-  // Readiness Score (weighted technical engineering metric)
-  const score =
+  let acousticRecommendation = 'Broadcast-clear acoustic profile: SNR ≥ 18 dB and RT60 within AVIXA executive target.';
+  if (rt60Status === 'reverberant' && !state.includeAcousticPanels) {
+    acousticRecommendation = `High room echo (RT60 ${rt60Seconds}s). Enable NRC 0.85 Acoustic Wall Panels to reduce reflections below 0.55s.`;
+  } else if (weakMicSeatsCount > 0 && activePods < endpoint.maxExpansionMics) {
+    acousticRecommendation = `${weakMicSeatsCount} back-row seat(s) below 12 dB SNR. Add ${Math.max(
+      1,
+      recommendedExpansionMics - activePods
+    )} expansion table mic pod(s) or a ceiling array.`;
+  } else if (nearWallBlindCount > 0) {
+    acousticRecommendation = `${nearWallBlindCount} front seat(s) sit inside the near-wall vertical camera blind spot. Increase table offset by 0.3–0.5m.`;
+  } else if (splStatus === 'low') {
+    acousticRecommendation = `Far-seat playback drops to ${furthestSeatSplDb} dB SPL. Consider external ceiling reinforcement speakers or a dual-driver bar.`;
+  }
+
+  // Readiness Score (weighted optical + acoustic + sightline + ergonomics)
+  const rt60Bonus = rt60Status === 'optimal' ? 12 : rt60Status === 'acceptable' ? 7 : 2;
+  const score = Math.min(
+    100,
     Math.round(
-      fovCoveragePct * 0.35 +
-        micCoveragePct * 0.35 +
-        (displaySizingStatus === 'pass' ? 20 : 10) +
+      fovCoveragePct * 0.3 +
+        micCoveragePct * 0.3 +
+        rt60Bonus +
+        (displaySizingStatus === 'pass' ? 18 : 9) +
         (walkwayStatus === 'pass' ? 10 : 4)
-    );
+    )
+  );
 
   // SMD LED Cabinet Math (strictly 500x500mm block rules)
   const smdCols = Math.max(2, Math.ceil(state.smdWidthM / 0.5));
@@ -961,7 +1520,6 @@ export function computeRoomEngineering(state: RoomDesignerState): RoomEngineerin
     },
   ];
 
-  // Add Display Hardware (Skip separate display line if Smart Board single mode already supplies the screen)
   if (state.displayMode === 'smd-wall') {
     const wallPrice = totalCabinets * pricePerCab;
     bomItems.push({
@@ -1091,9 +1649,13 @@ export function computeRoomEngineering(state: RoomDesignerState): RoomEngineerin
   return {
     areaSqM: Number((state.roomWidthM * state.roomLengthM).toFixed(1)),
     areaSqFt: Math.round(state.roomWidthM * state.roomLengthM * 10.7639),
+    roomVolumeM3,
     displayWidthM: Number(displayWidthM.toFixed(2)),
     displayHeightM: Number(displayHeightM.toFixed(2)),
     displayCenterY,
+    cameraMountY,
+    cameraMountZ,
+    cameraTiltDeg,
     minViewingDistM,
     maxViewingDistM,
     furthestSeatDistM: Number(furthestSeatDistM.toFixed(2)),
@@ -1107,8 +1669,21 @@ export function computeRoomEngineering(state: RoomDesignerState): RoomEngineerin
     displaySizingStatus,
     seatsInFovCount,
     seatsInMicCount,
+    optimalMicSeatsCount,
+    usableMicSeatsCount,
+    weakMicSeatsCount,
+    nearWallBlindCount,
+    telephotoSeatsCount,
     fovCoveragePct,
     micCoveragePct,
+    rt60Seconds,
+    rt60Status,
+    avgAbsorptionAlpha,
+    minSeatSnrDb: Number(minSeatSnrDb.toFixed(1)),
+    avgSeatSnrDb,
+    furthestSeatSplDb: Number(furthestSeatSplDb.toFixed(1)),
+    splStatus,
+    acousticRecommendation,
     readinessScore: score,
     recommendedExpansionMics,
     seatPoints,

@@ -4,6 +4,9 @@
 
 ## Pillar 1: Video Conferencing in Pakistan & Enterprise Hardware Categories
 - [Video Conference in Pakistan Pillar](https://avlive.com.pk/video-conference-in-pakistan): Complete boardroom AV design, acoustic calibration, PKR pricing, and multi-camera tracking systems.
+- [Video Conference in Islamabad & Rawalpindi](https://avlive.com.pk/video-conference-in-islamabad): EPADS/PPRA federal ministry, Diplomatic Enclave, and Blue Area boardroom video conferencing with Cisco Webex, HP Poly, Logitech, and Bosch/VISSONIC audio.
+- [Video Conference in Lahore (Johar Town HQ)](https://avlive.com.pk/video-conference-in-lahore): Live Johar Town Experience Center demos, same-day Gulberg/DHA/Arfa STP dispatch, and turnkey HP Poly, Logitech, Cisco, and Horion IFP boardrooms.
+- [Video Conference in Punjab (Faisalabad, Sialkot & Multan)](https://avlive.com.pk/video-conference-in-punjab): Multi-city Punjab industrial corridor, PPRA Punjab, PSHD/HISDU telemedicine, district e-courts, and HEC campus video conferencing rollouts.
 - [Interactive Boardroom Configurator & SIP Architecture](https://avlive.com.pk/video-conference): Interactive room sizing calculator and H.323/SIP deployment topology tool.
 - [Video Conferencing Hardware Category](https://avlive.com.pk/category/video-conferencing): Genuine Polycom Group 500 codecs, Poly Studio X70/X72 dual-4K AI video bars, Poly Studio X52/X50, Logitech Rally Bar, and Cisco Room Kits.
 - [Boardroom Codecs](https://avlive.com.pk/category/boardroom-codecs): Standards-based H.323/SIP and native Teams/Zoom room codecs.
@@ -105,7 +108,7 @@
 
 ## Structured Feeds, Full LLM Catalog & Sitemaps
 - **Full LLM Hardware & Pricing Knowledge Base**: https://avlive.com.pk/llms-full.txt
-- **XML Sitemap (232 Canonical URLs)**: https://avlive.com.pk/sitemap.xml
+- **XML Sitemap (235 Canonical URLs)**: https://avlive.com.pk/sitemap.xml
 - **HTML Sitemap Directory**: https://avlive.com.pk/sitemap
 - **Google Merchant Center Product Feed (XML)**: https://avlive.com.pk/feed/google-merchant.xml
 - **Google Merchant Center Product Feed (CSV)**: https://avlive.com.pk/feed/google-merchant.csv

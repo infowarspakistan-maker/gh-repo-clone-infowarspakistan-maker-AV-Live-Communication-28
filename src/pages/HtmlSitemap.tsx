@@ -36,6 +36,9 @@ const CORE_PILLAR_LINKS = [
   { path: '/', label: 'Home — Enterprise AV, Video Conferencing & Event Management Pakistan', tag: 'Core Hub' },
   { path: '/shop', label: 'Hardware Storefront — All 88 Verified AV, VoIP & LED TV Products', tag: 'Storefront' },
   { path: '/video-conference-in-pakistan', label: 'Video Conference in Pakistan — Polycom Group 500, Poly X70, Cisco & Logitech', tag: 'Top Keyword' },
+  { path: '/video-conference-in-islamabad', label: 'Video Conference in Islamabad & Rawalpindi — EPADS/PPRA & Blue Area Boardrooms', tag: 'Islamabad VC' },
+  { path: '/video-conference-in-lahore', label: 'Video Conference in Lahore — Johar Town Experience Center & Same-Day Setup', tag: 'Lahore VC' },
+  { path: '/video-conference-in-punjab', label: 'Video Conference in Punjab — Faisalabad, Sialkot, Multan, Rawalpindi & PPRA Punjab', tag: 'Punjab VC' },
   { path: '/event-management-in-pakistan', label: 'Event Management in Pakistan — Turnkey Corporate Events, SMD Stages & Concert Sound', tag: 'Top Keyword' },
   { path: '/video-conference', label: 'Boardroom Configurator & SIP Architecture Calculator', tag: 'Interactive Tool' },
   { path: '/services/boardroom-integration', label: 'Turnkey Boardroom AV Integration & Acoustic Calibration', tag: 'Service Pillar' },
@@ -70,6 +73,9 @@ const CORE_PILLAR_LINKS = [
 ];
 
 const REGIONAL_HUB_LINKS = [
+  { path: '/video-conference-in-islamabad', city: 'Islamabad VC', desc: 'Blue Area, Red Zone, Diplomatic Enclave & Rawalpindi — EPADS/PPRA Boardrooms, Cisco Webex & Poly' },
+  { path: '/video-conference-in-lahore', city: 'Lahore VC', desc: 'Johar Town Experience Center, Gulberg, DHA & Arfa STP — Live Demos & Same-Day Boardroom Setup' },
+  { path: '/video-conference-in-punjab', city: 'Punjab VC', desc: 'Faisalabad, Sialkot, Multan, Gujranwala & Bahawalpur — Factory HQs, PPRA Punjab & PSHD Telemedicine' },
   { path: '/lahore', city: 'Lahore HQ', desc: 'Johar Town, Gulberg & DHA Lahore — Boardroom AV, Poly/Logitech Stock & SMD Event Staging' },
   { path: '/karachi', city: 'Karachi Hub', desc: 'Clifton, Shahrah-e-Faisal & Korangi — Banking Telepresence, Multi-Camera Broadcast & VoIP' },
   { path: '/islamabad', city: 'Islamabad Hub', desc: 'Blue Area, F-6/F-7 & Diplomatic Enclave — Government, Defense & Public Sector AV Integration' },
@@ -388,6 +394,9 @@ export function HtmlSitemap() {
               <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200 space-y-1.5">
                 <div className="font-black text-[#1A2B4C] uppercase tracking-wider mb-1">Location &amp; SLA Value Anchors</div>
                 <ul className="space-y-1 font-bold text-[#00B4D8]">
+                  <li><Link to="/video-conference-in-islamabad" className="hover:underline">Video Conference in Islamabad &amp; Rawalpindi (/video-conference-in-islamabad)</Link></li>
+                  <li><Link to="/video-conference-in-lahore" className="hover:underline">Video Conference in Lahore (/video-conference-in-lahore)</Link></li>
+                  <li><Link to="/video-conference-in-punjab" className="hover:underline">Video Conference in Punjab (/video-conference-in-punjab)</Link></li>
                   <li><Link to="/lahore" className="hover:underline">AV Live Lahore &amp; AV Integration Services Lahore (/lahore)</Link></li>
                   <li><Link to="/karachi" className="hover:underline">AV Live Karachi Regional Hub (/karachi)</Link></li>
                   <li><Link to="/islamabad" className="hover:underline">AV Live Islamabad Regional Hub (/islamabad)</Link></li>

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Activity,
   AlertTriangle,
   Box,
   CheckCircle2,
@@ -11,11 +12,15 @@ import {
   Layers,
   Mic,
   Monitor,
+  Moon,
   RotateCcw,
   Ruler,
   ShoppingCart,
   SlidersHorizontal,
+  Sparkles,
+  Sun,
   Video,
+  Volume2,
   X,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -42,6 +47,7 @@ import {
   ROOM_PRESETS,
   RoomDesignerState,
   RoomPresetId,
+  RoomThemeMode,
   SmdPitch,
   TableFinish,
   TableShape,
@@ -89,13 +95,16 @@ export function RoomDesigner() {
   const [viewportMode, setViewportMode] = useState<ViewportMode>('3d');
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>('room');
   const [cameraPreset, setCameraPreset] = useState<CameraPresetKey>('iso');
+  const [roomTheme, setRoomTheme] = useState<RoomThemeMode>('studio');
   const [presetNonce, setPresetNonce] = useState(0);
   const [dockCollapsed, setDockCollapsed] = useState(false);
   const [overlays, setOverlays] = useState<RoomOverlayFlags>({
     showCameraFov: true,
     showMicZones: true,
+    showSpeakerSpl: false,
     showViewingZone: true,
     showSeatStatus: true,
+    showCeiling: false,
   });
 
   const [cartNotice, setCartNotice] = useState<string | null>(null);
@@ -239,13 +248,16 @@ export function RoomDesigner() {
         state.tableLengthM,
         unit
       )} x ${formatDim(state.tableWidthM, unit)}) · Front Clearance ${formatDim(report.frontClearanceM, unit)}`,
-      `Primary Video System: ${activeEndpoint.name} (${activeEndpoint.mpn}) · ${activeEndpoint.fovDeg}° FOV`,
+      `Primary Video System: ${activeEndpoint.name} (${activeEndpoint.mpn}) · ${activeEndpoint.hfovDeg}°H × ${activeEndpoint.vfovDeg}°V FOV${
+        activeEndpoint.dualLens && activeEndpoint.teleHfovDeg ? ` + ${activeEndpoint.teleHfovDeg}° Telephoto` : ''
+      }`,
       `Display Configuration: ${
         state.displayMode === 'smd-wall'
           ? `${state.smdPitch} SMD Wall (${report.smdStats.cols}x${report.smdStats.rows} = ${report.smdStats.totalCabinets} cabinets, ${report.smdStats.nativeResX}x${report.smdStats.nativeResY} px, ${report.smdStats.weightKg} kg)`
           : `${state.displayMode === 'dual' ? 'Dual' : 'Single'} ${state.displaySizeInches}" Commercial 4K Display`
       }`,
-      `Readiness Metrics: Camera Framing ${report.fovCoveragePct}% (${report.seatsInFovCount}/${report.seatPoints.length} seats) · Mic Coverage ${report.micCoveragePct}% · Max Viewer ${report.furthestSeatDistM}m`,
+      `Optical & Acoustic Telemetry: Camera Framing ${report.fovCoveragePct}% (${report.seatsInFovCount}/${report.seatPoints.length}) · Mic Coverage ${report.micCoveragePct}% (Min SNR +${report.minSeatSnrDb} dB / Avg +${report.avgSeatSnrDb} dB)`,
+      `Room Acoustics & SPL: Sabine RT60 ${report.rt60Seconds}s (${report.rt60Status.toUpperCase()}) · Volume ${report.roomVolumeM3} m³ · Furthest-Seat Playback ${report.furthestSeatSplDb} dB SPL`,
     ];
 
     summaryLines.forEach((line) => {
@@ -509,62 +521,111 @@ export function RoomDesigner() {
           {/* Left 8 Cols: 3D / 2D Interactive Canvas */}
           <div className="lg:col-span-8 bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col relative min-h-[500px] lg:h-[660px]">
             {/* Top Viewport Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-white border-b border-slate-200 z-10">
-              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600 tabular-nums">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 bg-white border-b border-slate-200 z-10">
+              <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-600 tabular-nums">
                 <span className="font-bold text-[#1A2B4C]">
                   {formatDim(state.roomWidthM, unit)} × {formatDim(state.roomLengthM, unit)} ×{' '}
                   {formatDim(state.ceilingHeightM, unit)}
                 </span>
                 <span aria-hidden="true">·</span>
-                <span>{state.seats} Seats</span>
-                <span aria-hidden="true">·</span>
                 <span>
-                  Camera FOV:{' '}
+                  FOV{' '}
                   <strong className={report.fovCoveragePct === 100 ? 'text-emerald-700' : 'text-amber-700'}>
-                    {report.fovCoveragePct}%
+                    {activeEndpoint.hfovDeg}°×{activeEndpoint.vfovDeg}° ({report.fovCoveragePct}%)
                   </strong>
                 </span>
                 <span aria-hidden="true">·</span>
                 <span>
-                  Mic Pickup:{' '}
-                  <strong className={report.micCoveragePct === 100 ? 'text-emerald-700' : 'text-amber-700'}>
-                    {report.micCoveragePct}%
+                  Min SNR{' '}
+                  <strong className={report.minSeatSnrDb >= 17.5 ? 'text-emerald-700' : report.minSeatSnrDb >= 12 ? 'text-amber-700' : 'text-rose-700'}>
+                    +{report.minSeatSnrDb} dB
+                  </strong>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  RT60{' '}
+                  <strong
+                    className={
+                      report.rt60Status === 'optimal'
+                        ? 'text-emerald-700'
+                        : report.rt60Status === 'acceptable'
+                        ? 'text-amber-700'
+                        : 'text-rose-700'
+                    }
+                  >
+                    {report.rt60Seconds}s
                   </strong>
                 </span>
               </div>
 
-              <div className="inline-flex items-center bg-slate-100 p-1 rounded-lg">
-                <button
-                  type="button"
-                  onClick={() => setViewportMode('3d')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                    viewportMode === '3d' ? 'bg-white text-[#1A2B4C] shadow-xs' : 'text-slate-600'
-                  }`}
-                >
-                  <Box size={13} />
-                  3D View
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewportMode('2d')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                    viewportMode === '2d' ? 'bg-white text-[#1A2B4C] shadow-xs' : 'text-slate-600'
-                  }`}
-                >
-                  <Ruler size={13} />
-                  2D Floorplan
-                </button>
+              <div className="flex flex-wrap items-center gap-2">
+                {/* Live 3-Theme Architectural Atmosphere Switcher */}
+                {viewportMode === '3d' && (
+                  <div
+                    role="group"
+                    aria-label="Room lighting atmosphere"
+                    className="inline-flex items-center bg-slate-100 p-0.5 rounded-lg"
+                  >
+                    {(
+                      [
+                        { id: 'studio', label: 'Studio', icon: Sparkles },
+                        { id: 'daylight', label: 'Daylight', icon: Sun },
+                        { id: 'broadcast', label: 'Dark', icon: Moon },
+                      ] as { id: RoomThemeMode; label: string; icon: React.ElementType }[]
+                    ).map((t) => {
+                      const Icon = t.icon;
+                      const active = roomTheme === t.id;
+                      return (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => setRoomTheme(t.id)}
+                          className={`inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold rounded-md transition-colors whitespace-nowrap ${
+                            active ? 'bg-white text-[#1A2B4C] shadow-xs' : 'text-slate-600 hover:text-[#1A2B4C]'
+                          }`}
+                        >
+                          <Icon size={12} />
+                          <span>{t.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                <div className="inline-flex items-center bg-slate-100 p-0.5 rounded-lg">
+                  <button
+                    type="button"
+                    onClick={() => setViewportMode('3d')}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+                      viewportMode === '3d' ? 'bg-white text-[#1A2B4C] shadow-xs' : 'text-slate-600'
+                    }`}
+                  >
+                    <Box size={13} />
+                    3D
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewportMode('2d')}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+                      viewportMode === '2d' ? 'bg-white text-[#1A2B4C] shadow-xs' : 'text-slate-600'
+                    }`}
+                  >
+                    <Ruler size={13} />
+                    2D CAD
+                  </button>
+                </div>
               </div>
             </div>
 
             {/* Canvas Body */}
-            <div className="relative flex-1 min-h-[420px] bg-[#f1f5f9]">
+            <div className="relative flex-1 min-h-[420px] bg-[#edeae4]">
               {viewportMode === '3d' ? (
                 <ConferenceRoom3DCanvas
                   ref={canvas3DRef}
                   state={state}
                   report={report}
                   overlays={overlays}
+                  theme={roomTheme}
                   cameraPreset={cameraPreset}
                   presetNonce={presetNonce}
                   onWebglFallback={() => setViewportMode('2d')}
@@ -628,40 +689,64 @@ export function RoomDesigner() {
                     </div>
 
                     {/* Spatial Overlays */}
-                    <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1">
                       <button
                         type="button"
                         onClick={() => setOverlays((o) => ({ ...o, showCameraFov: !o.showCameraFov }))}
-                        className={`px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition-colors whitespace-nowrap ${
+                        className={`px-2 py-1.5 text-[11px] font-semibold rounded-md border transition-colors whitespace-nowrap ${
                           overlays.showCameraFov
                             ? 'bg-[#0284c7]/30 border-[#38bdf8] text-[#bae6fd]'
                             : 'bg-transparent border-white/20 text-slate-300'
                         }`}
                       >
-                        Camera FOV
+                        3D Frustum
                       </button>
                       <button
                         type="button"
                         onClick={() => setOverlays((o) => ({ ...o, showMicZones: !o.showMicZones }))}
-                        className={`px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition-colors whitespace-nowrap ${
+                        className={`px-2 py-1.5 text-[11px] font-semibold rounded-md border transition-colors whitespace-nowrap ${
                           overlays.showMicZones
                             ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200'
                             : 'bg-transparent border-white/20 text-slate-300'
                         }`}
                       >
-                        Mic Pickup
+                        Mic dB
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setOverlays((o) => ({ ...o, showSpeakerSpl: !o.showSpeakerSpl }))}
+                        className={`px-2 py-1.5 text-[11px] font-semibold rounded-md border transition-colors whitespace-nowrap ${
+                          overlays.showSpeakerSpl
+                            ? 'bg-purple-500/25 border-purple-400 text-purple-200'
+                            : 'bg-transparent border-white/20 text-slate-300'
+                        }`}
+                      >
+                        SPL
                       </button>
                       <button
                         type="button"
                         onClick={() => setOverlays((o) => ({ ...o, showViewingZone: !o.showViewingZone }))}
-                        className={`px-2.5 py-1.5 text-[11px] font-semibold rounded-md border transition-colors whitespace-nowrap ${
+                        className={`px-2 py-1.5 text-[11px] font-semibold rounded-md border transition-colors whitespace-nowrap ${
                           overlays.showViewingZone
                             ? 'bg-indigo-500/25 border-indigo-400 text-indigo-200'
                             : 'bg-transparent border-white/20 text-slate-300'
                         }`}
                       >
-                        4/6/8 Zone
+                        4/6/8
                       </button>
+                      {viewportMode === '3d' && (
+                        <button
+                          type="button"
+                          onClick={() => setOverlays((o) => ({ ...o, showCeiling: !o.showCeiling }))}
+                          className={`px-2 py-1.5 text-[11px] font-semibold rounded-md border transition-colors whitespace-nowrap ${
+                            overlays.showCeiling
+                              ? 'bg-amber-500/25 border-amber-400 text-amber-200'
+                              : 'bg-transparent border-white/20 text-slate-300'
+                          }`}
+                        >
+                          Ceiling
+                        </button>
+                      )}
                     </div>
                   </div>
                 )}
@@ -1096,8 +1181,8 @@ export function RoomDesigner() {
                             <div className="flex items-start justify-between gap-2">
                               <div>
                                 <div className="text-xs font-bold text-[#1A2B4C]">{dev.name}</div>
-                                <div className="text-[11px] text-slate-500 mt-0.5">
-                                  {dev.brand} · {dev.fovDeg}° FOV · {dev.micPickupM}m Mic
+                                <div className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+                                  {dev.brand} · {dev.hfovDeg}°×{dev.vfovDeg}°{dev.dualLens ? ' Dual-Lens' : ''} · {dev.micOptimalRangeM}m/{dev.micExtendedRangeM}m Mic · {dev.speakerSplAt1mDb}dB
                                 </div>
                               </div>
                               <div className="text-xs font-bold text-[#00B4D8] tabular-nums whitespace-nowrap">
@@ -1107,6 +1192,25 @@ export function RoomDesigner() {
                           </button>
                         );
                       })}
+                    </div>
+
+                    {/* Selected Hardware OEM Optical & Acoustic Spec Summary */}
+                    <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] space-y-1.5 tabular-nums">
+                      <div className="flex items-center justify-between font-bold text-[#1A2B4C]">
+                        <span>{activeEndpoint.opticalZoomLabel}</span>
+                        <span className="text-[#00B4D8]">
+                          {Math.round(activeEndpoint.chassisWidthM * 1000)}×{Math.round(activeEndpoint.chassisHeightM * 1000)}mm
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-slate-600">
+                        <span>Optics: {activeEndpoint.hfovDeg}°H × {activeEndpoint.vfovDeg}°V</span>
+                        <span>Mic Sector: {activeEndpoint.micBeamSectorDeg}°</span>
+                        <span>Voice Optimal: {activeEndpoint.micOptimalRangeM}m</span>
+                        <span>Speaker: {activeEndpoint.speakerSplAt1mDb} dB @ 1m</span>
+                      </div>
+                      <div className="text-slate-500 pt-1 border-t border-slate-200/80">
+                        DSP: {activeEndpoint.noiseSuppressionTech}
+                      </div>
                     </div>
                   </div>
 
@@ -1230,8 +1334,62 @@ export function RoomDesigner() {
                     </h2>
 
                     <div className="space-y-2 text-xs">
+                      {/* Sabine RT60 Acoustic Reverberation Meter */}
+                      <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="font-bold text-[#1A2B4C] inline-flex items-center gap-1.5">
+                            <Activity size={13} className="text-[#00B4D8]" />
+                            Sabine RT60 Reverberation
+                          </span>
+                          <span
+                            className={`font-bold tabular-nums ${
+                              report.rt60Status === 'optimal'
+                                ? 'text-emerald-700'
+                                : report.rt60Status === 'acceptable'
+                                ? 'text-amber-700'
+                                : 'text-rose-700'
+                            }`}
+                          >
+                            {report.rt60Seconds}s ({report.rt60Status === 'optimal' ? 'Broadcast Clear' : report.rt60Status === 'acceptable' ? 'Acceptable' : 'Echo Risk'})
+                          </span>
+                        </div>
+                        <div className="relative h-2 bg-slate-200 rounded-full overflow-hidden">
+                          <div
+                            className="absolute top-0 bottom-0 bg-emerald-200/80"
+                            style={{ left: '12%', width: '40%' }}
+                            title="Target boardroom RT60 band: 0.30s – 0.52s"
+                          />
+                          <div
+                            className={`absolute top-0 bottom-0 w-2 rounded-full ${
+                              report.rt60Status === 'optimal'
+                                ? 'bg-emerald-600'
+                                : report.rt60Status === 'acceptable'
+                                ? 'bg-amber-600'
+                                : 'bg-rose-600'
+                            }`}
+                            style={{
+                              left: `${Math.min(95, Math.max(4, ((report.rt60Seconds - 0.2) / 0.9) * 100))}%`,
+                            }}
+                          />
+                        </div>
+                        <div className="flex items-center justify-between text-[10px] text-slate-500 tabular-nums">
+                          <span>0.2s Dry</span>
+                          <span>Target: 0.30–0.52s</span>
+                          <span>Vol {report.roomVolumeM3} m³</span>
+                        </div>
+                        {report.rt60Status !== 'optimal' && !state.includeAcousticPanels && (
+                          <button
+                            type="button"
+                            onClick={() => setState((p) => ({ ...p, includeAcousticPanels: true }))}
+                            className="w-full py-1.5 text-[11px] font-bold text-[#1A2B4C] bg-white hover:bg-slate-100 border border-slate-300 rounded-lg transition-colors"
+                          >
+                            Apply NRC 0.85 Acoustic Wall Panels
+                          </button>
+                        )}
+                      </div>
+
                       <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                        <span className="font-medium text-slate-700">Camera FOV Coverage</span>
+                        <span className="font-medium text-slate-700">3D Optical Frustum Coverage</span>
                         <span
                           className={`inline-flex items-center gap-1 font-bold tabular-nums ${
                             report.cameraFovStatus === 'pass' ? 'text-emerald-700' : 'text-amber-700'
@@ -1242,12 +1400,12 @@ export function RoomDesigner() {
                           ) : (
                             <AlertTriangle size={13} />
                           )}
-                          {report.seatsInFovCount}/{report.seatPoints.length} Seats ({report.fovCoveragePct}%)
+                          {report.seatsInFovCount}/{report.seatPoints.length} ({report.fovCoveragePct}%)
                         </span>
                       </div>
 
                       <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                        <span className="font-medium text-slate-700">Acoustic Mic Pickup</span>
+                        <span className="font-medium text-slate-700">Mic SNR Gain Margin</span>
                         <span
                           className={`inline-flex items-center gap-1 font-bold tabular-nums ${
                             report.micCoverageStatus === 'pass' ? 'text-emerald-700' : 'text-amber-700'
@@ -1258,7 +1416,25 @@ export function RoomDesigner() {
                           ) : (
                             <AlertTriangle size={13} />
                           )}
-                          {report.seatsInMicCount}/{report.seatPoints.length} Seats ({report.micCoveragePct}%)
+                          Min +{report.minSeatSnrDb} dB · Avg +{report.avgSeatSnrDb} dB
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                        <span className="font-medium text-slate-700 inline-flex items-center gap-1.5">
+                          <Volume2 size={13} className="text-purple-600" />
+                          Back-Row Speaker SPL
+                        </span>
+                        <span
+                          className={`inline-flex items-center gap-1 font-bold tabular-nums ${
+                            report.splStatus === 'pass'
+                              ? 'text-emerald-700'
+                              : report.splStatus === 'marginal'
+                              ? 'text-amber-700'
+                              : 'text-rose-700'
+                          }`}
+                        >
+                          {report.furthestSeatSplDb} dB SPL ({report.splStatus === 'pass' ? 'Clear' : report.splStatus === 'marginal' ? 'Moderate' : 'Low'})
                         </span>
                       </div>
 
@@ -1282,16 +1458,8 @@ export function RoomDesigner() {
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                        <span className="font-medium text-slate-700">Perimeter Walkways</span>
-                        <span
-                          className={`inline-flex items-center gap-1 font-bold tabular-nums ${
-                            report.walkwayStatus === 'pass' ? 'text-emerald-700' : 'text-amber-700'
-                          }`}
-                        >
-                          {report.walkwayStatus === 'pass' ? 'Clear' : 'Tight Clearance'} (Side{' '}
-                          {formatDim(report.sideClearanceM, unit)})
-                        </span>
+                      <div className="p-2.5 rounded-lg bg-[#1A2B4C]/5 border border-[#1A2B4C]/15 text-[11px] text-[#1A2B4C] leading-snug">
+                        <strong>Engineering Verdict:</strong> {report.acousticRecommendation}
                       </div>
                     </div>
                   </div>
@@ -1376,33 +1544,34 @@ export function RoomDesigner() {
           </div>
         </div>
 
-        {/* Full-Width 4-Column Architectural KPI Strip */}
+        {/* Full-Width 4-Column Architectural & Acoustic KPI Strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
           <div className="bg-white border border-slate-200 rounded-xl p-4">
-            <div className="text-xs text-slate-500 font-medium">Floor Area &amp; Occupancy</div>
+            <div className="text-xs text-slate-500 font-medium">Room Volume &amp; Sabine RT60</div>
             <div className="text-xl font-bold text-[#1A2B4C] mt-1 tabular-nums">
-              {report.areaSqM} m² ({report.areaSqFt} sq ft)
+              RT60 {report.rt60Seconds}s · {report.roomVolumeM3} m³
             </div>
             <div className="text-xs text-slate-500 mt-0.5 tabular-nums">
-              {state.seats} Seats · {state.tableShape} layout
+              {report.areaSqM} m² ({report.areaSqFt} sq ft) · {state.seats} Seats
             </div>
           </div>
           <div className="bg-white border border-slate-200 rounded-xl p-4">
-            <div className="text-xs text-slate-500 font-medium">Optical Framing Coverage</div>
+            <div className="text-xs text-slate-500 font-medium">3D Optical Frustum Coverage</div>
             <div className="text-xl font-bold text-[#1A2B4C] mt-1 tabular-nums">
               {report.fovCoveragePct}% ({report.seatsInFovCount}/{report.seatPoints.length})
             </div>
             <div className="text-xs text-slate-500 mt-0.5 tabular-nums">
-              {activeEndpoint.fovDeg}° FOV · Max dist {report.furthestSeatDistM}m
+              {activeEndpoint.hfovDeg}°H × {activeEndpoint.vfovDeg}°V
+              {activeEndpoint.dualLens && activeEndpoint.teleHfovDeg ? ` · ${activeEndpoint.teleHfovDeg}° Tele` : ''}
             </div>
           </div>
           <div className="bg-white border border-slate-200 rounded-xl p-4">
-            <div className="text-xs text-slate-500 font-medium">Acoustic Microphone Reach</div>
+            <div className="text-xs text-slate-500 font-medium">Mic SNR Gain &amp; Speaker SPL</div>
             <div className="text-xl font-bold text-[#1A2B4C] mt-1 tabular-nums">
-              {report.micCoveragePct}% ({report.seatsInMicCount}/{report.seatPoints.length})
+              +{report.minSeatSnrDb} dB SNR · {report.furthestSeatSplDb} dB
             </div>
             <div className="text-xs text-slate-500 mt-0.5 tabular-nums">
-              {report.micNodes.length} Active Pickup Zone{report.micNodes.length > 1 ? 's' : ''}
+              {report.optimalMicSeatsCount} Optimal · {report.usableMicSeatsCount} AGC · {report.micNodes.length} Zone{report.micNodes.length > 1 ? 's' : ''}
             </div>
           </div>
           <div className="bg-white border border-slate-200 rounded-xl p-4">
