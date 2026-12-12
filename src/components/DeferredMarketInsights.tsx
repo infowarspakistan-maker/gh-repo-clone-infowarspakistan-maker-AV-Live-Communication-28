@@ -2,8 +2,37 @@ import React, { useEffect, useRef, useState } from 'react';
 import type { MarketInsightsWidgetProps } from './MarketInsightsWidget';
 
 const LazyMarketInsightsWidget = React.lazy(() =>
-  import('./MarketInsightsWidget').then((m) => ({ default: m.MarketInsightsWidget }))
+  import('./MarketInsightsWidget')
+    .then((m) => ({ default: m.MarketInsightsWidget }))
+    .catch(async () => {
+      await new Promise((r) => setTimeout(r, 350));
+      return import('./MarketInsightsWidget')
+        .then((m) => ({ default: m.MarketInsightsWidget }))
+        .catch(() => ({ default: (() => null) as React.ComponentType<MarketInsightsWidgetProps> }));
+    })
 );
+
+class ChartErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean }
+> {
+  declare state: { hasError: boolean };
+  declare props: { children: React.ReactNode };
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  componentDidCatch() {
+    // Isolate chart render errors so the host route never recovers synchronously
+  }
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
 
 function ChartSkeleton() {
   return (
@@ -36,7 +65,7 @@ export function DeferredMarketInsights(props: MarketInsightsWidgetProps) {
   useEffect(() => {
     if (shouldLoad) return;
     if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
-      setShouldLoad(true);
+      React.startTransition(() => setShouldLoad(true));
       return;
     }
 
@@ -46,7 +75,7 @@ export function DeferredMarketInsights(props: MarketInsightsWidgetProps) {
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          setShouldLoad(true);
+          React.startTransition(() => setShouldLoad(true));
           observer.disconnect();
         }
       },
@@ -60,9 +89,11 @@ export function DeferredMarketInsights(props: MarketInsightsWidgetProps) {
   return (
     <div ref={containerRef}>
       {shouldLoad ? (
-        <React.Suspense fallback={<ChartSkeleton />}>
-          <LazyMarketInsightsWidget {...props} />
-        </React.Suspense>
+        <ChartErrorBoundary>
+          <React.Suspense fallback={<ChartSkeleton />}>
+            <LazyMarketInsightsWidget {...props} />
+          </React.Suspense>
+        </ChartErrorBoundary>
       ) : (
         <ChartSkeleton />
       )}

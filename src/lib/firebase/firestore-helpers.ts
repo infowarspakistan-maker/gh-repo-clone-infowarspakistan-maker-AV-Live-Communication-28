@@ -37,6 +37,10 @@ import {
 import { FALLBACK_SERVICES_CATALOG } from '../services-catalog';
 import { extractDirectImageUrls, DEFAULT_EXTERNAL_PRODUCT_IMAGE } from '../image-optimize';
 import { TV_CATALOG_ITEMS } from '../tv-catalog';
+import {
+  POLY_ENTERPRISE_CATALOG_ITEMS,
+  AUTHORITATIVE_EXISTING_SKU_UPDATES,
+} from '../poly-enterprise-catalog';
 
 const QUOTA_STORAGE_KEY = 'avlive_fs_quota_tripped_until';
 let memoryQuotaTrippedUntil = 0;
@@ -318,9 +322,23 @@ export function enrichProductImages(p: Product): Product {
     (p.id ? PRODUCT_CUSTOM_PAGE_ROUTES[p.id] : undefined);
 
   const isGgnCiscoRefresh = Boolean(meta?.gmcId?.startsWith('GGN-CS-')) && p.imagesCustomized !== true;
-  const normalizedRegular =
-    Number(p.regularPrice) > 0 ? Number(p.regularPrice) : Number(meta?.regularPrice || 0);
-  const rawSale = Number(p.salePrice ?? 0);
+  const authUpdate = AUTHORITATIVE_EXISTING_SKU_UPDATES[canonicalSlug];
+  const currentSkuUpper = String(p.sku || p.mpn || '').trim().toUpperCase();
+  const isStaleLegacyPolyDoc = Boolean(
+    authUpdate &&
+      (authUpdate.legacyMpns.some((m) => m.toUpperCase() === currentSkuUpper) ||
+        authUpdate.legacyPrices.includes(Number(p.salePrice ?? 0)) ||
+        authUpdate.legacyPrices.includes(Number(p.regularPrice ?? 0)))
+  );
+
+  const normalizedRegular = isStaleLegacyPolyDoc && authUpdate
+    ? authUpdate.regularPrice
+    : Number(p.regularPrice) > 0
+      ? Number(p.regularPrice)
+      : Number(meta?.regularPrice || 0);
+  const rawSale = isStaleLegacyPolyDoc && authUpdate
+    ? authUpdate.salePrice
+    : Number(p.salePrice ?? 0);
   const normalizedSale =
     rawSale > 0 && (normalizedRegular <= 0 || rawSale < normalizedRegular)
       ? rawSale
@@ -334,8 +352,16 @@ export function enrichProductImages(p: Product): Product {
     ...(p.gmcId || meta?.gmcId ? { gmcId: p.gmcId || meta?.gmcId } : {}),
     ...(p.gtin || meta?.gtin ? { gtin: isGgnCiscoRefresh ? meta?.gtin || p.gtin : p.gtin || meta?.gtin } : {}),
     productName: isGgnCiscoRefresh && meta?.title ? meta.title : p.productName,
-    sku: isGgnCiscoRefresh && meta?.mpn ? meta.mpn : (p.sku && p.sku.trim()) || meta?.mpn || p.mpn || '',
-    mpn: isGgnCiscoRefresh && meta?.mpn ? meta.mpn : (p.mpn && p.mpn.trim()) || meta?.mpn || p.sku || '',
+    sku: isStaleLegacyPolyDoc && authUpdate
+      ? authUpdate.mpn
+      : isGgnCiscoRefresh && meta?.mpn
+        ? meta.mpn
+        : (p.sku && p.sku.trim()) || meta?.mpn || p.mpn || '',
+    mpn: isStaleLegacyPolyDoc && authUpdate
+      ? authUpdate.mpn
+      : isGgnCiscoRefresh && meta?.mpn
+        ? meta.mpn
+        : (p.mpn && p.mpn.trim()) || meta?.mpn || p.sku || '',
     regularPrice: normalizedRegular,
     salePrice: normalizedSale,
     ...(p.googleProductCategory || meta?.googleProductCategory
@@ -2826,5 +2852,167 @@ export async function syncLedTvCatalogToFirestore(): Promise<{
     return { categorySynced: false, productsSynced: 0 };
   }
 }
+
+/**
+ * Merges duplicate product documents in Firestore (same canonical slug or duplicate SKU),
+ * updates existing matched products (Poly Studio X52 -> 8D8K2AA / PKR 1,452,500 and
+ * Poly Studio X72 -> A4LZ8AA / PKR 2,282,500), and idempotently upserts all 29 net-new
+ * deduplicated HP Poly, Cisco Catalyst, Netgear AV Line & Vaddio SKUs.
+ */
+export async function syncPolyEnterpriseCatalogAndMergeDuplicatesToFirestore(): Promise<{
+  duplicatesMerged: number;
+  existingUpdated: number;
+  newProductsSynced: number;
+}> {
+  const path = 'products';
+  try {
+    const snap = await getDocs(collection(db, 'products'));
+    const byCanonical = new Map<string, Array<{ id: string; data: Record<string, any> }>>();
+    for (const d of snap.docs) {
+      const data = d.data() as Record<string, any>;
+      const canonical = getCanonicalProductSlug({ ...data, id: d.id }, d.id);
+      if (!canonical) continue;
+      if (!byCanonical.has(canonical)) byCanonical.set(canonical, []);
+      byCanonical.get(canonical)!.push({ id: d.id, data });
+    }
+
+    let duplicatesMerged = 0;
+    for (const [canonical, group] of byCanonical.entries()) {
+      const activeGroup = group.filter((g) => g.data.isActive !== false);
+      if (activeGroup.length <= 1) continue;
+
+      // Pick canonical-ID doc first, otherwise the doc with highest salePrice/completeness
+      const sorted = [...activeGroup].sort((a, b) => {
+        const aExact = a.id === canonical ? 1 : 0;
+        const bExact = b.id === canonical ? 1 : 0;
+        if (aExact !== bExact) return bExact - aExact;
+        return Number(b.data.salePrice || b.data.regularPrice || 0) - Number(a.data.salePrice || a.data.regularPrice || 0);
+      });
+      const primary = sorted[0];
+      const dupes = sorted.slice(1);
+
+      const mergedImages = Array.from(
+        new Set(
+          [
+            ...(Array.isArray(primary.data.images) ? primary.data.images : []),
+            ...dupes.flatMap((dup) => (Array.isArray(dup.data.images) ? dup.data.images : [])),
+          ].filter((u) => typeof u === 'string' && u.trim().length > 0 && !u.includes('unsplash.com'))
+        )
+      );
+
+      if (mergedImages.length > (Array.isArray(primary.data.images) ? primary.data.images.length : 0)) {
+        await updateDoc(doc(db, 'products', primary.id), {
+          images: mergedImages,
+          image: mergedImages[0] || primary.data.image || '',
+          updatedAt: serverTimestamp(),
+        });
+      }
+
+      for (const dup of dupes) {
+        await updateDoc(doc(db, 'products', dup.id), {
+          isActive: false,
+          mergedInto: primary.id,
+          updatedAt: serverTimestamp(),
+        });
+        duplicatesMerged++;
+      }
+    }
+
+    // Update existing authoritative SKUs (Poly Studio X52 -> 8D8K2AA & X72 -> A4LZ8AA)
+    let existingUpdated = 0;
+    for (const [slug, patch] of Object.entries(AUTHORITATIVE_EXISTING_SKU_UPDATES)) {
+      const meta = PRODUCT_GMC_METADATA[slug];
+      await setDoc(
+        doc(db, 'products', slug),
+        {
+          slug,
+          sku: patch.mpn,
+          mpn: patch.mpn,
+          regularPrice: patch.regularPrice,
+          salePrice: patch.salePrice,
+          priceCurrency: 'PKR',
+          ...(meta?.defaultSpecs ? { specifications: meta.defaultSpecs } : {}),
+          ...(meta?.defaultDescription ? { description: meta.defaultDescription } : {}),
+          ...(meta?.highlight ? { shortDescription: meta.highlight } : {}),
+          isActive: true,
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
+      existingUpdated++;
+    }
+
+    // Upsert all 29 deduplicated net-new SKUs from the authoritative price list
+    let newProductsSynced = 0;
+    for (const item of POLY_ENTERPRISE_CATALOG_ITEMS) {
+      const docRef = doc(db, 'products', item.slug);
+      const existingSnap = await getDoc(docRef);
+      const existingData = existingSnap.exists() ? existingSnap.data() : null;
+      await setDoc(
+        docRef,
+        {
+          gmcId: item.gmcId,
+          slug: item.slug,
+          productName: item.title,
+          sku: item.mpn,
+          mpn: item.mpn,
+          gtin: '',
+          identifierExists: item.identifierExists,
+          brand: item.brand,
+          availability: existingData?.availability || item.availability,
+          condition: item.condition,
+          priceCurrency: 'PKR',
+          regularPrice: item.regularPrice,
+          salePrice: item.salePrice,
+          stockQuantity: existingData?.stockQuantity ?? 8,
+          lowStockThreshold: existingData?.lowStockThreshold ?? 2,
+          images: existingData?.imagesCustomized ? existingData.images : item.images,
+          image: existingData?.imagesCustomized ? existingData.image : item.images[0],
+          additionalImages: existingData?.imagesCustomized
+            ? existingData.additionalImages || []
+            : item.images.slice(1),
+          categoryIds: item.categorySlugs.includes('video-conferencing')
+            ? ['cat-video']
+            : item.categorySlugs,
+          categorySlugs: item.categorySlugs,
+          googleProductCategory: item.googleProductCategory,
+          productType: item.productType,
+          customLabel0: item.customLabel0,
+          customLabel1: item.customLabel1,
+          customLabel2: item.customLabel2,
+          customLabel3: item.customLabel3,
+          customLabel4: item.customLabel4,
+          shippingWeight: item.shippingWeight,
+          shippingLength: item.shippingLength,
+          shippingWidth: item.shippingWidth,
+          shippingHeight: item.shippingHeight,
+          returnPolicyLabel: item.returnPolicyLabel,
+          isBundle: item.isBundle,
+          shortDescription: item.shortSummary,
+          description: item.defaultDescription,
+          gmcDescription: item.gmcDescription,
+          specifications: item.defaultSpecs,
+          seoMetaDescription: item.seoMetaDescription,
+          seoTags: item.seoTags,
+          imageAltText: item.imageAltText,
+          variations: existingData?.variations || [],
+          isActive: true,
+          isFeatured: existingData?.isFeatured !== undefined ? existingData.isFeatured : false,
+          ...(existingSnap.exists() ? {} : { createdAt: serverTimestamp() }),
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
+      newProductsSynced++;
+    }
+
+    return { duplicatesMerged, existingUpdated, newProductsSynced };
+  } catch (err) {
+    checkAndTripQuota(err);
+    handleFirestoreError(err, OperationType.WRITE, path);
+    return { duplicatesMerged: 0, existingUpdated: 0, newProductsSynced: 0 };
+  }
+}
+
 
 

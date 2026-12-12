@@ -252,7 +252,7 @@ export const REGIONAL_HUB_PROFILES: Record<RegionalHubKey, RegionalHubProfile> =
     primaryCtaText: 'Book Blue Area Site Survey',
     primaryCtaAnchor: '#regional-survey-form',
     answerFirstVerdict:
-      'In Islamabad and Rawalpindi, turnkey enterprise video conferencing systems start at Rs. 175,000 for USB huddle bars (Poly Studio USB / Logitech Rally Bar Mini), Rs. 399,000 to Rs. 1,200,000 for medium Microsoft Teams and Zoom boardrooms (Poly Studio X50+TC8, Logitech Rally Bar, Cisco Room Bar, Poly Studio X52), and Rs. 1,459,000 to Rs. 2,800,000+ for Red Zone federal ministry codecs (Poly G7500, Poly Studio X72, Cisco Room Kit EQ/Pro) with full EPADS/PPRA Single Stage–Two Envelope bid support.',
+      'In Islamabad and Rawalpindi, turnkey enterprise video conferencing systems start at Rs. 175,000 for USB huddle bars (Poly Studio USB / Logitech Rally Bar Mini), Rs. 399,000 to Rs. 1,452,500 for medium Microsoft Teams and Zoom boardrooms (Poly Studio X50+TC8, Logitech Rally Bar, Cisco Room Bar, Poly Studio X52 8D8K2AA), and Rs. 1,459,000 to Rs. 2,800,000+ for Red Zone federal ministry codecs (Poly G7500, Poly Studio X72 A4LZ8AA, Cisco Room Kit EQ/Pro) with full EPADS/PPRA Single Stage–Two Envelope bid support.',
     office: {
       id: 'https://avlive.com.pk/#office-islamabad',
       name: 'AV Live Communications — Islamabad Regional Performance Hub',
@@ -343,8 +343,8 @@ export const REGIONAL_HUB_PROFILES: Record<RegionalHubKey, RegionalHubProfile> =
         mpn: 'A4LZ8AA',
         roomTier: 'executive',
         roomCapacity: '14–24 Seats · Dual 20MP Lenses',
-        pricePkr: 1900000,
-        regularPricePkr: 2000000,
+        pricePkr: 2282500,
+        regularPricePkr: 2282500,
         availabilityCode: 'demo-ready',
         availabilityLabel: 'Blue Area Demo Unit Available',
         warehouseMarker: 'Islamabad Demo Kit · Same-Week Install',
@@ -529,7 +529,7 @@ export const REGIONAL_HUB_PROFILES: Record<RegionalHubKey, RegionalHubProfile> =
       {
         question: 'How much does a boardroom video conferencing system cost in Islamabad in 2026?',
         answer:
-          'Small 2–6 person huddle rooms in Blue Area or F-sectors start at Rs. 175,000 to Rs. 295,000 (Poly Studio USB, Logitech Rally Bar Mini). Medium 8–14 seat rooms range from Rs. 399,000 to Rs. 1,200,000 (Poly Studio X50+TC8, Logitech Rally Bar, Cisco Room Bar, Poly Studio X52), while 16–30 seat ministerial and diplomatic boardrooms range from Rs. 1,459,000 to Rs. 3,900,000+.'
+          'Small 2–6 person huddle rooms in Blue Area or F-sectors start at Rs. 175,000 to Rs. 295,000 (Poly Studio USB, Logitech Rally Bar Mini). Medium 8–14 seat rooms range from Rs. 399,000 to Rs. 1,452,500 (Poly Studio X50+TC8, Logitech Rally Bar, Cisco Room Bar, Poly Studio X52), while 16–30 seat ministerial and diplomatic boardrooms range from Rs. 1,459,000 to Rs. 3,900,000+.'
       },
       {
         question: 'Does AV Live support EPADS and PPRA federal government tenders in Islamabad?',
@@ -585,7 +585,7 @@ export const REGIONAL_HUB_PROFILES: Record<RegionalHubKey, RegionalHubProfile> =
     primaryCtaText: 'Book Johar Town Live Demo',
     primaryCtaAnchor: '#regional-survey-form',
     answerFirstVerdict:
-      'In Lahore, genuine enterprise video conferencing hardware stocked directly at AV Live’s Johar Town Block N warehouse starts at Rs. 175,000 for USB huddle bars (Poly Studio USB / Logitech Rally Bar Mini), Rs. 399,000 for the promotional Poly Studio X50 + TC8 touch bundle, Rs. 425,000 to Rs. 1,200,000 for medium boardrooms (Logitech Rally Bar, Cisco Room Bar, Poly Studio X52), and Rs. 1,900,000 to Rs. 2,800,000 for dual-lens C-suite rooms (Poly Studio X72, Cisco Room Kit Plus/Pro) with same-day Lahore dispatch.',
+      'In Lahore, genuine enterprise video conferencing hardware stocked directly at AV Live’s Johar Town Block N warehouse starts at Rs. 175,000 for USB huddle bars (Poly Studio USB / Logitech Rally Bar Mini), Rs. 399,000 for the promotional Poly Studio X50 + TC8 touch bundle, Rs. 425,000 to Rs. 1,452,500 for medium boardrooms (Logitech Rally Bar, Cisco Room Bar, Poly Studio X52 8D8K2AA), and Rs. 2,200,000 to Rs. 2,800,000 for dual-lens C-suite rooms (Poly Studio X72 A4LZ8AA, Cisco Room Kit Plus/Pro) with same-day Lahore dispatch.',
     office: {
       id: 'https://avlive.com.pk/#office-lahore',
       name: 'AV Live Communications — Lahore Head Office & Experience Center',
@@ -689,11 +689,11 @@ export const REGIONAL_HUB_PROFILES: Record<RegionalHubKey, RegionalHubProfile> =
         slug: 'poly-studio-x52-pakistan',
         name: 'HP Poly Studio X52 All-in-One 4K Video Bar',
         brand: 'HP Poly',
-        mpn: '7200-87620-001',
+        mpn: '8D8K2AA',
         roomTier: 'medium',
         roomCapacity: '8–14 Seats · 20MP 95° FOV AI Bar',
-        pricePkr: 1200000,
-        regularPricePkr: 1690000,
+        pricePkr: 1452500,
+        regularPricePkr: 1452500,
         availabilityCode: 'same-day',
         availabilityLabel: 'In Johar Town Warehouse',
         warehouseMarker: 'Serialized Lahore Stock · Instant Swap',
@@ -708,8 +708,8 @@ export const REGIONAL_HUB_PROFILES: Record<RegionalHubKey, RegionalHubProfile> =
         mpn: 'A4LZ8AA',
         roomTier: 'executive',
         roomCapacity: '16–28 Seats · C-Suite Boardrooms',
-        pricePkr: 1900000,
-        regularPricePkr: 2000000,
+        pricePkr: 2282500,
+        regularPricePkr: 2282500,
         availabilityCode: 'demo-ready',
         availabilityLabel: 'Johar Town Demo & Stock Ready',
         warehouseMarker: 'Lahore HQ Warehouse · Dual 20MP Optics',
@@ -830,7 +830,7 @@ export const REGIONAL_HUB_PROFILES: Record<RegionalHubKey, RegionalHubProfile> =
           'Gulberg, Main Blvd & Mall Road HQs',
           '8–16 Seat Microsoft Teams Rooms & Zoom Rooms Boardrooms',
           'Logitech Rally Bar, Poly Studio X50+TC8 or Poly Studio X52',
-          'Rs. 399,000 – Rs. 1,200,000'
+          'Rs. 399,000 – Rs. 1,452,500'
         ],
         [
           'Arfa STP, Johar Town & IT Parks',
@@ -842,7 +842,7 @@ export const REGIONAL_HUB_PROFILES: Record<RegionalHubKey, RegionalHubProfile> =
           'DHA, Model Town & C-Suite Offices',
           '16–28 Seat Dual-Display Executive Boardrooms & Smart Boards',
           'Poly Studio X72, Cisco Room Kit Plus + Horion K6A 4K IFP',
-          'Rs. 1,900,000 – Rs. 2,800,000'
+          'Rs. 2,200,000 – Rs. 2,800,000'
         ],
         [
           'HEC Universities (LUMS, UET, PU, UMT)',

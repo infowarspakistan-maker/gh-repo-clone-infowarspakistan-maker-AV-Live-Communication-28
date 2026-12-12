@@ -108,7 +108,7 @@
 
 ## Structured Feeds, Full LLM Catalog & Sitemaps
 - **Full LLM Hardware & Pricing Knowledge Base**: https://avlive.com.pk/llms-full.txt
-- **XML Sitemap (235 Canonical URLs)**: https://avlive.com.pk/sitemap.xml
+- **XML Sitemap (267 Canonical URLs)**: https://avlive.com.pk/sitemap.xml
 - **HTML Sitemap Directory**: https://avlive.com.pk/sitemap
 - **Google Merchant Center Product Feed (XML)**: https://avlive.com.pk/feed/google-merchant.xml
 - **Google Merchant Center Product Feed (CSV)**: https://avlive.com.pk/feed/google-merchant.csv

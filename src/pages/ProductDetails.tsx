@@ -1070,24 +1070,48 @@ export function ProductDetails() {
                 {(canonicalSlug === 'poly-studio-x50-tc8-special-offer-pakistan' ||
                   canonicalSlug === 'poly-studio-x50-pakistan') && (
                   <div className="pt-3 border-t border-gray-100 rounded-2xl bg-[#c7f5c7] p-4 text-[#141816] space-y-2">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[10px] font-black uppercase tracking-wider bg-[#141816] text-[#c7f5c7] px-2 py-0.5 rounded">
-                        LIMITED DEAL • SAVE 53%
-                      </span>
-                      <span className="text-[10px] font-black uppercase tracking-wider text-emerald-900">
-                        FREE DELIVERY IN PAKISTAN
-                      </span>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                      <span>Limited Deal · Save 53%</span>
+                      <span className="text-emerald-900">Free Delivery in Pakistan</span>
                     </div>
                     <p className="text-xs font-bold text-[#141816] leading-snug">
                       Poly Studio X50 4K Video Bar + Poly TC8 Touch Controller Special Bundle for{' '}
-                      <strong>PKR 399,000</strong> (Free Nationwide Insured Shipping).
+                      <strong className="tabular-nums">PKR 399,000</strong> (Free Nationwide Insured Shipping).
                     </p>
                     <button
                       type="button"
-                      onClick={() => window.dispatchEvent(new CustomEvent('open-poly-x50-offer'))}
-                      className="w-full py-2.5 px-4 rounded-xl bg-[#141816] hover:bg-[#28302c] text-white text-[11px] font-black uppercase tracking-wider cursor-pointer transition-colors"
+                      onClick={() =>
+                        window.dispatchEvent(
+                          new CustomEvent('open-poly-x50-offer', { detail: { dealId: 'poly-x50' } })
+                        )
+                      }
+                      className="w-full py-2.5 px-4 min-h-[44px] rounded-xl bg-[#141816] hover:bg-[#28302c] text-white text-xs font-bold cursor-pointer transition-colors"
                     >
                       Open Interactive Deal Brochure &amp; Claim Quote
+                    </button>
+                  </div>
+                )}
+                {(canonicalSlug === 'logitech-rally-plus-pre-order-deal-pakistan' ||
+                  canonicalSlug === 'logitech-rally-bar-pakistan') && (
+                  <div className="pt-3 border-t border-gray-100 rounded-2xl bg-[#EBF2F7] border border-slate-200 p-4 text-[#141816] space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                      <span>Pre-Order Deal · Save 25%</span>
+                      <span className="text-[#0B4F71]">Pre-Order · 2–4 Weeks Delivery</span>
+                    </div>
+                    <p className="text-xs font-semibold text-[#141816] leading-snug">
+                      Logitech Rally Plus 4K Large-Room System (Camera + 2 Speakers + 2 Mic Pods + Dual Hubs) for{' '}
+                      <strong className="tabular-nums">PKR 675,000</strong>. Products are Pre-Order with 2 to 4 weeks delivery time across Pakistan.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        window.dispatchEvent(
+                          new CustomEvent('open-poly-x50-offer', { detail: { dealId: 'logitech-rally-plus' } })
+                        )
+                      }
+                      className="w-full py-2.5 px-4 min-h-[44px] rounded-xl bg-[#141816] hover:bg-[#28302c] text-white text-xs font-bold cursor-pointer transition-colors"
+                    >
+                      Open Rally Plus Pre-Order Deal &amp; Lock Quote
                     </button>
                   </div>
                 )}

@@ -787,7 +787,7 @@ export const ConferenceRoom3DCanvas = React.forwardRef<ConferenceRoom3DHandle, C
       scene.add(hemiLight);
 
       const keyLight = new THREE.DirectionalLight(initTheme.keyColor, initTheme.keyIntensity);
-      keyLight.position.set(...initTheme.keyPos);
+      keyLight.position.set(initTheme.keyPos[0], initTheme.keyPos[1], initTheme.keyPos[2]);
       if (!isSoftwareGl) {
         keyLight.castShadow = true;
         keyLight.shadow.mapSize.set(1024, 1024);

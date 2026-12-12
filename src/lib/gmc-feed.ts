@@ -7,6 +7,11 @@ import {
 } from './currency';
 import { inferDefaultGoogleCategory } from './google-taxonomy';
 import { TV_CATALOG_GMC_METADATA, TV_SKU_TO_CANONICAL_SLUG } from './tv-catalog';
+import {
+  POLY_ENTERPRISE_GMC_METADATA,
+  POLY_ENTERPRISE_SHIPPING_WEIGHTS,
+  POLY_ENTERPRISE_SKU_TO_CANONICAL_SLUG,
+} from './poly-enterprise-catalog';
 
 export interface GmcFeedCurrencyOptions {
   currency?: SupportedCurrency;
@@ -133,6 +138,8 @@ export const PRODUCT_GMC_METADATA: Record<
     modelSeries?: string;
     typeKeyFeature?: string;
     priceNote?: string;
+    availability?: 'in_stock' | 'out_of_stock' | 'preorder' | 'backorder';
+    availabilityDate?: string;
     isBundle?: 'yes' | 'no';
     multipack?: number;
     shippingWeight?: string;
@@ -788,26 +795,7 @@ export const PRODUCT_GMC_METADATA: Record<
     defaultDescription:
       'Cisco Room Kit Pro (CS-KITPRO-K9) Integrator Video Conferencing System in Pakistan. Purpose-built for large boardrooms, auditoriums, and command centers with 6 video inputs, 8 XLR mic channels, and Quad Camera.',
   },
-  'cisco-webex-room-kit-plus-pakistan': {
-    gtin: computeUpc12('88265890412'),
-    mpn: 'CS-KITPLUS-K9',
-    brand: 'Cisco',
-    color: 'Silver',
-    shippingWeight: '9.50 kg',
-    regularPrice: 1850000,
-    salePrice: 1690000,
-    categorySlugs: ['video-conferencing', 'large-room', 'boardroom-codecs'],
-    images: [
-      'https://avlive.com.pk/images/products/cisco-room-kit-studio.jpg',
-      'https://images.squarespace-cdn.com/content/v1/67db47a049b935648edd4c72/0314b887-3a14-4d3d-b4ae-101f44214454/cisco+kit+eq.webp',
-      'https://avlive.com.pk/images/video-conference/boardroom-hero.webp',
-    ],
-    highlight: 'Cisco Webex Room Kit Plus collaboration system for large conference rooms',
-    defaultSpecs:
-      'System Components:Cisco Webex Quad Camera Bar + Codec Plus + Touch 10 Controller;Resolution:1080p60 main video and 4K UHD wireless/wired content sharing;Speaker Tracking:AI-driven presenter and active speaker framing up to 9 meters;Network:Dual Gigabit Ethernet, Wi-Fi 802.11ac, and Bluetooth 4.0;Warranty:1-Year Official Cisco Pakistan Warranty',
-    defaultDescription:
-      'Cisco Webex Room Kit Plus (CS-KITPLUS-K9) Enterprise Collaboration System in Pakistan. Delivers intelligent speaker tracking, dual-screen 4K content sharing, and seamless H.323/SIP/Webex/Teams connectivity.',
-  },
+  // Duplicate 'cisco-webex-room-kit-plus-pakistan' (CS-KITPLUS-K9) merged into canonical 'cisco-room-kit-plus-pakistan' above (1-hop 301 preserved via PRODUCT_ID_TO_SEO_SLUG).
   'dahua-n43al52-bullet-pakistan': {
     gtin: computeUpc12('81930904352'),
     mpn: 'DAH-N43AL52',
@@ -1072,6 +1060,48 @@ export const PRODUCT_GMC_METADATA: Record<
     defaultDescription:
       'Logitech Rally Bar (960-001308) Flagship All-in-One 4K Video Bar in Pakistan. Features lossless 5x optical PTZ zoom (15x total), AI Viewfinder speaker framing, and expansion up to 4 Rally Mic Pods for medium-to-large boardrooms.',
   },
+  'logitech-rally-plus-pre-order-deal-pakistan': {
+    gmcId: 'AVLIVE-LOGI-RALLY-PLUS-DEAL',
+    gtin: '097855142757',
+    mpn: '960-001225',
+    brand: 'Logitech',
+    title: 'Logitech Rally Plus 4K Large-Room Video Conferencing System (Pre-Order Deal)',
+    color: 'Graphite',
+    availability: 'preorder',
+    availabilityDate: '2026-12-31T09:00+0500',
+    priceNote: 'Pre-Order Special Deal • 2 to 4 Weeks Delivery Time across Pakistan',
+    isBundle: 'yes',
+    shippingWeight: '11.20 kg',
+    shippingLength: '57.0 cm',
+    shippingWidth: '47.0 cm',
+    shippingHeight: '28.5 cm',
+    returnPolicyLabel: 'b2b-30-day',
+    googleProductCategory: 'Electronics > Communications > Telephony > Video Conferencing',
+    productType: 'Video Conferencing > Large Room Systems',
+    customLabel0: 'Logitech',
+    customLabel1: 'Pre-Order-Deal',
+    customLabel2: 'Large-Room',
+    customLabel3: 'Pre-Order-2-4-Weeks',
+    customLabel4: 'Pre-Order',
+    regularPrice: 895000,
+    salePrice: 675000,
+    categorySlugs: ['video-conferencing', 'large-room', 'ptz-cameras', 'speakerphones'],
+    images: [
+      '/assets/aistudio/rally-family-rally-plus_ae384665.webp',
+      'https://avlive.com.pk/images/video-conference/boardroom-hero.webp',
+    ],
+    highlight: 'Pre-Order Large-Room Deal (2–4 Weeks Delivery): Complete Logitech Rally Plus 4K PTZ Camera + 2 Speakers + 2 Mic Pods + Dual Hubs for PKR 675,000',
+    shortSummary:
+      'Exclusive Pakistan Pre-Order Deal (PKR 675,000 — Save 25% off PKR 895,000): Complete Logitech Rally Plus modular 4K Ultra-HD boardroom system with 2x Rally Speakers, 2x Rally Mic Pods, Display Hub, and Table Hub. Estimated delivery time: 2 to 4 weeks across Pakistan.',
+    gmcDescription:
+      'Reserve the Logitech Rally Plus (MPN: 960-001225) premier modular 4K Ultra-HD video conferencing system in Pakistan at our special pre-order price of PKR 675,000 (estimated delivery time: 2 to 4 weeks). Engineered for large boardrooms and conference halls (14 to 46 seats), Rally Plus includes the Ultra-HD 4K motorized PTZ Rally Camera with 15x HD zoom and RightSight auto-framing, dual front-of-room Rally Speakers, dual modular Rally Mic Pods (expandable up to 7 mic pods), and Display Hub + Table Hub single-CAT6 cabling. Certified for Microsoft Teams, Zoom, and Google Meet.',
+    defaultSpecs:
+      'Fulfillment Status:Pre-Order Deal — Estimated Delivery Time 2 to 4 Weeks across Pakistan;Special Pre-Order Price:PKR 675,000 (Save 25% off PKR 895,000) with FBR GST Corporate Invoicing;In-the-Box Kit:Logitech Rally 4K PTZ Camera + 2x Rally Speakers + 2x Rally Mic Pods + Display Hub + Table Hub + Remote & Cables (MPN: 960-001225);Camera Optics:Ultra-HD 4K motorized PTZ imaging system with 15x HD zoom (5x optical + 3x digital), 90-degree DFOV & RightLight WDR;Modular Audio System:2x ultra-low distortion Rally Speakers + 2x Rally Mic Pods (4.5m pickup each, expandable up to 7 Mic Pods for 46 seats);Hub Architecture:Display Hub + Table Hub linked via single CAT6 cable for clean concealed boardroom wiring;Platform Compatibility:USB plug-and-play & certified for Microsoft Teams Rooms, Zoom Rooms, Google Meet, Cisco Webex & BYOD;Warranty:2-Year Official Logitech Pakistan Warranty & AV Live Engineering Support',
+    defaultDescription:
+      'Logitech Rally Plus Modular 4K Video Conferencing System (960-001225) Pre-Order Special Deal in Pakistan at PKR 675,000 (2 to 4 weeks delivery time across Lahore, Karachi, Islamabad, and nationwide). Includes Ultra-HD 4K 15x zoom PTZ Rally Camera, 2x front-of-room Rally Speakers, 2x Rally Mic Pods (expandable up to 7), Display Hub, and Table Hub for large corporate boardrooms.',
+    seoMetaDescription:
+      'Pre-Order Logitech Rally Plus (960-001225) in Pakistan for PKR 675,000 (2–4 weeks delivery). Includes 4K PTZ camera, 2 speakers, 2 mic pods & dual hubs.',
+  },
   'optoma-gt4000uhd-pakistan': {
     gtin: computeUpc12('79643544671'),
     mpn: 'OPT-GT4000UHD',
@@ -1327,12 +1357,12 @@ export const PRODUCT_GMC_METADATA: Record<
   },
   'poly-studio-x52-pakistan': {
     gtin: '197029653413',
-    mpn: '7200-87620-001',
+    mpn: '8D8K2AA',
     brand: 'HP Poly',
     color: 'Black',
     shippingWeight: '4.30 kg',
-    regularPrice: 1690000,
-    salePrice: 1200000,
+    regularPrice: 1452500,
+    salePrice: 1452500,
     categorySlugs: ['video-conferencing'],
     images: [
       'https://smartsolutioncomputer.com/upload-img/Products/Poly/Products/Poly_Studio_V52_(1).webp',
@@ -1340,11 +1370,11 @@ export const PRODUCT_GMC_METADATA: Record<
       'https://avlive.com.pk/images/products/poly-x70-boardroom.jpg',
       'https://avlive.com.pk/images/video-conference/boardroom-hero.webp',
     ],
-    highlight: 'All-in-one 20MP 4K UltraHD video bar with 95-degree FOV and Poly DirectorAI',
+    highlight: 'All-in-one 4K video bar (8D8K2AA) with 5x EPTZ auto-tracking camera, codec, stereo speakerphone, wireless presentation & display clamp',
     defaultSpecs:
-      'Camera Optics:20MP 4K UltraHD sensor with sharp 95-degree FOV and 5x zoom for deeper medium rooms;AI Framing:Poly DirectorAI speaker, group, and people framing with perimeter boundary control;Audio:6-meter MEMS + second-order gradient microphones with NoiseBlockAI & Acoustic Fence;Displays & Control:Dual HDMI 4K outputs + optional Poly TC10 touch controller;Room Capacity:Medium Conference Rooms (8 to 14 Seats);Warranty:1-Year Official HP Poly Pakistan Warranty',
+      'Model & SKU:Poly Studio X52 All-in-One 4K Video Bar (MPN: 8D8K2AA);Camera Optics:20MP 4K UltraHD sensor with sharp 95-degree FOV and 5x EPTZ auto-tracking;AI Framing:Poly DirectorAI speaker, group, and people framing with perimeter boundary control;Audio & Codec:Built-in VideoOS codec, stereo speakerphone, 6m MEMS mics with NoiseBlockAI & Acoustic Fence;Included Hardware:Wireless presentation support & display clamp (optional VESA kit 875L9AA & Wall kit 875L8AA);Room Capacity:Medium Conference Rooms (8 to 14 Seats);Warranty:1-Year Official HP Poly Pakistan Warranty (Optional Poly+ Elite 3-Year Support E87620312)',
     defaultDescription:
-      'HP Poly Studio X52 All-in-One 20MP 4K Video Bar (7200-87620-001) in Pakistan. Purpose-built for medium-sized boardrooms with a 95-degree distortion-free lens, DirectorAI smart camera tech, and native Zoom/Teams.',
+      'HP Poly Studio X52 All-in-One 4K Video Bar (8D8K2AA) in Pakistan at PKR 1,452,500. Features a 5x EPTZ auto-tracking 20MP 4K camera, integrated codec, stereo speakerphone, wireless presentation, and display clamp for medium boardrooms.',
   },
   'poly-studio-x72-pakistan': {
     gtin: computeUpc12('19812272014'),
@@ -1352,8 +1382,8 @@ export const PRODUCT_GMC_METADATA: Record<
     brand: 'HP Poly',
     color: 'Black',
     shippingWeight: '5.10 kg',
-    regularPrice: 2000000,
-    salePrice: 1900000,
+    regularPrice: 2282500,
+    salePrice: 2282500,
     categorySlugs: ['video-conferencing', 'large-room', 'ptz-cameras', 'touch-panels'],
     images: [
       'https://avlive.com.pk/images/products/poly-x70-studio.jpg',
@@ -1361,11 +1391,11 @@ export const PRODUCT_GMC_METADATA: Record<
       'https://www.hp.com/content/dam/sites/worldwide/poly/video-conferencing/all-in-one/studio-x72/Hero_Banner_Desktop@2x.jpg',
       'https://avlive.com.pk/images/video-conference/boardroom-hero.webp',
     ],
-    highlight: 'Dual-lens 4K 20MP flagship all-in-one video conferencing bar for large conference rooms (Poly X70 / X72 Series)',
+    highlight: 'Flagship Poly Studio X72 (A4LZ8AA) all-in-one video bar with integrated dual 4K 20MP cameras for large conference rooms',
     defaultSpecs:
-      'Dual Camera Array:Two 20MP 4K UltraHD sensors (120-degree wide lens + 70-degree narrow telephoto lens);Optical-Grade Zoom:Seamless electronic transition up to 7.3x zoom for far-end boardroom seats;Audio Expansion:7.6m (25ft) built-in mic pickup + expandable via Poly Studio Table/Ceiling mics;Two-Way Stereo Speakers:Custom bass ports, aluminum cone tweeters, and Poly NoiseBlockAI;Room Capacity:Large Executive Boardrooms (14 to 26+ Seats);Warranty:1-Year Official HP Poly Pakistan Warranty',
+      'Model & SKU:Poly Studio X72 Dual-4K All-in-One Video Bar (MPN: A4LZ8AA);Dual Camera Array:Integrated dual 20MP 4K UltraHD sensors (120-degree wide lens + 70-degree narrow telephoto lens);Optical-Grade Zoom:Seamless electronic transition up to 7.3x zoom for far-end boardroom seats;Audio Expansion:7.6m (25ft) built-in mic pickup + expandable via Poly Studio A2 Table Mic (B22X6AA) & Audio Bridge (B22X2AA#AC3);Two-Way Stereo Speakers:Custom bass ports, aluminum cone tweeters, and Poly NoiseBlockAI;Room Capacity:Large Executive Boardrooms (14 to 26+ Seats · Optional VESA Kit 875L2AA);Warranty:1-Year Official HP Poly Pakistan Warranty (Optional Poly+ Elite 3-Year Support U99PFPV)',
     defaultDescription:
-      'HP Poly Studio X72 / X70 Dual-4K Lens Large Boardroom Video Bar (A4LZ8AA) in Pakistan. Combines wide and telephoto 20MP 4K cameras, Poly DirectorAI multi-speaker framing, and two-way stereo speakers for large executive rooms.',
+      'HP Poly Studio X72 All-in-One Video Bar with Integrated Dual 4K Cameras (A4LZ8AA) in Pakistan at PKR 2,282,500. Combines wide and telephoto 20MP 4K cameras, Poly DirectorAI multi-speaker framing, and two-way stereo speakers for large executive boardrooms.',
   },
   'poly-voyager-focus-uc-pakistan': {
     gtin: '017229147768',
@@ -1610,6 +1640,7 @@ export const PRODUCT_GMC_METADATA: Record<
       'AV Live Fold-Flat Podium Teleprompter (17" Compact & 22" Flagship Series, AV-PP-17C) in Pakistan. Deploys in 30 seconds onto any lectern with 400+ nit privacy IPS, 80% speaker readability, and 0% audience glow across Lahore, Karachi, and Islamabad.',
   },
   ...TV_CATALOG_GMC_METADATA,
+  ...POLY_ENTERPRISE_GMC_METADATA,
 };
 
 export const GMC_20_SHEET_HEADERS = [
@@ -1677,6 +1708,7 @@ export const DEFAULT_SHIPPING_WEIGHT_BY_SLUG: Record<string, string> = {
   'jabra-evolve2-65-pakistan': '0.48 kg',
   'logitech-rally-bar-mini-pakistan': '5.80 kg',
   'logitech-rally-bar-pakistan': '9.20 kg',
+  'logitech-rally-plus-pre-order-deal-pakistan': '11.20 kg',
   'optoma-gt4000uhd-pakistan': '6.90 kg',
   'optoma-pk32-pocket-pakistan': '0.55 kg',
   'panasonic-pt-rq45k-pakistan': '72.00 kg',
@@ -1702,6 +1734,7 @@ export const DEFAULT_SHIPPING_WEIGHT_BY_SLUG: Record<string, string> = {
   'yealink-bh70-headset-pakistan': '0.42 kg',
   'yealink-sip-t46s-pakistan': '1.38 kg',
   'podium-prompter-17-compact-pakistan': '6.80 kg',
+  ...POLY_ENTERPRISE_SHIPPING_WEIGHTS,
 };
 
 /**
@@ -1943,7 +1976,15 @@ export const PRODUCT_ID_TO_SEO_SLUG: Record<string, string> = {
   'POL-VOY-FOCUS': 'poly-voyager-focus-uc-pakistan',
   'pol-voy-focus': 'poly-voyager-focus-uc-pakistan',
   '960-001563': 'logitech-rally-bar-mini-pakistan',
+  'AVLIVE-LOGI-RALLY-PLUS-DEAL': 'logitech-rally-plus-pre-order-deal-pakistan',
+  '960-001225': 'logitech-rally-plus-pre-order-deal-pakistan',
+  'logitech-rally-plus-pakistan': 'logitech-rally-plus-pre-order-deal-pakistan',
+  'logitech-rally-plus': 'logitech-rally-plus-pre-order-deal-pakistan',
+  'logitech-rally-plus-special-offer': 'logitech-rally-plus-pre-order-deal-pakistan',
+  'CS-KITPLUS-K9': 'cisco-room-kit-plus-pakistan',
+  'cs-kitplus-k9': 'cisco-room-kit-plus-pakistan',
   ...TV_SKU_TO_CANONICAL_SLUG,
+  ...POLY_ENTERPRISE_SKU_TO_CANONICAL_SLUG,
 };
 
 export const SEO_SLUG_TO_PRODUCT_ID: Record<string, string> = {
@@ -2073,7 +2114,8 @@ export function buildFallbackProductFromGmcMeta(slugOrId: string): Record<string
     ...(meta.modelSeries ? { modelSeries: meta.modelSeries } : {}),
     ...(meta.typeKeyFeature ? { typeKeyFeature: meta.typeKeyFeature } : {}),
     ...(meta.priceNote ? { priceNote: meta.priceNote } : {}),
-    availability: 'in_stock',
+    availability: meta.availability || 'in_stock',
+    ...(meta.availabilityDate ? { availabilityDate: meta.availabilityDate } : {}),
     condition: 'new',
     shippingWeight: meta.shippingWeight || DEFAULT_SHIPPING_WEIGHT_BY_SLUG[canonicalSlug] || '2.50 kg',
     ...(meta.shippingLength ? { shippingLength: meta.shippingLength } : {}),
@@ -2112,7 +2154,7 @@ export function buildFallbackProductFromGmcMeta(slugOrId: string): Record<string
       `Manufacturer:${meta.brand};Part Number (MPN):${meta.mpn};GTIN / UPC:${meta.gtin};Warranty:1-Year Official Pakistan Warranty`,
     variations: [],
     isActive: true,
-    isFeatured: ['poly-studio-x50-tc8-special-offer-pakistan', 'poly-studio-x50-pakistan', 'polycom-realpresence-group-500-pakistan', 'poly-studio-x72-pakistan', 'logitech-rally-bar-pakistan', 'cisco-room-kit-plus-pakistan', 'horion-k6a-bundle-special-offer', 'grandstream-ucm6308-pakistan', 'podium-prompter-17-compact-pakistan'].includes(canonicalSlug),
+    isFeatured: ['logitech-rally-plus-pre-order-deal-pakistan', 'poly-studio-x50-tc8-special-offer-pakistan', 'poly-studio-x50-pakistan', 'polycom-realpresence-group-500-pakistan', 'poly-studio-x72-pakistan', 'logitech-rally-bar-pakistan', 'cisco-room-kit-plus-pakistan', 'horion-k6a-bundle-special-offer', 'grandstream-ucm6308-pakistan', 'podium-prompter-17-compact-pakistan'].includes(canonicalSlug),
   };
 }
 
@@ -2318,7 +2360,7 @@ export function formatProductToGmcRow(
   const clampedDesc = sanitizeTsvText(rawFullDesc, 5000);
   const description = clampedDesc.endsWith('.') ? clampedDesc : `${clampedDesc}.`;
 
-  const rawAvailability = sanitizeTsvText(product.availability).toLowerCase();
+  const rawAvailability = sanitizeTsvText(product.availability || meta.availability).toLowerCase();
   const stock = Number(product.stockQuantity ?? 10);
   const availability: 'in_stock' | 'out_of_stock' | 'preorder' | 'backorder' =
     rawAvailability === 'in_stock' ||
@@ -2332,7 +2374,7 @@ export function formatProductToGmcRow(
 
   const availabilityDate =
     availability === 'preorder' || availability === 'backorder'
-      ? sanitizeTsvText(product.availabilityDate || '2026-12-01T09:00+0500')
+      ? sanitizeTsvText(product.availabilityDate || meta.availabilityDate || '2026-12-31T09:00+0500')
       : '';
   const expirationDate = sanitizeTsvText(product.expirationDate || '');
 

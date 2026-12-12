@@ -3745,7 +3745,7 @@ async function startServer() {
                   name: 'How much does an enterprise video conference system cost in Pakistan?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'Verified video conference hardware in Pakistan starts at PKR 248,000 for a 2–6 person huddle bar (Poly Studio USB Video Bar, MPN 7200-85830-012), ranges from PKR 495,000 to PKR 960,000 for 6–14 seat rooms (Poly Studio X32/X52, Logitech Rally Bar, Cisco Room Bar), and spans PKR 1,165,000 to PKR 2,980,000+ for 15–30+ seat executive boardrooms (Poly Studio X72, Poly G7500, Cisco Room Kit Plus/EQ) including acoustic calibration.'
+                    text: 'Verified video conference hardware in Pakistan starts at PKR 175,000 for a 2–6 person huddle bar (Poly Studio USB Video Bar, MPN 7200-85830-012), ranges from PKR 399,000 to PKR 1,452,500 for 6–14 seat rooms (Poly Studio X50+TC8, Logitech Rally Bar, Cisco Room Bar, Poly Studio X52 8D8K2AA), and spans PKR 1,459,000 to PKR 2,800,000+ for 15–30+ seat executive boardrooms (Poly Studio X72 A4LZ8AA, Poly G7500, Cisco Room Kit Plus/EQ) including acoustic calibration.'
                   }
                 },
                 {
@@ -4259,7 +4259,9 @@ async function startServer() {
         horion: 'Horion Interactive',
         samsung: 'Samsung',
         tcl: 'TCL',
-        google: 'Google Meet'
+        google: 'Google Meet',
+        netgear: 'Netgear AV Line',
+        vaddio: 'Vaddio'
       };
       const lowerBrand = brandSlug.toLowerCase();
       const readableBrand = brandNames[lowerBrand] || (brandSlug.charAt(0).toUpperCase() + brandSlug.slice(1));
@@ -5662,17 +5664,18 @@ async function startServer() {
           tableCaption: '2026 Interactive Boardroom Configurator — Protocol & Verified PKR Hardware Matrix',
           headers: ['Room Tier & Seating', 'Recommended Video Conference System', 'Protocol & Acoustic Engineering', 'Verified Price (PKR)'],
           rows: [
-            ['Focus & Huddle Room (2–6 Pax).', 'Poly Studio USB Video Bar (7200-85830-012) / Logitech Rally Bar Mini (960-001336).', 'USB BYOD or Native Teams/Zoom appliance with 120° 4K framing and 4.5m beamforming pickup.', 'Rs. 248,000 – Rs. 620,000.'],
-            ['Medium Conference Room (7–14 Pax).', 'Logitech Rally Bar (960-001308) / Poly Studio X52 (8D8K2AA) / Cisco Room Bar (CS-BAR-T-K9).', 'Dual-sensor 4K AI speaker framing, NoiseBlockAI / RightSound 2, expansion mic pod support.', 'Rs. 715,000 – Rs. 995,000.'],
-            ['Executive Boardroom (15–30 Pax).', 'Poly Studio X72 (842D3AA) / Poly G7500 (7200-85870-001) / Cisco Room Kit Plus (CS-KITPLUS-K9).', 'Dual 4K 20MP optics or 5K Quad Camera, AES-256 SIP/H.323 + Teams/Zoom interop, ceiling/table arrays.', 'Rs. 1,165,000 – Rs. 2,650,000.'],
-            ['Auditorium & Hybrid AGM (30–500+ Pax).', 'Cisco Room Kit EQ (CS-KIT-EQ-K9) + Bosch CCS 1000D + Panasonic PT-RQ45K Laser + Podium Teleprompter.', 'Multi-camera 4K SDI switching, Dante/Mix-Minus AEC bus, bonded fibre + 4G/5G failover streaming.', 'Rs. 2,980,000 – Rs. 5,500,000+.']
+            ['Focus & Huddle Room (2–6 Pax).', 'Poly Studio USB Video Bar (7200-85830-012) / Logitech Rally Bar Mini (960-001336).', 'USB BYOD or Native Teams/Zoom appliance with 120° 4K framing and 4.5m beamforming pickup.', 'Rs. 175,000 – Rs. 499,000.'],
+            ['Medium Conference Room (7–14 Pax).', 'Logitech Rally Bar (960-001308) / Poly Studio X52 (8D8K2AA) / Cisco Room Bar (CS-BAR-T-K9).', 'Dual-sensor 4K AI speaker framing, NoiseBlockAI / RightSound 2, expansion mic pod support.', 'Rs. 399,000 – Rs. 1,452,500.'],
+            ['Executive Boardroom (15–30 Pax).', 'Poly Studio X72 (A4LZ8AA) / Poly Studio G62 (A01KCAA) / Poly G7500 / Cisco Room Kit Plus (CS-KITPLPTZ4K-K9).', 'Dual 4K 20MP optics or 5K Quad Camera, AES-256 SIP/H.323 + Teams/Zoom interop, ceiling/table arrays.', 'Rs. 1,459,000 – Rs. 2,800,000.'],
+            ['Auditorium & Hybrid AGM (30–500+ Pax).', 'Cisco Room Kit EQ (CS-KIT-EQ-K9) + Bosch CCS 1000D + Panasonic PT-RQ45K Laser + Podium Teleprompter.', 'Multi-camera 4K SDI switching, Dante/Mix-Minus AEC bus, bonded fibre + 4G/5G failover streaming.', 'Rs. 2,200,000 – Rs. 5,500,000+.']
           ],
           links: [
-            { href: '/product/poly-studio-usb-video-bar-pakistan', label: 'Poly Studio USB Video Bar (Rs. 248,000)' },
-            { href: '/product/logitech-rally-bar-pakistan', label: 'Logitech Rally Bar 4K Optical PTZ (Rs. 845,000)' },
-            { href: '/product/poly-studio-x72-pakistan', label: 'HP Poly Studio X72 Large Room Bar (Rs. 1,165,000)' },
-            { href: '/product/poly-g7500-pakistan', label: 'Poly G7500 Modular 4K Codec (Rs. 1,420,000)' },
-            { href: '/product/cisco-room-kit-plus-pakistan', label: 'Cisco Room Kit Plus Quad Camera (Rs. 1,850,000)' },
+            { href: '/product/poly-studio-usb-video-bar-pakistan', label: 'Poly Studio USB Video Bar (Rs. 175,000)' },
+            { href: '/product/logitech-rally-bar-pakistan', label: 'Logitech Rally Bar 4K Optical PTZ (Rs. 425,000)' },
+            { href: '/product/poly-studio-x52-pakistan', label: 'HP Poly Studio X52 4K Video Bar 8D8K2AA (Rs. 1,452,500)' },
+            { href: '/product/poly-studio-x72-pakistan', label: 'HP Poly Studio X72 Dual-4K Bar A4LZ8AA (Rs. 2,282,500)' },
+            { href: '/product/poly-g7500-pakistan', label: 'Poly G7500 Modular 4K Codec (Rs. 1,459,000)' },
+            { href: '/product/cisco-room-kit-plus-pakistan', label: 'Cisco Room Kit Plus Quad Camera (Rs. 2,200,000)' },
             { href: '/podium-teleprompter', label: 'AV Live Fold-Flat Podium Teleprompter (17" & 22")' },
             { href: '/video-conference-in-pakistan', label: 'Video Conference in Pakistan (National PKR Price Guide)' },
             { href: '/services/boardroom-integration', label: 'Turnkey Boardroom AV Integration Service' },
@@ -6572,6 +6575,7 @@ async function startServer() {
     'poly', 'cisco', 'logitech', 'yealink', 'jabra', 'bosch', 'hikvision', 'dahua', 'axis',
     'grandstream', 'fanvil', '2n', 'epson', 'benq', 'optoma', 'panasonic', 'sony', 'viewsonic',
     'uniview', 'itc', '3cx', 'freepbx', 'sangoma', 'horion', 'google', 'samsung', 'tcl',
+    'netgear', 'vaddio',
   ]);
 
   const validCanonicalServices = new Set<string>([

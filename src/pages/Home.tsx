@@ -19,9 +19,20 @@ import { BlurProductImage } from "../components/BlurProductImage";
 import { useCurrency } from "../contexts/CurrencyContext";
 import { buildProductImageSeo, buildEditorialImageSeo, VIDEO_CONFERENCE_MEDIA_SEO } from "../lib/image-seo";
 
-const TopBrands = React.lazy(() => import('../components/TopBrands').then(m => ({ default: m.TopBrands })));
-const RealProjectsAndClients = React.lazy(() => import('../components/RealProjectsAndClients').then(m => ({ default: m.RealProjectsAndClients })));
-const RoomPlatformSelector = React.lazy(() => import('../components/RoomPlatformSelector').then(m => ({ default: m.RoomPlatformSelector })));
+function safeLazyHome<T extends React.ComponentType<any>>(
+  loader: () => Promise<{ default: T }>
+): React.LazyExoticComponent<React.ComponentType<any>> {
+  return React.lazy(() =>
+    loader().catch(async () => {
+      await new Promise((r) => setTimeout(r, 350));
+      return loader().catch(() => ({ default: (() => null) as unknown as T }));
+    })
+  );
+}
+
+const TopBrands = safeLazyHome(() => import('../components/TopBrands').then(m => ({ default: m.TopBrands })));
+const RealProjectsAndClients = safeLazyHome(() => import('../components/RealProjectsAndClients').then(m => ({ default: m.RealProjectsAndClients })));
+const RoomPlatformSelector = safeLazyHome(() => import('../components/RoomPlatformSelector').then(m => ({ default: m.RoomPlatformSelector })));
 import { DeferredMarketInsights } from '../components/DeferredMarketInsights';
 
 const DEFAULT_HERO_SLIDES = [

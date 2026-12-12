@@ -825,7 +825,9 @@ export const STATIC_CORE_ROUTES: string[] = [
   '/brands/horion',
   '/brands/samsung',
   '/brands/tcl',
-  '/brands/google'
+  '/brands/google',
+  '/brands/netgear',
+  '/brands/vaddio'
 ];
 
 export const CANONICAL_CATEGORY_SLUGS: string[] = [

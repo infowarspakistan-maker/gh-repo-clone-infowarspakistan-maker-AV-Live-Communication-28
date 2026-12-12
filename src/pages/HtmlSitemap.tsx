@@ -109,6 +109,8 @@ const BRAND_PORTALS = [
   { slug: 'samsung', name: 'Samsung Displays & TVs', focus: 'Crystal UHD 4K (U8000F, DU8000, DU7000) & Smart LED TVs (32"–85")' },
   { slug: 'tcl', name: 'TCL LED & Google TVs', focus: '4K Google TV (V6D, P6L, P755, P6K, P79L, T6D) & Smart LED TVs (32"–75")' },
   { slug: 'google', name: 'Google Meet Hardware', focus: 'Enterprise Google Meet Room Licenses & Hardware' },
+  { slug: 'netgear', name: 'Netgear AV Line', focus: 'M4250 Managed PoE+ AV Switches for Poly LLN, Dante & NDI' },
+  { slug: 'vaddio', name: 'Vaddio (Legrand AV)', focus: 'Architectural Camera Wall Mounts & Pro-AV Mounting Solutions' },
 ];
 
 const B2B_CORPORATE_LINKS = [

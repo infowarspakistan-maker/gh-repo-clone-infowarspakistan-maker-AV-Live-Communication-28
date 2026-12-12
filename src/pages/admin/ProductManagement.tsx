@@ -46,6 +46,7 @@ import {
   Category,
   getCategories,
   syncLedTvCatalogToFirestore,
+  syncPolyEnterpriseCatalogAndMergeDuplicatesToFirestore,
 } from '../../lib/firebase/firestore-helpers';
 import { extractDirectImageUrls } from '../../lib/image-optimize';
 import {
@@ -244,6 +245,7 @@ export function ProductManagement() {
   const [isSavingImagesOnly, setIsSavingImagesOnly] = useState(false);
   const [isSyncingGmcPrices, setIsSyncingGmcPrices] = useState(false);
   const [isSyncingLedTvs, setIsSyncingLedTvs] = useState(false);
+  const [isSyncingPolyCatalog, setIsSyncingPolyCatalog] = useState(false);
   const [storageBusyUrl, setStorageBusyUrl] = useState<string | null>(null);
 
   const normalizeProductImageUrl = (raw: string): string => {
@@ -783,6 +785,21 @@ export function ProductManagement() {
     }
   };
 
+  const handleSyncPolyAndMergeDuplicates = async () => {
+    setIsSyncingPolyCatalog(true);
+    try {
+      const res = await syncPolyEnterpriseCatalogAndMergeDuplicatesToFirestore();
+      showNotice(
+        `Merged ${res.duplicatesMerged} duplicate doc(s), updated ${res.existingUpdated} existing SKU(s) (X52 8D8K2AA & X72 A4LZ8AA), and synced ${res.newProductsSynced} deduplicated Poly/Cisco/Netgear/Vaddio SKUs to Firestore!`
+      );
+    } catch (error: any) {
+      console.error('Error merging duplicates & syncing Poly catalog:', error);
+      showNotice(error?.message || 'Failed to merge duplicates. Verify admin permissions.', 'error');
+    } finally {
+      setIsSyncingPolyCatalog(false);
+    }
+  };
+
   const handleSyncGmcPricesToFirestore = async () => {
     setIsSyncingGmcPrices(true);
     try {
@@ -1057,6 +1074,16 @@ export function ProductManagement() {
           >
             <RefreshCw size={14} className={isSyncingLedTvs ? 'animate-spin text-[#00B4D8]' : 'text-[#00B4D8]'} />
             {isSyncingLedTvs ? 'Syncing 28 TVs...' : 'Sync LED TVs (28 SKUs)'}
+          </button>
+          <button
+            type="button"
+            disabled={isSyncingPolyCatalog}
+            onClick={handleSyncPolyAndMergeDuplicates}
+            className="bg-indigo-50 hover:bg-indigo-100 text-indigo-900 px-4 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all border border-indigo-200 shadow-sm flex items-center gap-2 disabled:opacity-60"
+            title="Merge duplicate Firestore products (Cisco Room Kit Plus), update Poly Studio X52 (8D8K2AA) & X72 (A4LZ8AA) PKR pricing, and sync all 29 net-new deduplicated Poly/Cisco/Netgear/Vaddio SKUs"
+          >
+            <RefreshCw size={14} className={isSyncingPolyCatalog ? 'animate-spin text-indigo-600' : 'text-indigo-600'} />
+            {isSyncingPolyCatalog ? 'Merging & Syncing...' : 'Merge Dupes & Sync 31 SKUs'}
           </button>
           <button
             type="button"

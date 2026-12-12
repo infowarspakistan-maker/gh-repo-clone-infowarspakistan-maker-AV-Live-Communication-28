@@ -1321,10 +1321,25 @@ export function Shop() {
                 </Link>
                 <button
                   type="button"
-                  onClick={() => window.dispatchEvent(new CustomEvent('open-poly-x50-offer'))}
-                  className="bg-white hover:bg-gray-50 text-[#141816] border border-[#141816]/25 px-3.5 py-2 rounded-lg text-[11px] font-black uppercase tracking-wider cursor-pointer transition-colors"
+                  onClick={() =>
+                    window.dispatchEvent(
+                      new CustomEvent('open-poly-x50-offer', { detail: { dealId: 'poly-x50' } })
+                    )
+                  }
+                  className="bg-white hover:bg-gray-50 text-[#141816] border border-[#141816]/25 px-3.5 py-2 rounded-lg text-xs font-bold cursor-pointer transition-colors"
                 >
                   Open Interactive Deal Brochure
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    window.dispatchEvent(
+                      new CustomEvent('open-poly-x50-offer', { detail: { dealId: 'logitech-rally-plus' } })
+                    )
+                  }
+                  className="bg-[#0B4F71] hover:bg-[#083d58] text-white px-3.5 py-2 rounded-lg text-xs font-bold cursor-pointer transition-colors tabular-nums"
+                >
+                  New Pre-Order: Logitech Rally Plus · PKR 675,000 (2–4 Wks)
                 </button>
               </div>
             </div>

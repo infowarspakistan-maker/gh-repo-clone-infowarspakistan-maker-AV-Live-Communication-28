@@ -394,7 +394,7 @@ export const ROOM_ENDPOINTS: RoomEndpointDevice[] = [
     slug: 'poly-studio-x52-pakistan',
     name: 'HP Poly Studio X52',
     brand: 'HP Poly',
-    mpn: '7200-87620-001',
+    mpn: '8D8K2AA',
     tier: 'Medium',
     formFactor: 'video-bar',
     fovDeg: 95,
@@ -425,7 +425,7 @@ export const ROOM_ENDPOINTS: RoomEndpointDevice[] = [
     includesTouchController: false,
     summary: '20MP 4K UltraHD Gen-2 bar with 95° HFOV low-distortion lens & 2×20W chamber speakers.',
     platforms: 'Native Teams · Zoom · Webex · SIP',
-    unitPricePkr: getMetaPrice('poly-studio-x52-pakistan', 765000),
+    unitPricePkr: getMetaPrice('poly-studio-x52-pakistan', 1452500),
     image: getMetaImage('poly-studio-x52-pakistan', '/images/video-conference/boardroom-hero.webp'),
   },
   {

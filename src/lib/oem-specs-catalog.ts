@@ -298,7 +298,7 @@ export const OEM_SPEC_PROFILES: Record<string, OemSpecProfile> = {
       { port: 'Wireless', spec: 'Wi-Fi 6 (802.11ax) + Bluetooth 5.0', purpose: 'Wireless casting & Poly Lens telemetry' },
     ],
     inTheBox: [
-      'Poly Studio X52 All-in-One 4K 20MP Video Bar (7200-87620-001)',
+      'Poly Studio X52 All-in-One 4K 20MP Video Bar (8D8K2AA)',
       'Display clamp & wall-mount hardware kit',
       'HDMI cable, Cat5e Ethernet cable, power supply & privacy shutter',
     ],

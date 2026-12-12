@@ -126,7 +126,14 @@ export function SEO({
     ? 'noindex, nofollow'
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
-  const schemaKey = schema ? JSON.stringify(schema) : '';
+  let schemaKey = '';
+  if (schema) {
+    try {
+      schemaKey = JSON.stringify(schema);
+    } catch {
+      schemaKey = '';
+    }
+  }
   const tagsKey = Array.isArray(tags) ? tags.join('|') : '';
 
   useIsomorphicLayoutEffect(() => {
@@ -227,9 +234,13 @@ export function SEO({
 
     const keptMetaNodes = new Set<Element>();
     for (const item of desiredMetas) {
+      const safeEscape = (val: string) =>
+        typeof CSS !== 'undefined' && typeof CSS.escape === 'function'
+          ? CSS.escape(val)
+          : val.replace(/["\\]/g, '\\$&');
       const selector =
         item.key === 'article:tag'
-          ? `meta[${item.attr}="${item.key}"][content="${CSS.escape(item.content)}"]`
+          ? `meta[${item.attr}="${item.key}"][content="${safeEscape(item.content)}"]`
           : `meta[${item.attr}="${item.key}"]`;
       const matches = Array.from(document.head.querySelectorAll(selector));
       if (matches.length > 0) {

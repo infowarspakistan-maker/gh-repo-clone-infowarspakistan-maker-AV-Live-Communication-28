@@ -100,9 +100,20 @@ import { CartProvider, useCart } from './contexts/CartContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { Footer } from './components/Footer';
 
-const CookieConsent = React.lazy(() => import('./components/CookieConsent').then(m => ({ default: m.CookieConsent })));
-const AIAssist = React.lazy(() => import('./components/AIAssist').then(m => ({ default: m.AIAssist })));
-const PolyX50OfferPopup = React.lazy(() => import('./components/PolyX50OfferPopup').then(m => ({ default: m.PolyX50OfferPopup })));
+function safeOptionalLazy<T extends React.ComponentType<any>>(
+  loader: () => Promise<{ default: T }>
+): React.LazyExoticComponent<React.ComponentType<any>> {
+  return React.lazy(() =>
+    loader().catch(async () => {
+      await new Promise((r) => setTimeout(r, 350));
+      return loader().catch(() => ({ default: (() => null) as unknown as T }));
+    })
+  );
+}
+
+const CookieConsent = safeOptionalLazy(() => import('./components/CookieConsent').then(m => ({ default: m.CookieConsent })));
+const AIAssist = safeOptionalLazy(() => import('./components/AIAssist').then(m => ({ default: m.AIAssist })));
+const PolyX50OfferPopup = safeOptionalLazy(() => import('./components/PolyX50OfferPopup').then(m => ({ default: m.PolyX50OfferPopup })));
 
 const DEFAULT_NAV_CATEGORIES = [
   { id: 'cat-video', name: 'Video Conferencing', slug: 'video-conferencing', isActive: true, parentId: null, type: 'product' },
@@ -1394,18 +1405,31 @@ export default function App() {
 
   useEffect(() => {
     const widgetTimer = setTimeout(() => {
-      setShowDeferredWidgets(true);
+      React.startTransition(() => {
+        setShowDeferredWidgets(true);
+      });
     }, 4200);
     const cookieTimer = setTimeout(() => {
-      setShowCookieConsent(true);
+      React.startTransition(() => {
+        setShowCookieConsent(true);
+      });
     }, 15000);
 
     const handleEarlyCookieSettings = () => {
       (window as unknown as { __avliveOpenCookieSettings?: boolean }).__avliveOpenCookieSettings = true;
-      setShowCookieConsent(true);
+      React.startTransition(() => {
+        setShowCookieConsent(true);
+      });
     };
-    const handleEarlyOfferPopup = () => {
-      setShowDeferredWidgets(true);
+    const handleEarlyOfferPopup = (event: Event) => {
+      const detail = (event as CustomEvent<{ dealId?: string } | undefined>)?.detail;
+      (window as unknown as { __avlivePendingDealOpen?: { open: boolean; dealId?: string } }).__avlivePendingDealOpen = {
+        open: true,
+        dealId: detail?.dealId,
+      };
+      React.startTransition(() => {
+        setShowDeferredWidgets(true);
+      });
     };
     window.addEventListener('open-cookie-settings', handleEarlyCookieSettings);
     window.addEventListener('open-poly-x50-offer', handleEarlyOfferPopup);
@@ -1661,6 +1685,8 @@ export default function App() {
           <Route path="/services/corporate-event-management" element={<Navigate to="/services/corporate-events" replace />} />
           <Route path="/product/poly-studio-x50-tc8-bundle-pakistan" element={<Navigate to="/product/poly-studio-x50-tc8-special-offer-pakistan" replace />} />
           <Route path="/product/poly-studio-x50-special-offer" element={<Navigate to="/product/poly-studio-x50-tc8-special-offer-pakistan" replace />} />
+          <Route path="/product/logitech-rally-plus-pakistan" element={<Navigate to="/product/logitech-rally-plus-pre-order-deal-pakistan" replace />} />
+          <Route path="/product/logitech-rally-plus" element={<Navigate to="/product/logitech-rally-plus-pre-order-deal-pakistan" replace />} />
 
           {/* Zero-Cannibalization Blueprint Single-Hop Canonical Aliases (v4.30) */}
           <Route path="/video-conferencing-solutions-pakistan" element={<Navigate to="/video-conference-in-pakistan" replace />} />
@@ -1690,12 +1716,18 @@ export default function App() {
       </main>
       <Footer />
       {showDeferredWidgets && (
-        <SilentWidgetBoundary>
-          <React.Suspense fallback={null}>
-            <AIAssist />
-            <PolyX50OfferPopup />
-          </React.Suspense>
-        </SilentWidgetBoundary>
+        <>
+          <SilentWidgetBoundary>
+            <React.Suspense fallback={null}>
+              <AIAssist />
+            </React.Suspense>
+          </SilentWidgetBoundary>
+          <SilentWidgetBoundary>
+            <React.Suspense fallback={null}>
+              <PolyX50OfferPopup />
+            </React.Suspense>
+          </SilentWidgetBoundary>
+        </>
       )}
       {showCookieConsent && (
         <SilentWidgetBoundary>
